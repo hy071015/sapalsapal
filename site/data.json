@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-11-28 13:41",
+ "generated_at": "2026-11-29 13:41",
  "assets": [
   {
    "id": "kospi200",
@@ -862,19 +862,19 @@
    "mid_stats": {
     "days": 250,
     "up_rate": 32.0,
-    "dn_rate": 35.2,
-    "up_acc": 79.2,
-    "dn_acc": 77.6,
-    "up_gain": 35.8,
-    "dn_gain": 29.9,
-    "band_cover": 73.2,
-    "mae_close": 1.145,
-    "base_mae_close": 1.112,
+    "dn_rate": 34.8,
+    "up_acc": 78.8,
+    "dn_acc": 76.8,
+    "up_gain": 36.1,
+    "dn_gain": 29.3,
+    "band_cover": 73.6,
+    "mae_close": 1.115,
+    "base_mae_close": 1.079,
     "without_morning": {
-     "up_acc": 80.0,
-     "dn_acc": 78.0,
-     "up_gain": 36.4,
-     "dn_gain": 29.7,
+     "up_acc": 79.2,
+     "dn_acc": 77.2,
+     "up_gain": 37.0,
+     "dn_gain": 29.4,
      "band_cover": 73.2
     }
    },
@@ -1043,7 +1043,7 @@
     },
     {
      "name": "반도체지수",
-     "ret": 4.693
+     "ret": 4.694
     },
     {
      "name": "나스닥 선물",
@@ -2059,7 +2059,7 @@
    "drivers": [
     {
      "name": "반도체지수",
-     "ret": 4.693
+     "ret": 4.694
     },
     {
      "name": "마이크론",
@@ -3079,7 +3079,7 @@
    "drivers": [
     {
      "name": "반도체지수",
-     "ret": 4.693
+     "ret": 4.694
     },
     {
      "name": "한국 ETF(EWY)",
@@ -6073,11 +6073,11 @@
    {
     "name": "브렌트 유가",
     "unit": "달러",
-    "value": 90.84,
+    "value": 95.44,
     "date": "2026-11-27",
-    "chg": -3.77,
-    "chg_pct": -3.985,
-    "chg_20": -20.926,
+    "chg": 0.83,
+    "chg_pct": 0.877,
+    "chg_20": -16.922,
     "history": [
      [
       "06/09",
@@ -6557,7 +6557,7 @@
      ],
      [
       "11/27",
-      90.84
+      95.44
      ]
     ]
    }
