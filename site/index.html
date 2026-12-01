@@ -148,6 +148,20 @@ h1.logo .logo-text { color: var(--text); }
 .big .lb { font-size: 12px; color: var(--muted); }
 .big .v { font-size: 22px; font-weight: 800; font-variant-numeric: tabular-nums; }
 .big .p { font-size: 13px; font-weight: 500; }
+.big.key .v { font-size: 28px; }
+.big.key .k-op .v { font-size: 20px; }
+.big.key .k-lo { box-shadow: inset 0 3px 0 var(--down); } .big.key .k-hi { box-shadow: inset 0 3px 0 var(--up); }
+details.more { margin-top: 10px; }
+details.more summary { cursor: pointer; font-size: 13px; color: var(--muted); list-style: none; }
+details.more summary::-webkit-details-marker { display: none; }
+details.more summary::after { content: " ▾"; } details.more[open] summary::after { content: " ▴"; }
+.status { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; font-size: 13px; color: var(--muted); margin: -4px 0 12px; }
+.status b { color: var(--text); }
+.st-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--muted); }
+.st-dot.live { background: var(--ok); }
+.st-dot.wait { background: var(--warn); }
+.st-upd { margin-left: auto; font-size: 12px; }
+.nx-head .share-btn { padding: 4px 10px; font-size: 12px; }
 .chips { display: flex; flex-wrap: wrap; gap: 6px; margin: 4px 0 6px; }
 .chip { background: var(--soft); border-radius: 999px; padding: 4px 10px; font-size: 12px; }
 .section-t { font-weight: 700; font-size: 15px; margin: 22px 0 8px; }
@@ -303,6 +317,19 @@ footer { margin-top: 24px; font-size: 12px; color: var(--muted); border-top: 1px
   .card { flex: 0 0 160px; scroll-snap-align: start; }
 }
 @media (max-width: 640px) {
+  /* 휴대폰: 아래 고정 메뉴 */
+  body { padding-bottom: calc(68px + env(safe-area-inset-bottom)); }
+  .tabs { position: fixed; left: 0; right: 0; bottom: 0; z-index: 40; margin: 0; padding: 8px 12px calc(8px + env(safe-area-inset-bottom));
+    background: var(--card); border-top: 1px solid var(--line); box-shadow: 0 -4px 16px rgba(0,0,0,.12); }
+  .tabs button { max-width: none; padding: 10px 4px; }
+  /* 휴대폰: 종목 5개를 한 화면에 (목록형) */
+  .cards { display: grid; grid-template-columns: 1fr; gap: 6px; margin: 0; padding: 0; overflow: visible; }
+  .card { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; column-gap: 10px; padding: 9px 12px; }
+  .card .nm { font-size: 14px; } .card .pc { grid-column: 1; font-size: 11px; }
+  .card .hl { grid-column: 2; grid-row: 1 / span 2; margin-top: 0; gap: 14px; font-size: 14px; }
+  .card .mini { display: none; }
+  .card:hover { transform: none; }
+  .big.key .v { font-size: 19px; } .big.key .k-op .v { font-size: 15px; }
   h1 { font-size: 22px; } .sub { font-size: 13px; }
   .detail { padding: 16px; }
   .big { grid-template-columns: repeat(3, 1fr); gap: 6px; }
@@ -342,12 +369,12 @@ footer { margin-top: 24px; font-size: 12px; color: var(--muted); border-top: 1px
     <button class="theme-btn" id="themeBtn" aria-label="화면 테마 바꾸기"></button>
   </header>
 
+  <div class="status" id="status"></div>
   <div class="next" id="next"></div>
   <div class="tabs" id="tabs">
     <button data-tab="day" class="on">오늘 예측</button>
     <button data-tab="expiry">만기 예측</button>
     <button data-tab="ref">참고지표</button>
-    <button data-tab="edu">선물·옵션</button>
   </div>
   <div class="cards" id="cards"></div>
   <div class="detail" id="detail"></div>
@@ -360,6 +387,7 @@ footer { margin-top: 24px; font-size: 12px; color: var(--muted); border-top: 1px
       <button data-info="method">계산 방법</button>
       <button data-info="caution">유의사항</button>
       <button data-info="faq">자주 묻는 질문</button>
+      <button id="goEdu">선물·옵션 기초</button>
       <a href="/daily/">지난 예측 결과</a>
     </nav>
     <!-- 검색 로봇도 읽을 수 있게 HTML에 직접 쓴 사이트 소개 (자바스크립트 없이 보이는 글, 평소엔 접혀 있음) -->
@@ -586,6 +614,22 @@ function expiryHtml(a) {
     ${a.note ? `<div class="note">※ ${a.note}</div>` : ""}`;
 }
 
+/* ── 지금 장 상태 · 다음 업데이트 ── */
+function renderStatus() {
+  const a0 = DATA.assets[0], today = kstToday();
+  const hm = new Intl.DateTimeFormat("en-GB", { timeZone: "Asia/Seoul", hour: "2-digit", minute: "2-digit" }).format(new Date());
+  const tradingToday = a0.target_date === today || (a0.today && a0.today.date === today);
+  let st, nx, dot;
+  if (tradingToday && hm < "09:00") { st = "장 시작 전"; nx = "09:32 오전 예측 공개"; dot = "wait"; }
+  else if (tradingToday && hm < "09:32") { st = "장중"; nx = "곧 9:30 오전 예측 공개"; dot = "live"; }
+  else if (tradingToday && hm < "12:35") { st = "장중"; nx = "12:35 오후 예측"; dot = "live"; }
+  else if (tradingToday && hm < "15:30") { st = "장중"; nx = "장 마감 후 실제 결과"; dot = "live"; }
+  else if (a0.target_date === today) { st = "장 마감"; nx = "실제 결과 집계 중"; dot = "off"; }
+  else { st = tradingToday ? "장 마감" : "휴장"; nx = `${dayName(a0.target_date)} 예상 시작가 · 밤사이 매시간 업데이트`; dot = "off"; }
+  $("#status").innerHTML = `<span class="st-dot ${dot}"></span><b>${st}</b><span class="st-sep">·</span><span>다음: ${nx}</span>
+    <span class="st-upd">업데이트 ${DATA.generated_at.slice(11)}</span>`;
+}
+
 /* ── 다음 거래일 예상 시작가 (장이 닫혀 있을 때만 맨 위에) ── */
 function renderNext() {
   const el = $("#next"), A = DATA.assets, a0 = A[0];
@@ -605,10 +649,17 @@ function renderNext() {
   el.style.display = "";
   el.innerHTML = `
     <div class="nx-head"><b>다음 거래일 예상 시작가</b> <span class="small">${dayName(a0.target_date)}</span>
-      <span class="badge ${ready ? "ready" : "wait"}">${ready ? "미국장 반영" : "예비 · 미국장 전"}</span></div>
+      <span class="badge ${ready ? "ready" : "wait"}">${ready ? "미국장 반영" : "예비 · 미국장 전"}</span>
+      <button class="share-btn" id="shareNext" aria-label="다음 거래일 예상 공유하기"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15V3m0 0L7.5 7.5M12 3l4.5 4.5M5 12v7a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>공유</button></div>
     <div class="nx-sub small">${a0.night != null ? `<b>코스피200 야간선물 ${sign(a0.night)}</b> 반영 · ` : ""}${ready ? "밤사이 미국 시장(나스닥·S&P 선물, 반도체, EWY 등)을 반영했어요." : "미국장이 열리면 더 반영돼서 바뀌어요."}
       ${DATA.generated_at.slice(5).replace("-", "/")} 계산 · 지난 1년 시작가 방향 적중 ${accTxt}</div>
     <div class="nx-list"><div class="nx-row nx-th small"><div>종목</div><div>예상 시작가</div><div>예상 범위(저가~고가)</div></div>${rows}</div>`;
+  $("#shareNext").onclick = () => {
+    const day = a0.target_date.slice(5).replace("-", "/");
+    const head = `[사팔사팔] ${day} 예상 시작가${a0.night != null ? ` (야간선물 ${sign(a0.night)} 반영)` : ""}`;
+    const body = A.map((a) => `${a.name} ${fmt(a.pred.open, a.decimals)} (${sign(a.pred_pct.open)})`).join("\n");
+    shareText(`${head}\n${body}`);
+  };
 }
 
 /* ── 공유하기: 휴대폰은 공유 창(카톡·문자 등), PC는 복사 ── */
@@ -624,6 +675,10 @@ function sharePrediction(a, b) {
   } else {
     text = `[사팔사팔] ${a.name} 오늘 고가·저가 AI 예측은 매일 9:30에 공개돼요`;
   }
+  shareText(text);
+}
+function shareText(text) {
+  const url = "https://sapalsapal.com";
   if (navigator.share) {
     navigator.share({ title: "사팔사팔", text, url }).catch(() => {});
     return;
@@ -927,13 +982,15 @@ function renderDetail() {
     const o = b.o, Q = b.pct;
     morning = `${sec("오전 예측", `(${o.at.slice(11)} 발표 · 시작가와 지표 반영)`)}
     ${gaugeHtml(a, o, o.prev_close)}
-    <div class="big">
-      <div><div class="lb">하방 (예상 저가)</div><div class="v ${cls(Q.low)}">${fmt(o.low, d)}</div><div class="p ${cls(Q.low)}">${sign(Q.low)}</div></div>
-      <div><div class="lb">시작가 ●</div><div class="v ${cls(Q.open)}">${fmt(o.open, d)}</div><div class="p ${cls(Q.open)}">${sign(Q.open)}</div></div>
-      <div><div class="lb">상방 (예상 고가)</div><div class="v ${cls(Q.high)}">${fmt(o.high, d)}</div><div class="p ${cls(Q.high)}">${sign(Q.high)}</div></div>
+    <div class="big key">
+      <div class="k-lo"><div class="lb">하방 (예상 저가)</div><div class="v down">${fmt(o.low, d)}</div><div class="p ${cls(Q.low)}">${sign(Q.low)}</div></div>
+      <div class="k-op"><div class="lb">시작가 ●</div><div class="v ${cls(Q.open)}">${fmt(o.open, d)}</div><div class="p ${cls(Q.open)}">${sign(Q.open)}</div></div>
+      <div class="k-hi"><div class="lb">상방 (예상 고가)</div><div class="v up">${fmt(o.high, d)}</div><div class="p ${cls(Q.high)}">${sign(Q.high)}</div></div>
     </div>
-    ${o.drivers && o.drivers.length ? `<div class="small" style="margin-top:10px">반영한 지표 · 지난밤 해외 시장</div>
-      <div class="chips">${o.drivers.map((x) => `<span class="chip">${x.name} <b class="${cls(x.ret)}">${sign(x.ret)}</b></span>`).join("")}</div>` : ""}`;
+    <div class="small">최대 범위 ${fmt(o.band_low, d)} ~ ${fmt(o.band_high, d)} (하루 전체가 들어올 넓은 범위)</div>
+    ${o.drivers && o.drivers.length ? `<details class="more"><summary>왜 이렇게 예측했나요?</summary>
+      <div class="small" style="margin-top:6px">반영한 지표 · 지난밤 해외 시장 + 장 초반 30분 움직임</div>
+      <div class="chips">${o.drivers.map((x) => `<span class="chip">${x.name} <b class="${cls(x.ret)}">${sign(x.ret)}</b></span>`).join("")}</div></details>` : ""}`;
   } else {
     morning = `${sec("오전 예측", "(9:30 공개 예정)")}
     <div class="mid"><div class="midrow"><span>오늘의 상방·하방은 <b style="font-size:14px">9:30</b>에 시작가와 지표를 확인한 뒤 공개돼요.</span></div>
@@ -1002,7 +1059,8 @@ function midHtml(a) {
       <div class="midrow"><span>오후에 오전 저가 <b style="font-size:14px">${fmt(m.m_low, d)}</b> 이탈할 확률</span><b class="down">${m.prob_dn}%</b></div>
       <div class="bar"><i style="width:${m.prob_dn}%;background:var(--down)"></i></div>
       <div class="midrow"><span>오늘 예상 최대 범위</span><b>${fmt(m.band_low, d)} ~ ${fmt(m.band_high, d)}</b></div>
-      <div class="s">점심 기준가 ${fmt(m.m_last, d)} · 지난 ${ms.days}거래일 검증: 돌파 예측 적중 ${ms.up_acc}%, 이탈 예측 적중 ${ms.dn_acc}%, 최대 범위 안에서 움직인 날 ${ms.band_cover}%</div>
+      <details class="more"><summary>이 확률은 얼마나 맞나요?</summary>
+        <div class="s">점심 기준가 ${fmt(m.m_last, d)} · 지난 ${ms.days}거래일 검증: 돌파 예측 적중 ${ms.up_acc}%, 이탈 예측 적중 ${ms.dn_acc}%, 최대 범위 안에서 움직인 날 ${ms.band_cover}%</div></details>
     </div>`;
 }
 
@@ -1163,9 +1221,16 @@ document.querySelectorAll("#tabs button").forEach((b) => b.addEventListener("cli
   if (DATA) renderDetail();
 }));
 
+$("#goEdu").addEventListener("click", () => {
+  tab = "edu";
+  document.querySelectorAll("#tabs button").forEach((x) => x.classList.remove("on"));
+  if (DATA) renderDetail();
+  window.scrollTo({ top: 0, behavior: "smooth" });
+});
+
 fetch("data.json?t=" + Date.now())
   .then((r) => r.json())
-  .then((d) => { DATA = d; renderNext(); renderSteps(); renderCards(); renderDetail(); })
+  .then((d) => { DATA = d; renderStatus(); renderNext(); renderSteps(); renderCards(); renderDetail(); })
   .catch(() => { $("#detail").innerHTML = '<div class="err">데이터를 불러오지 못했어요. 잠시 후 다시 시도해 주세요.</div>'; });
 
 matchMedia("(prefers-color-scheme: dark)").addEventListener("change", () => DATA && renderDetail());
