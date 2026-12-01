@@ -176,6 +176,38 @@ def reel_card(day, items, path):
     H = old_h
 
 
+def next_card(assets, made_at, path):
+    """다음 거래일 예상 시작가 (1080×1350 세로): 주말·휴일에 공유하기 좋은 카드."""
+    global H
+    old_h, H = H, 1350
+    c = Canvas()
+    c.img = Image.new("RGB", (W * S, H * S), BG)
+    c.d = ImageDraw.Draw(c.img)
+    a0 = assets[0]
+    header(c, "다음 거래일 예상 시작가", a0["target_date"])
+    ready = a0.get("kind") == "morning"
+    c.text((56, 252), ("밤사이 미국 시장 반영" if ready else "예비 값 · 미국장 열리기 전") + f" · {made_at[5:].replace('-', '/')} 계산",
+           font("reg", 26), OK if ready else MUTED)
+    top, gap, bh = 320, 14, 150
+    c.text((420, top - 6), "예상 시작가", font("reg", 22), MUTED)
+    c.text((W - 76, top - 6), "예상 범위 (저가~고가)", font("reg", 22), MUTED, "ra")
+    for i, a in enumerate(assets):
+        y = top + 34 + i * (bh + gap)
+        c.rect((40, y, W - 40, y + bh), CARD, 24)
+        dec, p, q = a["decimals"], a["pred"], a["pred_pct"]
+        col = UP if q["open"] > 0 else DOWN if q["open"] < 0 else MUTED
+        c.text((76, y + 50), a["name"], font("bold", 38), TEXT)
+        c.text((420, y + 34), fmt(p["open"], dec), font("bold", 40), col)
+        c.text((420, y + 92), f"{q['open']:+.2f}%", font("bold", 24), col)
+        c.text((W - 76, y + 56), f"{fmt(p['low'], dec)} ~ {fmt(p['high'], dec)}", font("reg", 28), TEXT, "ra")
+    accs = [a["stats"].get("open_dir_acc") for a in assets if a.get("stats", {}).get("open_dir_acc") is not None]
+    if accs:
+        c.text((56, H - 118), f"지난 1년 시작가 방향(갭상승·갭하락) 적중 {min(accs):.0f}~{max(accs):.0f}%", font("reg", 22), MUTED)
+    footer(c)
+    c.save(path)
+    H = old_h
+
+
 def make(log, assets, day):
     """build.py에서 호출. 오늘 9:30 예측이 있으면 오전 카드, 실제 결과까지 있으면 결과 카드."""
     rec = log.get(day, {})
@@ -191,6 +223,9 @@ def make(log, assets, day):
         if act:
             r.append(dict(base, a_high=act["high"], a_low=act["low"], a_close=act["close"]))
     made = []
+    if all(a.get("pred") for a in assets) and assets[0].get("target_date", "") > day:  # 장 마감 뒤 ~ 다음 거래일 전
+        next_card(assets, dt.datetime.now().strftime("%Y-%m-%d %H:%M"), OUT / "next.png")
+        made.append("다음날")
     if len(m) == len(assets):
         morning_card(day, m, OUT / "morning.png")
         made.append("오전")

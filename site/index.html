@@ -105,6 +105,17 @@ h1.logo .logo-text { color: var(--text); }
 @media (max-width: 760px) { .about-grid { grid-template-columns: minmax(0, 1fr); gap: 10px; } }
 .dhead { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 8px; align-items: center; }
 .dhead h2 { margin: 0; font-size: 20px; }
+.next { margin: 0 0 14px; background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 16px 18px; }
+.nx-head { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; font-size: 16px; }
+.nx-head .badge { margin-left: auto; }
+.nx-sub { margin: 4px 0 10px; }
+.nx-row { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr) minmax(0, 1.3fr); gap: 8px; align-items: baseline;
+  padding: 7px 0; border-top: 1px solid var(--line); font-variant-numeric: tabular-nums; }
+.nx-th { border-top: 0; padding-top: 0; }
+.nx-nm { font-weight: 700; font-size: 14px; }
+.nx-v b { font-size: 16px; margin-right: 6px; } .nx-v span { font-size: 12px; }
+.nx-r { text-align: right; } .nx-th div:last-child { text-align: right; }
+@media (max-width: 520px) { .nx-v b { font-size: 15px; display: block; margin: 0; } }
 .share-btn { background: var(--soft); color: var(--text); border: 1px solid var(--line); border-radius: 999px;
   padding: 5px 14px; font-size: 13px; font-weight: 700; cursor: pointer; font-family: inherit; }
 .share-btn:hover { border-color: var(--accent); }
@@ -331,6 +342,7 @@ footer { margin-top: 24px; font-size: 12px; color: var(--muted); border-top: 1px
     <button class="theme-btn" id="themeBtn" aria-label="화면 테마 바꾸기"></button>
   </header>
 
+  <div class="next" id="next"></div>
   <div class="tabs" id="tabs">
     <button data-tab="day" class="on">오늘 예측</button>
     <button data-tab="expiry">만기 예측</button>
@@ -572,6 +584,31 @@ function expiryHtml(a) {
     <div class="note">※ ${a.id === "kospi200" ? "코스피200은 VKOSPI(한국거래소 통계정보)로" : "최근 변동성으로"} 만기까지 움직일 폭을 계산해요.
       만기일 가격을 한 점으로 맞히는 방법(최대 고통 가격 등)도 3년치로 검증했지만 '지금 가격'보다 못 맞혀서, 확률 범위로 보여드려요.${a.id !== "kospi200" ? " 개별 종목도 코스피200 옵션 만기일을 기준으로 보여드려요." : ""}</div>
     ${a.note ? `<div class="note">※ ${a.note}</div>` : ""}`;
+}
+
+/* ── 다음 거래일 예상 시작가 (장이 닫혀 있을 때만 맨 위에) ── */
+function renderNext() {
+  const el = $("#next"), A = DATA.assets, a0 = A[0];
+  const now = new Date(), today = kstToday();
+  const hm = new Intl.DateTimeFormat("en-GB", { timeZone: "Asia/Seoul", hour: "2-digit", minute: "2-digit" }).format(now);
+  const inSession = a0.target_date === today && hm >= "09:00";   // 장중·장 마감 직후엔 숨김 (오늘 예측 화면을 봐야 할 때)
+  if (!a0.pred || inSession || a0.target_date < today) { el.innerHTML = ""; el.style.display = "none"; return; }
+  const ready = a0.kind === "morning";
+  const accs = A.map((a) => a.stats && a.stats.open_dir_acc).filter((v) => v != null);
+  const accTxt = accs.length ? `${Math.min(...accs).toFixed(0)}~${Math.max(...accs).toFixed(0)}%` : "";
+  const rows = A.map((a) => {
+    const d = a.decimals, p = a.pred, q = a.pred_pct;
+    return `<div class="nx-row"><div class="nx-nm">${a.name}</div>
+      <div class="nx-v"><b class="${cls(q.open)}">${fmt(p.open, d)}</b><span class="${cls(q.open)}">${sign(q.open)}</span></div>
+      <div class="nx-r small">${fmt(p.low, d)} ~ ${fmt(p.high, d)}</div></div>`;
+  }).join("");
+  el.style.display = "";
+  el.innerHTML = `
+    <div class="nx-head"><b>다음 거래일 예상 시작가</b> <span class="small">${dayName(a0.target_date)}</span>
+      <span class="badge ${ready ? "ready" : "wait"}">${ready ? "미국장 반영" : "예비 · 미국장 전"}</span></div>
+    <div class="nx-sub small">${ready ? "밤사이 미국 시장(나스닥·S&P 선물, 반도체, EWY 등)을 반영했어요." : "오늘 국내장 기준 예비 값이에요. 미국장이 열리면 반영돼서 바뀌어요."}
+      ${DATA.generated_at.slice(5).replace("-", "/")} 계산 · 지난 1년 시작가 방향 적중 ${accTxt}</div>
+    <div class="nx-list"><div class="nx-row nx-th small"><div>종목</div><div>예상 시작가</div><div>예상 범위(저가~고가)</div></div>${rows}</div>`;
 }
 
 /* ── 공유하기: 휴대폰은 공유 창(카톡·문자 등), PC는 복사 ── */
@@ -1128,7 +1165,7 @@ document.querySelectorAll("#tabs button").forEach((b) => b.addEventListener("cli
 
 fetch("data.json?t=" + Date.now())
   .then((r) => r.json())
-  .then((d) => { DATA = d; renderSteps(); renderCards(); renderDetail(); })
+  .then((d) => { DATA = d; renderNext(); renderSteps(); renderCards(); renderDetail(); })
   .catch(() => { $("#detail").innerHTML = '<div class="err">데이터를 불러오지 못했어요. 잠시 후 다시 시도해 주세요.</div>'; });
 
 matchMedia("(prefers-color-scheme: dark)").addEventListener("change", () => DATA && renderDetail());
