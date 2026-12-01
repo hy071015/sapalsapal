@@ -322,12 +322,10 @@ footer { margin-top: 24px; font-size: 12px; color: var(--muted); border-top: 1px
   .tabs { position: fixed; left: 0; right: 0; bottom: 0; z-index: 40; margin: 0; padding: 8px 12px calc(8px + env(safe-area-inset-bottom));
     background: var(--card); border-top: 1px solid var(--line); box-shadow: 0 -4px 16px rgba(0,0,0,.12); }
   .tabs button { max-width: none; padding: 10px 4px; }
-  /* 휴대폰: 종목 5개를 한 화면에 (목록형) */
-  .cards { display: grid; grid-template-columns: 1fr; gap: 6px; margin: 0; padding: 0; overflow: visible; }
-  .card { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; column-gap: 10px; padding: 9px 12px; }
-  .card .nm { font-size: 14px; } .card .pc { grid-column: 1; font-size: 11px; }
-  .card .hl { grid-column: 2; grid-row: 1 / span 2; margin-top: 0; gap: 14px; font-size: 14px; }
-  .card .mini { display: none; }
+  /* 휴대폰: 종목 카드는 PC처럼 가로로 (옆으로 넘기기), 조금 좁게 */
+  .card { flex: 0 0 158px; padding: 10px 12px; }
+  .card .nm { font-size: 14px; }
+  .card .hl { font-size: 12px; gap: 6px; letter-spacing: -0.2px; }
   .card:hover { transform: none; }
   .big.key .v { font-size: 19px; } .big.key .k-op .v { font-size: 15px; }
   h1 { font-size: 22px; } .sub { font-size: 13px; }
