@@ -233,6 +233,20 @@ def index_5m_bars(code: str = "2001") -> list[list]:
     return [rows[k] for k in sorted(rows)]
 
 
+def night_futures(code: str = "10100000") -> dict | None:
+    """코스피200 최근월물: 야간(CM) 현재가와 정규장 종가 → 야간 수익률. 야간 거래가 없으면 None."""
+    P = "/uapi/domestic-futureoption/v1/quotations/inquire-price"
+    n = (get(P, "FHMIF10000000", {"FID_COND_MRKT_DIV_CODE": "CM", "FID_INPUT_ISCD": code}).get("output1") or {})
+    d = (get(P, "FHMIF10000000", {"FID_COND_MRKT_DIV_CODE": "F", "FID_INPUT_ISCD": code}).get("output1") or {})
+    try:
+        night, day_close, vol = float(n["futs_prpr"]), float(d["futs_prpr"]), float(n.get("acml_vol") or 0)
+    except (KeyError, TypeError, ValueError):
+        return None
+    if night <= 0 or day_close <= 0 or vol <= 0:
+        return None
+    return dict(night=night, day_close=day_close, ret=night / day_close - 1)
+
+
 def today_open(snap: dict) -> float:
     """스냅샷에서 오늘 시작가 (없으면 0)."""
     o = (snap.get("price") or {}).get("output") or {}

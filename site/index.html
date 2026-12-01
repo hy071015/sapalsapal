@@ -606,7 +606,7 @@ function renderNext() {
   el.innerHTML = `
     <div class="nx-head"><b>다음 거래일 예상 시작가</b> <span class="small">${dayName(a0.target_date)}</span>
       <span class="badge ${ready ? "ready" : "wait"}">${ready ? "미국장 반영" : "예비 · 미국장 전"}</span></div>
-    <div class="nx-sub small">${ready ? "밤사이 미국 시장(나스닥·S&P 선물, 반도체, EWY 등)을 반영했어요." : "오늘 국내장 기준 예비 값이에요. 미국장이 열리면 반영돼서 바뀌어요."}
+    <div class="nx-sub small">${a0.night != null ? `<b>코스피200 야간선물 ${sign(a0.night)}</b> 반영 · ` : ""}${ready ? "밤사이 미국 시장(나스닥·S&P 선물, 반도체, EWY 등)을 반영했어요." : "미국장이 열리면 더 반영돼서 바뀌어요."}
       ${DATA.generated_at.slice(5).replace("-", "/")} 계산 · 지난 1년 시작가 방향 적중 ${accTxt}</div>
     <div class="nx-list"><div class="nx-row nx-th small"><div>종목</div><div>예상 시작가</div><div>예상 범위(저가~고가)</div></div>${rows}</div>`;
 }
