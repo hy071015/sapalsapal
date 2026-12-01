@@ -732,7 +732,13 @@ def collect_kis(now):
         snap["_at"] = now.strftime("%Y-%m-%d %H:%M:%S")
         out[a["ticker"]] = snap
         (folder / f"{now:%H%M}_{a['id']}.json").write_text(json.dumps(snap, ensure_ascii=False), encoding="utf-8")
-    print(f"한투 스냅샷 저장: {folder.name} {now:%H:%M} ({len(out)}종목)")
+    try:  # 시장 전체 투자자별 수급 (코스피200 선물·코스피 현물, 오늘 누적) — 오후 예측 검증용으로 쌓기
+        mk = kis_api.market_flows()
+        mk["_at"] = now.strftime("%Y-%m-%d %H:%M:%S")
+        (folder / f"{now:%H%M}_market.json").write_text(json.dumps(mk, ensure_ascii=False), encoding="utf-8")
+    except Exception as e:  # noqa: BLE001
+        print("시장 수급 저장 실패:", str(e)[:80])
+    print(f"한투 스냅샷 저장: {folder.name} {now:%H:%M} ({len(out)}종목 + 시장 수급)")
     return out
 
 

@@ -233,6 +233,18 @@ def index_5m_bars(code: str = "2001") -> list[list]:
     return [rows[k] for k in sorted(rows)]
 
 
+def market_flows() -> dict:
+    """시장 전체 투자자별 매매동향 (오늘 누적): 코스피200 선물, 코스피 현물. 장중 스냅샷용 원본."""
+    out = {}
+    for name, iscd, iscd2 in (("futures_k200", "K2I", "F001"), ("kospi_spot", "0001", "S001")):
+        d = get(f"{Q}/inquire-investor-time-by-market", "FHPTJ04030000", {"FID_INPUT_ISCD": iscd, "FID_INPUT_ISCD_2": iscd2})
+        if d.get("rt_cd") == "0":
+            out[name] = {k: v for k, v in d.items() if k.startswith("output")}
+        else:
+            out[f"{name}_error"] = f"{d.get('_status')} {d.get('msg1', '')}"[:200]
+    return out
+
+
 def night_futures(code: str = "10100000") -> dict | None:
     """코스피200 최근월물: 야간(CM) 현재가와 정규장 종가 → 야간 수익률. 야간 거래가 없으면 None."""
     P = "/uapi/domestic-futureoption/v1/quotations/inquire-price"
