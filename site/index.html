@@ -650,7 +650,8 @@ function renderNext() {
       <span class="badge ${ready ? "ready" : "wait"}">${ready ? "미국장 반영" : "예비 · 미국장 전"}</span>
       <button class="share-btn" id="shareNext" aria-label="다음 거래일 예상 공유하기"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15V3m0 0L7.5 7.5M12 3l4.5 4.5M5 12v7a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>공유</button></div>
     <div class="nx-sub small">${a0.night != null ? `<b>코스피200 야간선물 ${sign(a0.night)}</b> 반영 · ` : ""}${ready ? "밤사이 미국 시장(나스닥·S&P 선물, 반도체, EWY 등)을 반영했어요." : "미국장이 열리면 더 반영돼서 바뀌어요."}
-      ${DATA.generated_at.slice(5).replace("-", "/")} 계산 · 지난 1년 시작가 방향 적중 ${accTxt}</div>
+      ${DATA.generated_at.slice(5).replace("-", "/")} 계산 · 지난 1년 시작가 방향 적중 ${accTxt}
+      <br><b>🔄 평일 밤 19:10 ~ 아침 06:40, 30분마다 새로 계산해요</b> (장 마감 직후 첫 계산 · 토요일 06:40 = 월요일 예상 확정)</div>
     <div class="nx-list"><div class="nx-row nx-th small"><div>종목</div><div>예상 시작가</div><div>예상 범위(저가~고가)</div></div>${rows}</div>`;
   $("#shareNext").onclick = () => {
     const day = a0.target_date.slice(5).replace("-", "/");

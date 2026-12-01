@@ -202,7 +202,8 @@ def next_card(assets, made_at, path):
         c.text((W - 76, y + 56), f"{fmt(p['low'], dec)} ~ {fmt(p['high'], dec)}", font("reg", 28), TEXT, "ra")
     accs = [a["stats"].get("open_dir_acc") for a in assets if a.get("stats", {}).get("open_dir_acc") is not None]
     if accs:
-        c.text((56, H - 118), f"지난 1년 시작가 방향(갭상승·갭하락) 적중 {min(accs):.0f}~{max(accs):.0f}%", font("reg", 22), MUTED)
+        c.text((56, H - 118), f"지난 1년 시작가 방향(갭상승·갭하락) 적중 {min(accs):.0f}~{max(accs):.0f}% · 평일 밤 30분마다 업데이트",
+               font("reg", 22), MUTED)
     footer(c)
     c.save(path)
     H = old_h
