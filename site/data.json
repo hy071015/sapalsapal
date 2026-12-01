@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-01 22:32",
+ "generated_at": "2026-12-01 22:39",
  "assets": [
   {
    "id": "kospi200",
@@ -13,17 +13,17 @@
    "ready": false,
    "kind": "evening",
    "prev_close": 820.56,
-   "night": 1.05,
+   "night": 0.57,
    "pred": {
-    "open": 827.43,
-    "high": 841.21,
-    "low": 811.49
+    "open": 824.84,
+    "high": 837.95,
+    "low": 808.29
    },
    "pred_pct": {
-    "open": 0.838,
-    "high": 2.517,
-    "low": -1.105,
-    "close": 0.863
+    "open": 0.522,
+    "high": 2.119,
+    "low": -1.495,
+    "close": 0.419
    },
    "drivers": [],
    "stats": {
@@ -918,20 +918,20 @@
    "mid_stats": {
     "days": 250,
     "up_rate": 32.4,
-    "dn_rate": 34.4,
+    "dn_rate": 34.8,
     "up_acc": 79.6,
-    "dn_acc": 77.2,
-    "up_gain": 36.2,
-    "dn_gain": 29.5,
+    "dn_acc": 76.8,
+    "up_gain": 35.9,
+    "dn_gain": 29.7,
     "band_cover": 74.0,
-    "mae_close": 1.11,
-    "base_mae_close": 1.087,
+    "mae_close": 1.148,
+    "base_mae_close": 1.115,
     "without_morning": {
-     "up_acc": 79.6,
+     "up_acc": 79.2,
      "dn_acc": 78.0,
-     "up_gain": 37.2,
-     "dn_gain": 29.6,
-     "band_cover": 72.8
+     "up_gain": 36.9,
+     "dn_gain": 29.7,
+     "band_cover": 73.2
     }
    },
    "open_stats": {
@@ -1105,17 +1105,17 @@
    "ready": false,
    "kind": "evening",
    "prev_close": 193200,
-   "night": 1.05,
+   "night": 0.57,
    "pred": {
-    "open": 195700,
-    "high": 199700,
-    "low": 190700
+    "open": 194600,
+    "high": 198800,
+    "low": 189700
    },
    "pred_pct": {
-    "open": 1.277,
-    "high": 3.376,
-    "low": -1.306,
-    "close": 1.005
+    "open": 0.739,
+    "high": 2.882,
+    "low": -1.811,
+    "close": 0.478
    },
    "drivers": [],
    "stats": {
@@ -2205,17 +2205,17 @@
    "ready": false,
    "kind": "evening",
    "prev_close": 1260000,
-   "night": 1.05,
+   "night": 0.57,
    "pred": {
-    "open": 1282000,
-    "high": 1319000,
-    "low": 1241000
+    "open": 1274000,
+    "high": 1311000,
+    "low": 1233000
    },
    "pred_pct": {
-    "open": 1.739,
-    "high": 4.653,
-    "low": -1.52,
-    "close": 1.634
+    "open": 1.093,
+    "high": 4.061,
+    "low": -2.118,
+    "close": 1.005
    },
    "drivers": [],
    "stats": {
@@ -3305,17 +3305,17 @@
    "ready": false,
    "kind": "evening",
    "prev_close": 941000,
-   "night": 1.05,
+   "night": 0.57,
    "pred": {
-    "open": 956000,
-    "high": 991000,
-    "low": 920000
+    "open": 951000,
+    "high": 986000,
+    "low": 915000
    },
    "pred_pct": {
-    "open": 1.598,
-    "high": 5.335,
-    "low": -2.245,
-    "close": 1.724
+    "open": 1.039,
+    "high": 4.831,
+    "low": -2.764,
+    "close": 1.183
    },
    "drivers": [],
    "stats": {
@@ -4401,17 +4401,17 @@
    "ready": false,
    "kind": "evening",
    "prev_close": 280000,
-   "night": 1.05,
+   "night": 0.57,
    "pred": {
-    "open": 282000,
-    "high": 287500,
-    "low": 276000
+    "open": 281000,
+    "high": 286500,
+    "low": 275500
    },
    "pred_pct": {
-    "open": 0.637,
-    "high": 2.616,
-    "low": -1.353,
-    "close": 0.486
+    "open": 0.32,
+    "high": 2.303,
+    "low": -1.654,
+    "close": 0.187
    },
    "drivers": [],
    "stats": {
@@ -5491,16 +5491,12 @@
    {
     "name": "미국채 10년물 금리",
     "unit": "%",
-    "value": 4.92,
-    "date": "2026-11-30",
-    "chg": -0.01,
-    "chg_pct": -0.263,
-    "chg_20": -0.122,
+    "value": 5.0,
+    "date": "2026-12-01",
+    "chg": 0.08,
+    "chg_pct": 1.523,
+    "chg_20": 2.125,
     "history": [
-     [
-      "06/10",
-      4.54
-     ],
      [
       "06/11",
       4.46
@@ -5976,17 +5972,21 @@
      [
       "11/30",
       4.92
+     ],
+     [
+      "12/01",
+      5.0
      ]
     ]
    },
    {
     "name": "WTI 유가",
     "unit": "달러",
-    "value": 84.58,
+    "value": 84.57,
     "date": "2026-12-01",
-    "chg": 2.18,
-    "chg_pct": 2.646,
-    "chg_20": -12.316,
+    "chg": 2.17,
+    "chg_pct": 2.633,
+    "chg_20": -12.326,
     "history": [
      [
       "06/11",
@@ -6466,18 +6466,18 @@
      ],
      [
       "12/01",
-      84.58
+      84.57
      ]
     ]
    },
    {
     "name": "브렌트 유가",
     "unit": "달러",
-    "value": 90.49,
+    "value": 90.52,
     "date": "2026-12-01",
-    "chg": -5.17,
-    "chg_pct": -5.405,
-    "chg_20": -13.63,
+    "chg": -5.14,
+    "chg_pct": -5.373,
+    "chg_20": -13.601,
     "history": [
      [
       "06/11",
@@ -6957,7 +6957,7 @@
      ],
      [
       "12/01",
-      90.49
+      90.52
      ]
     ]
    }
@@ -6994,7 +6994,7 @@
     },
     {
      "name": "원화 흐름",
-     "score": 65.9,
+     "score": 65.5,
      "desc": "최근 20일 원/달러 (원화 약세일수록 공포)"
     },
     {
