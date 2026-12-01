@@ -684,9 +684,18 @@ def patch_stock_daily(a, daily):
     try:
         import kis_api
         if is_trading_day(now.date()) and now.time() >= dt.time(15, 31) and today not in reg:
-            r = from_minutes(kis_api.minute_bars_day(code, now.strftime("%Y%m%d")))
+            m = kis_api.minute_bars_day(code, now.strftime("%Y%m%d"))
+            r = from_minutes(m)
             if r:
                 reg[today] = r
+            elif m and m[0][0] <= "0910":
+                # 1분봉에 15:30 종가 동시호가 봉이 빠지는 날이 있어요 (2026-11-30 지수 정기변경일: 삼성 종가 187,800→실제 191,700)
+                # → 시작가는 1분봉, 고가·저가·종가는 야후 오늘 값(정규장)으로 채워요. 야후는 장 마감 후에도 시작가만 0으로 줘요.
+                yt = daily[a["ticker"]].loc[today] if today in daily[a["ticker"]].index else None
+                if yt is not None and yt.Close > 0 and yt.High > 0 and yt.Low > 0:
+                    reg[today] = dict(Open=m[0][1], High=max(yt.High, max(x[2] for x in m)), Low=min(yt.Low, min(x[3] for x in m)),
+                                      Close=float(yt.Close), Volume=float(yt.get("Volume", 0) or 0))
+                    print(f"  [{a['id']}] 오늘 1분봉에 종가 봉이 없어 야후 정규장 종가 {yt.Close:,.0f} 사용")
         kis_daily = kis_api.stock_daily_recent(code)
     except Exception as e:  # noqa: BLE001
         print(f"한투 일봉 실패 {a['id']}:", str(e)[:80])
@@ -1183,6 +1192,11 @@ def main():
             print("인스타 카드 생성:", ", ".join(made))
     except Exception as e:  # noqa: BLE001
         print("인스타 카드 생성 실패:", str(e)[:120])
+    try:  # 검색 노출용 날짜별 페이지·RSS·사이트맵
+        import seo
+        print("날짜별 페이지:", seo.make(log, results), "개")
+    except Exception as e:  # noqa: BLE001
+        print("날짜별 페이지 생성 실패:", str(e)[:120])
     print("\n저장 완료")
 
 
