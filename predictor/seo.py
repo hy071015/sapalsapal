@@ -54,7 +54,7 @@ def page(title, desc, url, body):
 <div class="top"><a href="/">사팔<span>사팔</span></a> <span class="muted">· 오늘 주가의 머리와 발바닥 예측</span></div>
 {body}
 <footer>본 페이지의 수치는 통계 모델로 계산한 참고용 정보이며 투자 권유나 매매 추천이 아닙니다. 가격은 KRX 정규장(09:00~15:30) 기준이에요.
-VKOSPI 출처: 한국거래소 통계정보.</footer>
+VKOSPI 출처: 한국거래소 통계정보.<br>제휴 제안 &amp; 광고 문의 <a href="mailto:sapalsapal.kospi@gmail.com">sapalsapal.kospi@gmail.com</a></footer>
 </div><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{{"token": "55f1c274ae1f44a8b2efd8fc8debf4d4"}}'></script></body></html>
 """
 
