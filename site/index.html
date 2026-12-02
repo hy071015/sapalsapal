@@ -157,9 +157,9 @@ details.more summary::-webkit-details-marker { display: none; }
 details.more summary::after { content: " ▾"; } details.more[open] summary::after { content: " ▴"; }
 .status { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; font-size: 13px; color: var(--muted); margin: -4px 0 12px; }
 .status b { color: var(--text); }
-.st-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--muted); }
-.st-dot.live { background: var(--ok); }
-.st-dot.wait { background: var(--warn); }
+.st-dot { flex: 0 0 8px; width: 8px; height: 8px; border-radius: 50%; background: var(--muted); }
+.st-dot.st-live { background: var(--ok); }
+.st-dot.st-wait { background: var(--warn); }
 .st-upd { margin-left: auto; font-size: 12px; }
 .nx-head .share-btn { padding: 4px 10px; font-size: 12px; }
 .chips { display: flex; flex-wrap: wrap; gap: 6px; margin: 4px 0 6px; }
@@ -624,7 +624,7 @@ function renderStatus() {
   else if (tradingToday && hm < "15:30") { st = "장중"; nx = "장 마감 후 실제 결과"; dot = "live"; }
   else if (a0.target_date === today) { st = "장 마감"; nx = "실제 결과 집계 중"; dot = "off"; }
   else { st = tradingToday ? "장 마감" : "휴장"; nx = `${dayName(a0.target_date)} 예상 시작가 · 밤사이 30분마다 업데이트`; dot = "off"; }
-  $("#status").innerHTML = `<span class="st-dot ${dot}"></span><b>${st}</b><span class="st-sep">·</span><span>다음: ${nx}</span>
+  $("#status").innerHTML = `<span class="st-dot st-${dot}"></span><b>${st}</b><span class="st-sep">·</span><span>다음: ${nx}</span>
     <span class="st-upd">업데이트 ${DATA.generated_at.slice(11)}</span>`;
 }
 
