@@ -636,7 +636,8 @@ function renderNext() {
   const hm = new Intl.DateTimeFormat("en-GB", { timeZone: "Asia/Seoul", hour: "2-digit", minute: "2-digit" }).format(now);
   const inSession = a0.target_date === today && hm >= "09:00" && hm < "15:30";   // 장중엔 숨김 (오늘 예측 화면을 봐야 할 때)
   if (!a0.pred || inSession || a0.target_date < today) { el.innerHTML = ""; el.style.display = "none"; return; }
-  if (a0.target_date === today && hm >= "15:30") {   // 장 마감 직후: 아직 내일 계산 전 → 안내만
+  // 장 마감 직후 ~ 야간선물 반영 전(18:10): 예비값은 숨기고 안내만
+  if ((a0.target_date === today && hm >= "15:30") || (a0.target_date > today && a0.night == null && a0.kind !== "morning")) {
     el.style.display = "";
     el.innerHTML = `<div class="nx-head"><b>다음 거래일 예상 시작가</b> <span class="badge wait">곧 업데이트</span></div>
       <div class="nx-wait">🌙 장 마감 후 내일 예상을 계산하고 있어요. <b>야간선물이 시작되면 18:10에 업데이트돼요.</b>

@@ -224,7 +224,9 @@ def make(log, assets, day):
         if act:
             r.append(dict(base, a_high=act["high"], a_low=act["low"], a_close=act["close"]))
     made = []
-    if all(a.get("pred") for a in assets) and assets[0].get("target_date", "") > day:  # 장 마감 뒤 ~ 다음 거래일 전
+    a0 = assets[0]
+    if (all(a.get("pred") for a in assets) and a0.get("target_date", "") > day      # 장 마감 뒤 ~ 다음 거래일 전
+            and (a0.get("night") is not None or a0.get("kind") == "morning")):    # 야간선물·미국장 반영된 뒤에만 (예비값은 안 만듦)
         next_card(assets, dt.datetime.now().strftime("%Y-%m-%d %H:%M"), OUT / "next.png")
         made.append("다음날")
     if len(m) == len(assets):
