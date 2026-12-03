@@ -155,6 +155,7 @@ def make(log, assets):
         f"<language>ko</language><lastBuildDate>{format_datetime(now)}</lastBuildDate>{rss_items}</channel></rss>\n", encoding="utf-8")
 
     urls = [(f"{BASE}/", now.date().isoformat(), "daily", "1.0"), (f"{BASE}/daily/", now.date().isoformat(), "daily", "0.8")]
+    urls += [(f"{BASE}/stock.html?s={a['id']}", now.date().isoformat(), "daily", "0.9") for a in assets]  # 종목 페이지
     urls += [(u, d, "weekly", "0.6") for d, _, _, u in items]
     (SITE / "sitemap.xml").write_text(
         '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
