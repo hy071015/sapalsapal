@@ -82,7 +82,7 @@ def summary_line(rows):
 
 def day_page(day, rows):
     has_act = all(act for _, _, act in rows)
-    title = f"{kday(day)} 코스피200·삼성전자·SK하이닉스 고가·저가 예측" + (" vs 실제 결과" if has_act else "") + " | 사팔사팔"
+    title = f"{kday(day)} 코스피·삼성전자·SK하이닉스 고가·저가 예측" + (" vs 실제 결과" if has_act else "") + " | 사팔사팔"
     desc = f"{kday(day)} 9:30 예측: " + summary_line(rows)
     trs = []
     notes = []
@@ -138,7 +138,7 @@ def make(log, assets):
                   for d in days)
     (out / "index.html").write_text(page(
         "지난 고가·저가 예측과 실제 결과 모음 | 사팔사팔",
-        "사팔사팔이 매일 9:30에 예측한 코스피200·삼성전자·SK하이닉스·삼성전기·현대차의 상방·하방과 실제 결과를 날짜별로 모았어요.",
+        "사팔사팔이 매일 9:30에 예측한 코스피·삼성전자·SK하이닉스·삼성전기·현대차의 상방·하방과 실제 결과를 날짜별로 모았어요.",
         f"{BASE}/daily/",
         f"<h1>지난 예측과 실제 결과</h1><p class=\"muted\">틀린 날도 전부 그대로 남겨둬요.</p><ul class=\"list\">{lis}</ul>"
         '<a class="cta" href="/">오늘 예측 보러 가기 →</a>'), encoding="utf-8")
@@ -151,7 +151,7 @@ def make(log, assets):
     (SITE / "rss.xml").write_text(
         '<?xml version="1.0" encoding="UTF-8"?>\n<rss version="2.0"><channel>'
         f"<title>사팔사팔 - 오늘 고가·저가 예측</title><link>{BASE}/</link>"
-        "<description>매일 9:30 코스피200·삼성전자·SK하이닉스·삼성전기·현대차의 오늘 고가·저가 예측과 실제 결과</description>"
+        "<description>매일 9:30 코스피·삼성전자·SK하이닉스·삼성전기·현대차의 오늘 고가·저가 예측과 실제 결과</description>"
         f"<language>ko</language><lastBuildDate>{format_datetime(now)}</lastBuildDate>{rss_items}</channel></rss>\n", encoding="utf-8")
 
     urls = [(f"{BASE}/", now.date().isoformat(), "daily", "1.0"), (f"{BASE}/daily/", now.date().isoformat(), "daily", "0.8")]

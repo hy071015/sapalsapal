@@ -39,8 +39,10 @@ LOG = ROOT / "site" / "log.json"
 ASSETS = [
     # 코스피200: 실제 지수 (일봉은 한투, 과거 분봉은 야후 ^KS200, 오늘 분봉은 한투). 2026-11-23 KODEX200 ETF 환산에서 변경
     # early_proxy: 지수는 과거 분봉이 없어서 장 초반 30분 지표는 KODEX 200 ETF 1분봉(069500)으로 계산
-    dict(id="kospi200", name="코스피200", ticker="^KS200", kis_index="2001", early_proxy=("kodex200", "069500"),
-         unit="pt", decimals=2, drivers=["NQ=F", "ES=F", "EWY"], vkospi=True),
+    # 2026-12-03 맨 위 지수를 코스피200 → 코스피로 변경 (사람들이 제일 많이 보는 숫자). 옵션 만기 예측만 코스피200 지수로 계산
+    dict(id="kospi", name="코스피", ticker="^KS11", kis_index="0001", early_proxy=("kodex200", "069500"),
+         unit="pt", decimals=2, drivers=["NQ=F", "ES=F", "EWY"], vkospi=True,
+         expiry_index=dict(id="kospi200", name="코스피200", kis_index="2001")),
     dict(id="samsung", name="삼성전자", ticker="005930.KS", unit="원", decimals=0,
          drivers=["EWY", "^SOX", "NQ=F", "MU", "NVDA"]),
     dict(id="hynix", name="SK하이닉스", ticker="000660.KS", unit="원", decimals=0,
@@ -864,7 +866,20 @@ def load_night(now):
     return s.sort_index(), live
 
 
-def run_asset(a, daily, intra, now, log, mode, bars5, vk=None, kis=None, night=None):
+def expiry_for(a, kr, lv, vk_vol, exp_daily):
+    """만기 예측. expiry_index가 있으면(코스피) 옵션 기준인 코스피200 지수로 계산해요."""
+    ei = a.get("expiry_index")
+    if not ei or exp_daily is None:
+        return expiry_ranges(kr, lv, vk_vol)
+    k2 = clean_korean(exp_daily)
+    vv = vk_vol.reindex(k2.index).ffill(limit=3) if vk_vol is not None else None
+    rows = expiry_ranges(k2, lambda p: round(p, 2), vv)
+    for r in rows:
+        r.update(index=ei["name"], index_close=round(float(k2.Close.iloc[-1]), 2))
+    return rows
+
+
+def run_asset(a, daily, intra, now, log, mode, bars5, vk=None, kis=None, night=None, exp_daily=None):
     kr = clean_korean(daily[a["ticker"]])
     df, f_morning, f_evening, next_day = build_frame(kr, a["drivers"], daily)
     use_vk = a.get("vkospi") and vk is not None
@@ -1045,7 +1060,7 @@ def run_asset(a, daily, intra, now, log, mode, bars5, vk=None, kis=None, night=N
         pred_pct=dict(open=pct(pred.p_gap), high=pct(pred.p_hi), low=pct(pred.p_lo), close=pct(pred.p_cl)),
         drivers=drivers, stats=day_stats(wf_m), evening_stats=day_stats(wf_e), history=history,
         today=dict(date=today_key, **log[today_key][a["id"]]) if a["id"] in log.get(today_key, {}) else None,
-        mid_stats=mid_stats, open_stats=open_stats, live=live, expiry=expiry_ranges(kr, lv, vk_vol),
+        mid_stats=mid_stats, open_stats=open_stats, live=live, expiry=expiry_for(a, kr, lv, vk_vol, exp_daily),
     )
 
 
@@ -1181,6 +1196,7 @@ def main():
                      | {t for a in ASSETS for t in a["drivers"]} | set(COMMON) | {"EWY", "^KS11"} | set(REF_TICKERS))
     print(f"[{now:%Y-%m-%d %H:%M}] 일별 시세 받는 중... ({len(tickers)}개)")
     daily = fetch_daily(tickers)
+    exp_daily = {}
     for a in ASSETS:
         if a.get("kis_index"):
             d = load_index_daily(a)
@@ -1188,6 +1204,8 @@ def main():
                 raise SystemExit(f"{a['name']} 지수 일봉을 못 받았어요 (한투 연결 확인 필요)")
             daily[a["ticker"]] = d
             print(f"{a['name']} 실제 지수 일봉 {len(d)}일 (한투)")
+            if a.get("expiry_index"):  # 만기 예측용 코스피200 지수
+                exp_daily[a["id"]] = load_index_daily(a["expiry_index"])
         else:
             patch_stock_daily(a, daily)
     print("VKOSPI 받는 중... (KRX Open API)")
@@ -1207,7 +1225,7 @@ def main():
     log = json.loads(LOG.read_text(encoding="utf-8")) if LOG.exists() else {}
     results = []
     for a in ASSETS:
-        r = run_asset(a, daily, intra, now, log, args.mode, bars5, vk, kis.get(a["ticker"]), night)
+        r = run_asset(a, daily, intra, now, log, args.mode, bars5, vk, kis.get(a["ticker"]), night, exp_daily.get(a["id"]))
         s, e, ms = r["stats"], r["evening_stats"], r["mid_stats"]
         print(f"\n[{r['name']}] {r['target_date']} ({'아침 확정' if r['kind'] == 'morning' else '저녁 예비'}) "
               f"예상 고가 {r['pred']['high']:,} / 저가 {r['pred']['low']:,}")

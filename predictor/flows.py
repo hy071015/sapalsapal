@@ -43,7 +43,7 @@ def zscore(s: pd.Series, window: int = 120) -> pd.Series:
 def flow_features(asset_id: str) -> pd.DataFrame:
     """날짜 d 행에는 'd일 아침 9:30에 알 수 있는' 전날까지의 수급 지표가 들어가요 (하루 밀어서)."""
     out = {}
-    stock = load_folder(asset_id) if asset_id != "kospi200" else None
+    stock = load_folder(asset_id) if asset_id not in ("kospi200", "kospi") else None
     if stock is not None:
         for c in ("foreign", "inst", "indiv"):
             out[f"fl_{c}_1"] = zscore(stock[c])

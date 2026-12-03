@@ -9,12 +9,12 @@
 <meta name="naver-site-verification" content="fcabb44e97a76ec3ee15e144941d265eecd7e50d">
 <meta name="google-site-verification" content="9o0yD5Lu8W--l6r8Vustwm93KTmhKelF-IHIulXl46A">
 <meta name="theme-color" content="#161B22">
-<meta name="description" content="사팔사팔은 삼성전자, SK하이닉스, 코스피200, 삼성전기, 현대차의 내일 시작가(야간선물·미국장 반영, 밤 30분마다 업데이트)와 오늘 고가(상방)·저가(하방)를 AI로 예측하는 단타 참고 사이트입니다. 12시 30분 오후 예측, 위클리·월물 만기 예측, 코스피 공포탐욕지수도 제공합니다.">
-<meta name="keywords" content="사팔사팔, 코스피200 예측, 삼성전자 주가 예측, SK하이닉스 주가 예측, 오늘 고가 저가 예측, 단타, 코스피 공포탐욕지수, 옵션 만기">
+<meta name="description" content="사팔사팔은 코스피 지수, 삼성전자, SK하이닉스, 삼성전기, 현대차의 내일 시작가(야간선물·미국장 반영, 밤 30분마다 업데이트)와 오늘 고가(상방)·저가(하방)를 AI로 예측하는 단타 참고 사이트입니다. 12시 30분 오후 예측, 위클리·월물 만기 예측, 코스피 공포탐욕지수도 제공합니다.">
+<meta name="keywords" content="사팔사팔, 코스피 예측, 코스피 내일 예상, 코스피200 만기, 삼성전자 주가 예측, SK하이닉스 주가 예측, 오늘 고가 저가 예측, 단타, 코스피 공포탐욕지수, 옵션 만기">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="사팔사팔">
 <meta property="og:title" content="사팔사팔 - 삼성전자·SK하이닉스·현대차 내일 시작가, 오늘 고가·저가 AI 예측">
-<meta property="og:description" content="내일 시작가는 야간선물·미국장 반영해 밤 30분마다, 오늘 고가·저가는 매일 9:30에 AI로 예측해요. 삼성전자·SK하이닉스·코스피200·삼성전기·현대차">
+<meta property="og:description" content="내일 시작가는 야간선물·미국장 반영해 밤 30분마다, 오늘 고가·저가는 매일 9:30에 AI로 예측해요. 코스피·삼성전자·SK하이닉스·삼성전기·현대차">
 <meta property="og:url" content="https://sapalsapal.com/">
 <meta property="og:image" content="https://sapalsapal.com/og.png">
 <meta property="og:locale" content="ko_KR">
@@ -425,7 +425,7 @@ footer { margin-top: 24px; font-size: 12px; color: var(--muted); border-top: 1px
     <details class="about-site">
       <summary>사팔사팔은 어떤 사이트인가요?</summary>
       <p><b>사팔사팔</b>(sapalsapal.com)은 짧게 사고파는 단타 투자자를 위해, 매일 장 초반에
-      <b>코스피200, 삼성전자, SK하이닉스, 삼성전기, 현대차</b>의 <b>오늘 고가(상방)와 저가(하방)</b>를 예측해 보여주는 참고 사이트예요.
+      <b>코스피 지수, 삼성전자, SK하이닉스, 삼성전기, 현대차</b>의 <b>오늘 고가(상방)와 저가(하방)</b>를 예측해 보여주는 참고 사이트예요.
       "오늘 주가의 머리와 발바닥이 어디쯤일까?"를 숫자로 알려드려요.</p>
       <div class="about-grid">
         <div>
@@ -489,7 +489,7 @@ footer { margin-top: 24px; font-size: 12px; color: var(--muted); border-top: 1px
     </div>
     <div class="sumrow" id="modalSum"></div>
     <div class="chart-box"><canvas id="dayChart"></canvas></div>
-    <div class="note">5분봉 · 빨간 점선 = 9:30 예상 상방, 파란 점선 = 9:30 예상 하방, 회색 선 = 종가, 세로 점선 = 9:30 예상치 공개 시점. 종목은 15:30 종가까지 나와요. 코스피200 지수는 2026-11-23부터 15:30까지, 그 전 날짜는 15:00까지만 있어요.</div>
+    <div class="note">5분봉 · 빨간 점선 = 9:30 예상 상방, 파란 점선 = 9:30 예상 하방, 회색 선 = 종가, 세로 점선 = 9:30 예상치 공개 시점. 종목은 15:30 종가까지 나와요. 코스피 지수는 2026-12-04부터 15:30까지, 그 전 날짜는 15:00까지만 있어요.</div>
   </div>
 </div>
 
@@ -610,15 +610,17 @@ function gaugeHtml(a, p, ref) {
 
 function expiryHtml(a) {
   const d = a.decimals;
-  const all = a.expiry.flatMap((x) => [x.low, x.high]).concat(a.prev_close);
+  const k2 = a.expiry[0] && a.expiry[0].index;            // 코스피 → 옵션 기준인 코스피200 지수로 계산
+  const base = k2 ? a.expiry[0].index_close : a.prev_close, nm = k2 ? `${k2} 지수` : a.name;
+  const all = a.expiry.flatMap((x) => [x.low, x.high]).concat(base);
   const x = scaleOf(all);
   const has50 = a.expiry.every((e) => e.low50 != null);
   return `
     <div class="dhead">
-      <h2>${a.name} · 만기일 예상 범위</h2>
+      <h2>${nm} · 옵션 만기일 예상 범위</h2>
       <span class="badge">${has50 ? "50% · 80% 확률 범위" : "80% 확률 범위"}</span>
     </div>
-    <div class="small" style="margin-top:6px">기준가 ${fmt(a.prev_close, d)} (${a.prev_date} 종가) · 각 만기일 장 마감 가격이 들어올 것으로 보이는 범위예요.
+    <div class="small" style="margin-top:6px">${k2 ? `코스피200 옵션은 <b>코스피200 지수</b>로 정산돼서 만기 예측은 코스피200 기준으로 보여드려요.<br>` : ""}기준가 ${fmt(base, d)} (${a.prev_date} 종가) · 각 만기일 장 마감 가격이 들어올 것으로 보이는 범위예요.
       ${has50 ? "진한 막대 = 50% 범위(반반 확률), 옅은 막대 = 80% 범위, " : ""}검은 선 = 기준가.</div>
     <div class="exp-list">${a.expiry.map((e) => `
       <div class="exp">
@@ -626,7 +628,7 @@ function expiryHtml(a) {
         <div class="track">
           <div class="seg${has50 ? " seg80" : ""}" style="left:${x(e.low)}%;right:${100 - x(e.high)}%"></div>
           ${has50 ? `<div class="seg" style="left:${x(e.low50)}%;right:${100 - x(e.high50)}%"></div>` : ""}
-          <div class="mk" style="left:${x(a.prev_close)}%"></div></div>
+          <div class="mk" style="left:${x(base)}%"></div></div>
         ${has50 ? `
         <div class="exp-v">
           <div class="down"><small>50% 하단</small>${fmt(e.low50, d)}<span>${sign(e.low50_pct)}</span></div>
@@ -641,8 +643,8 @@ function expiryHtml(a) {
         <div class="s">최근 1년 실제 적중률 ${e.cover}% (목표 80%)</div>`}
       </div>`).join("")}
     </div>
-    <div class="note">※ ${a.id === "kospi200" ? "코스피200은 VKOSPI(한국거래소 통계정보)로" : "최근 변동성으로"} 만기까지 움직일 폭을 계산해요.
-      만기일 가격을 한 점으로 맞히는 방법(최대 고통 가격 등)도 3년치로 검증했지만 '지금 가격'보다 못 맞혀서, 확률 범위로 보여드려요.${a.id !== "kospi200" ? " 개별 종목도 코스피200 옵션 만기일을 기준으로 보여드려요." : ""}</div>
+    <div class="note">※ ${k2 ? "코스피200은 VKOSPI(한국거래소 통계정보)로" : "최근 변동성으로"} 만기까지 움직일 폭을 계산해요.
+      만기일 가격을 한 점으로 맞히는 방법(최대 고통 가격 등)도 3년치로 검증했지만 '지금 가격'보다 못 맞혀서, 확률 범위로 보여드려요.${!k2 ? " 개별 종목도 코스피200 옵션 만기일을 기준으로 보여드려요." : ""}</div>
     ${a.note ? `<div class="note">※ ${a.note}</div>` : ""}`;
 }
 
@@ -673,7 +675,7 @@ function bigCard(a) {
          <div class="bc-open"><span class="bc-lb">전일 종가</span><b>${fmt(a.prev_close, d)}</b></div>
          <div class="bc-foot">${a.target_date > kstToday() ? "야간선물이 시작되면 18:10에 내일 예상 시작가가 나와요" : "9:30에 시작가를 보고 상방·하방을 계산해요"}</div>`;
   }
-  return `<a class="bc${a.id === "kospi200" ? " bc-wide" : ""}" href="stock.html?s=${a.id}"><div class="bc-nm">${a.name}<span class="bc-go">자세히 ›</span></div>${main}</a>`;
+  return `<a class="bc${a.id === "kospi" ? " bc-wide" : ""}" href="stock.html?s=${a.id}"><div class="bc-nm">${a.name}<span class="bc-go">자세히 ›</span></div>${main}</a>`;
 }
 function renderHome() {
   tab = "day";
@@ -793,7 +795,7 @@ function toast(msg) {
 const INFO = {
   about: ["사이트 소개", `
     <p><b>사팔사팔</b>은 짧게 사고파는 분들이 장 초반에 참고할 수 있도록,
-    <b>코스피200과 주요 종목(삼성전자·SK하이닉스·삼성전기·현대차)의 오늘 상방·하방</b>을 매일 계산해 보여주는 사이트예요.</p>
+    <b>코스피 지수와 주요 종목(삼성전자·SK하이닉스·삼성전기·현대차)의 오늘 상방·하방</b>을 매일 계산해 보여주는 사이트예요.</p>
     <h4>무엇을 보여주나요?</h4>
     <ul>
       <li><b>오늘 예측</b>: 9:30에 발표하는 오늘의 상방(예상 고가)·하방(예상 저가), 점심 이후 오후 예측</li>
@@ -812,7 +814,7 @@ const INFO = {
     <p>실제 <b>시작가</b>를 기준점으로, 밤사이 미국 시장(나스닥·S&amp;P500 선물, 한국 ETF(EWY), 반도체지수, 엔비디아·마이크론 등),
     공포지수(VIX), 원/달러 환율, 최근 변동폭과 흐름을 함께 넣어 계산해요.
     종목은 <b>9:00~9:30 장 초반 30분의 실제 움직임</b>(시작가 이후 방향, 9:30까지의 고가·저가)도 함께 넣어요. 검증해 보니 오차가 26~52% 줄었어요.
-    코스피200은 여기에 전날 <b>VKOSPI</b>(코스피 공포지수, 한국거래소 통계정보)도 함께 넣어요. 검증해 보니 코스피200에서만 효과가 있었어요.
+    코스피 지수는 여기에 전날 <b>VKOSPI</b>(코스피 공포지수, 한국거래소 통계정보)도 함께 넣어요. 검증해 보니 지수에서만 효과가 있었어요.
     과거 약 6년 동안 "이런 날엔 시작가에서 위로·아래로 이만큼 움직였다"는 관계를 통계 모델(분위 회귀)로 학습했고,
     상방·하방은 평균이 아니라 <b>가장 흔하게 나온 값(중앙값)</b>을 맞히도록 만들었어요. 모델은 20거래일마다 최신 데이터로 다시 학습해요.</p>
     <h4>오후 예측 (12:30)</h4>
@@ -833,8 +835,8 @@ const INFO = {
       <li>예측은 틀릴 수 있어요. 특히 시장 전체가 하루 종일 한쪽으로 밀리는 날(추세일)에는 크게 빗나갈 수 있어요.</li>
       <li>시세는 공개된 데이터를 사용하며 <b>약 20분 지연</b>돼요. 실시간 시세가 아니에요.</li>
       <li>모든 가격은 <b>KRX 정규장(9:00~15:30)</b> 기준이에요. 넥스트레이드(NXT) 프리·애프터마켓 거래는 포함하지 않아요.</li>
-      <li>분봉 차트는 15:30 종가까지 나와요. 단, 코스피200 지수의 2026-11-23 이전 날짜는 15:00까지만 있어요.</li>
-      <li>코스피200은 실제 코스피200 지수로 계산해요.</li>
+      <li>분봉 차트는 15:30 종가까지 나와요. 단, 코스피 지수의 2026-12-04 이전 날짜는 15:00까지만 있어요.</li>
+      <li>맨 위 지수는 실제 코스피 지수로 계산하고, 옵션 만기 예측만 코스피200 지수로 계산해요.</li>
       <li>데이터 제공처 사정이나 휴장일 등으로 업데이트가 늦어지거나 빠질 수 있어요.</li>
       <li>방문 통계는 Cloudflare Web Analytics로 집계해요. 쿠키를 쓰지 않고, 개인을 알아볼 수 있는 정보는 모으지 않아요.</li>
     </ul>`],
