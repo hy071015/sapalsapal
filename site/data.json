@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-03 18:40",
+ "generated_at": "2026-12-03 18:55",
  "assets": [
   {
    "id": "kospi",
@@ -13,17 +13,17 @@
    "ready": false,
    "kind": "evening",
    "prev_close": 5518.27,
-   "night": -0.72,
+   "night": -1.16,
    "pred": {
-    "open": 5511.39,
-    "high": 5559.87,
-    "low": 5415.49
+    "open": 5496.57,
+    "high": 5541.42,
+    "low": 5396.96
    },
    "pred_pct": {
-    "open": -0.125,
-    "high": 0.754,
-    "low": -1.862,
-    "close": -0.665
+    "open": -0.393,
+    "high": 0.42,
+    "low": -2.198,
+    "close": -1.041
    },
    "drivers": [],
    "stats": {
@@ -905,21 +905,21 @@
    },
    "mid_stats": {
     "days": 250,
-    "up_rate": 33.6,
-    "dn_rate": 36.0,
+    "up_rate": 34.0,
+    "dn_rate": 36.4,
     "up_acc": 80.0,
     "dn_acc": 76.0,
-    "up_gain": 39.1,
-    "dn_gain": 26.6,
-    "band_cover": 74.0,
-    "mae_close": 1.027,
-    "base_mae_close": 1.005,
+    "up_gain": 39.3,
+    "dn_gain": 27.2,
+    "band_cover": 75.2,
+    "mae_close": 1.057,
+    "base_mae_close": 1.027,
     "without_morning": {
      "up_acc": 81.2,
-     "dn_acc": 76.8,
-     "up_gain": 40.9,
-     "dn_gain": 26.9,
-     "band_cover": 74.8
+     "dn_acc": 76.4,
+     "up_gain": 41.2,
+     "dn_gain": 27.4,
+     "band_cover": 75.6
     }
    },
    "open_stats": {
@@ -1027,17 +1027,17 @@
    "ready": false,
    "kind": "evening",
    "prev_close": 201000,
-   "night": -0.72,
+   "night": -1.16,
    "pred": {
-    "open": 199100,
-    "high": 202500,
-    "low": 194500
+    "open": 198100,
+    "high": 201500,
+    "low": 193600
    },
    "pred_pct": {
-    "open": -0.931,
-    "high": 0.784,
-    "low": -3.229,
-    "close": -1.524
+    "open": -1.425,
+    "high": 0.33,
+    "low": -3.693,
+    "close": -2.008
    },
    "drivers": [],
    "stats": {
@@ -2151,17 +2151,17 @@
    "ready": false,
    "kind": "evening",
    "prev_close": 1337000,
-   "night": -0.72,
+   "night": -1.16,
    "pred": {
-    "open": 1327000,
-    "high": 1368000,
-    "low": 1291000
+    "open": 1319000,
+    "high": 1361000,
+    "low": 1284000
    },
    "pred_pct": {
-    "open": -0.747,
-    "high": 2.342,
-    "low": -3.433,
-    "close": -0.73
+    "open": -1.341,
+    "high": 1.798,
+    "low": -3.984,
+    "close": -1.307
    },
    "drivers": [],
    "stats": {
@@ -3275,17 +3275,17 @@
    "ready": false,
    "kind": "evening",
    "prev_close": 1060000,
-   "night": -0.72,
+   "night": -1.16,
    "pred": {
-    "open": 1054000,
-    "high": 1103000,
-    "low": 1023000
+    "open": 1049000,
+    "high": 1098000,
+    "low": 1018000
    },
    "pred_pct": {
-    "open": -0.524,
-    "high": 4.086,
-    "low": -3.464,
-    "close": 0.973
+    "open": -1.039,
+    "high": 3.621,
+    "low": -3.943,
+    "close": 0.475
    },
    "drivers": [],
    "stats": {
@@ -4395,17 +4395,17 @@
    "ready": false,
    "kind": "evening",
    "prev_close": 280000,
-   "night": -0.72,
+   "night": -1.16,
    "pred": {
-    "open": 279500,
-    "high": 285000,
-    "low": 273000
+    "open": 278500,
+    "high": 284500,
+    "low": 272500
    },
    "pred_pct": {
-    "open": -0.218,
-    "high": 1.811,
-    "low": -2.42,
-    "close": -0.425
+    "open": -0.508,
+    "high": 1.524,
+    "low": -2.695,
+    "close": -0.699
    },
    "drivers": [],
    "stats": {
@@ -6000,11 +6000,11 @@
    {
     "name": "WTI 유가",
     "unit": "달러",
-    "value": 86.26,
+    "value": 86.09,
     "date": "2026-12-03",
-    "chg": -0.73,
-    "chg_pct": -0.839,
-    "chg_20": -2.111,
+    "chg": -0.9,
+    "chg_pct": -1.035,
+    "chg_20": -2.304,
     "history": [
      [
       "06/15",
@@ -6484,18 +6484,18 @@
      ],
      [
       "12/03",
-      86.26
+      86.09
      ]
     ]
    },
    {
     "name": "브렌트 유가",
     "unit": "달러",
-    "value": 91.72,
+    "value": 91.5,
     "date": "2026-12-03",
-    "chg": -3.61,
-    "chg_pct": -3.787,
-    "chg_20": -3.065,
+    "chg": -3.83,
+    "chg_pct": -4.018,
+    "chg_20": -3.297,
     "history": [
      [
       "06/15",
@@ -6975,7 +6975,7 @@
      ],
      [
       "12/03",
-      91.72
+      91.5
      ]
     ]
    }
@@ -6988,7 +6988,7 @@
    "date": "2026-12-02"
   },
   "fear_greed": {
-   "score": 34.2,
+   "score": 34.1,
    "label": "공포",
    "date": "2026-12-03",
    "prev": 34.0,
@@ -7012,12 +7012,12 @@
     },
     {
      "name": "원화 흐름",
-     "score": 65.5,
+     "score": 66.3,
      "desc": "최근 20일 원/달러 (원화 약세일수록 공포)"
     },
     {
      "name": "글로벌 위험선호",
-     "score": 26.9,
+     "score": 25.7,
      "desc": "미국 VIX 수준 (높을수록 공포)"
     }
    ],
@@ -7500,7 +7500,7 @@
     ],
     [
      "12/03",
-     34.2
+     34.1
     ]
    ],
    "kospi": [
