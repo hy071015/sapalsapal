@@ -779,7 +779,20 @@ function tickRound(p) {
   return Math.round(p / 1000) * 1000;
 }
 const lvRound = (a, v) => (a.unit === "원" ? tickRound(v) : Math.round(v * 100) / 100);
+async function bnRefs(L) {
+  // 서버(미국)는 바이낸스가 막혀 기준가가 비어 있어요 → 브라우저가 직전 장 마감(15:30) 15분봉 종가를 직접 받아요
+  const t0 = Date.parse(`${DATA.assets[0].prev_date}T15:30:00+09:00`);
+  for (const p of L) {
+    if (p.bn_ref) continue;
+    const k = await fetch(`https://fapi.binance.com/fapi/v1/klines?symbol=${p.bn}&interval=15m&endTime=${t0 - 1}&limit=1`).then((x) => x.json());
+    if (!k.length || t0 - (k[0][0] + 900000) > 7200000) throw new Error("no ref");
+    p.bn_ref = +k[0][4];
+  }
+}
 async function livePrices(L) {
+  if (liveSrc !== "hl") {
+    try { await bnRefs(L); } catch (e) { liveSrc = "hl"; }
+  }
   if (liveSrc !== "hl" && L.every((p) => p.bn_ref)) {
     try {
       const syms = [...new Set(L.map((p) => p.bn))];
