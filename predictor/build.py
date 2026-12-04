@@ -843,7 +843,9 @@ def load_night(now):
     hist = json.loads(f.read_text(encoding="utf-8")) if f.exists() else {}
     live = None
     t = now.time()
-    if t >= dt.time(18, 5) or t < dt.time(9, 0):
+    last_f = DATA_DIR / "night_live.json"  # 마지막으로 받은 야간선물 (주말·휴일 낮에 한투가 값을 안 줄 때 사용)
+    off_day = not is_trading_day(now.date())  # 주말·휴일: 하루 종일 금요일(직전) 밤 마감값 유지 (2026-12-05 주말 업데이트)
+    if t >= dt.time(18, 5) or t < dt.time(9, 0) or off_day:
         try:
             import kis_api
             nf = kis_api.night_futures()
@@ -856,11 +858,18 @@ def load_night(now):
             else:
                 target = next_trading_day(pd.Timestamp(now.date()))
             live = (target, nf["ret"])
+            last_f.parent.mkdir(parents=True, exist_ok=True)
+            last_f.write_text(json.dumps(dict(target=target.strftime("%Y-%m-%d"), ret=nf["ret"])), encoding="utf-8")
             print(f"코스피200 야간선물 {nf['night']} (정규장 종가 {nf['day_close']} 대비 {nf['ret'] * 100:+.2f}%) → {target.date()} 예측에 반영")
             if dt.time(5, 0) <= t < dt.time(9, 0) and is_trading_day(now.date()):  # 야간 마감 뒤 = 확정값 저장
                 hist[target.strftime("%Y-%m-%d")] = round(nf["ret"], 6)
                 f.parent.mkdir(parents=True, exist_ok=True)
                 f.write_text(json.dumps(hist, indent=0), encoding="utf-8")
+    if live is None and off_day and last_f.exists():
+        x = json.loads(last_f.read_text(encoding="utf-8"))
+        if pd.Timestamp(x["target"]) == next_trading_day(pd.Timestamp(now.date())):
+            live = (pd.Timestamp(x["target"]), x["ret"])
+            print(f"휴장일: 마지막 야간선물 {x['ret'] * 100:+.2f}% 사용 → {x['target']} 예측")
     s = pd.Series(hist, dtype=float)
     s.index = pd.to_datetime(s.index)
     return s.sort_index(), live
@@ -879,7 +888,48 @@ def expiry_for(a, kr, lv, vk_vol, exp_daily):
     return rows
 
 
-def run_asset(a, daily, intra, now, log, mode, bars5, vk=None, kis=None, night=None, exp_daily=None):
+PERP_MIN_DAYS = 40  # 해외 선물 신호 기록이 이만큼 있어야 사용
+
+
+def perp_name(aid):
+    import perp as P
+    return P.NAMES.get(P.SOURCES[aid][0], aid)
+
+
+def load_perp(now):
+    """해외 무기한 선물 신호. 반환: (과거 기록 {종목: {날짜: 신호}}, 지금 {종목: (대상 날짜, 신호, 출처)})."""
+    try:
+        import perp as P
+    except Exception:  # noqa: BLE001
+        return None
+    today = pd.Timestamp(now.date())
+    # 지난 거래일 쌍 (기울기 학습용 기록 채우기)
+    days, d = [], prev_trading_day_or_same(today - pd.Timedelta(days=1)) if now.time() < dt.time(8, 55) else prev_trading_day_or_same(today)
+    for _ in range(10):
+        p = prev_trading_day_or_same(d - pd.Timedelta(days=1))
+        days.append((p, d))
+        d = p
+    path = DATA_DIR / "perp_sig.json"
+    try:
+        hist = P.update_history(path, days)
+    except Exception as e:  # noqa: BLE001
+        print("해외 선물 기록 실패:", str(e)[:80])
+        hist = json.loads(path.read_text(encoding="utf-8")) if path.exists() else {}
+    live = {}
+    in_session = is_trading_day(now.date()) and dt.time(9, 0) <= now.time() < dt.time(15, 30)
+    if not in_session:
+        target = today if (is_trading_day(now.date()) and now.time() < dt.time(9, 0)) else next_trading_day(today)
+        prev = prev_trading_day_or_same(target - pd.Timedelta(days=1))
+        for aid in P.SOURCES:
+            s, src = P.signal(aid, prev)
+            if s is not None:
+                live[aid] = (target, s, src)
+        if live:
+            print("해외 선물:", ", ".join(f"{k} {v[1] * 100:+.2f}%({v[2]})" for k, v in live.items()))
+    return hist, live
+
+
+def run_asset(a, daily, intra, now, log, mode, bars5, vk=None, kis=None, night=None, exp_daily=None, perp=None):
     kr = clean_korean(daily[a["ticker"]])
     df, f_morning, f_evening, next_day = build_frame(kr, a["drivers"], daily)
     use_vk = a.get("vkospi") and vk is not None
@@ -893,6 +943,7 @@ def run_asset(a, daily, intra, now, log, mode, bars5, vk=None, kis=None, night=N
     wf_m, wf_e = walk_forward(valid_m, f_morning), walk_forward(valid_e, f_evening)
     pred_m = predict_rows(valid_m, df.iloc[[-1]], f_morning).iloc[0]
     pred_e = predict_rows(valid_e, df.iloc[[-1]], f_evening).iloc[0]
+    base_m, base_e = pred_m, pred_e  # 해외 선물 섞기용 (야간선물 넣기 전 기본 모델)
     night_used = None
     if night is not None:  # 야간선물이 있으면 다음 날 예측만 야간선물을 더한 모델로 (성적표는 기존 모델 그대로)
         hist_n, live_n = night
@@ -913,6 +964,23 @@ def run_asset(a, daily, intra, now, log, mode, bars5, vk=None, kis=None, night=N
     main_last = daily["EWY"].index[-1]
     ready = bool(main_last >= kr.index[-1])
     pred, kind = (pred_m, "morning") if ready else (pred_e, "evening")
+    perp_used = None
+    if perp and a["id"] in perp[1] and perp[1][a["id"]][0] == next_day:
+        # 해외 무기한 선물(주말에도 거래) 신호와 기본 모델 시작가를 섞어요. 기울기는 최근 120거래일로 학습
+        sig, src = perp[1][a["id"]][1], perp[1][a["id"]][2]
+        h = pd.Series(perp[0].get(a["id"], {}), dtype=float)
+        h.index = pd.to_datetime(h.index)
+        x = pd.DataFrame({"sig": h}).join(wf_m[["p_gap", "gap"]], how="inner").dropna().tail(120)
+        if len(x) >= PERP_MIN_DAYS:
+            X = np.c_[x.p_gap, x.sig]
+            coef = np.linalg.solve(X.T @ X + 1e-6 * np.eye(2), X.T @ x.gap)
+            g = float(coef @ [(base_m if kind == "morning" else base_e).p_gap, sig])
+            d = g - float(pred.p_gap)
+            pred = pred.copy()
+            for c in ("p_gap", "p_hi", "p_lo", "p_cl"):
+                pred[c] = float(pred[c]) + d
+            perp_used = dict(ret=round(sig * 100, 2), src=src, name=perp_name(a["id"]))
+            print(f"  [{a['id']}] 해외 선물({src}) {sig * 100:+.2f}% → 예상 시작가 {g * 100:+.2f}% (기울기 {coef.round(2)})")
 
     scale, note = 1.0, None
     if a.get("level_ticker") and a["level_ticker"] in daily:
@@ -1055,7 +1123,7 @@ def run_asset(a, daily, intra, now, log, mode, bars5, vk=None, kis=None, night=N
     return dict(
         id=a["id"], name=a["name"], unit=a["unit"], decimals=a["decimals"], note=note,
         target_date=tgt, prev_date=kr.index[-1].strftime("%Y-%m-%d"),
-        us_date=main_last.strftime("%Y-%m-%d"), ready=ready, kind=kind, prev_close=lv(prev_close), night=night_used,
+        us_date=main_last.strftime("%Y-%m-%d"), ready=ready, kind=kind, prev_close=lv(prev_close), night=night_used, perp=perp_used,
         pred=dict(open=level(pred.p_gap), high=level(pred.p_hi), low=level(pred.p_lo)),
         pred_pct=dict(open=pct(pred.p_gap), high=pct(pred.p_hi), low=pct(pred.p_lo), close=pct(pred.p_cl)),
         drivers=drivers, stats=day_stats(wf_m), evening_stats=day_stats(wf_e), history=history,
@@ -1216,6 +1284,7 @@ def main():
     bars5 = fetch_5m([a["ticker"] for a in ASSETS])
     kis = collect_kis(now)
     night = load_night(now)
+    perp = load_perp(now)
     collect_kis_minutes(now)
     apply_kis_minutes(intra, bars5)
     missing = [t for t in tickers if t not in daily]
@@ -1225,7 +1294,7 @@ def main():
     log = json.loads(LOG.read_text(encoding="utf-8")) if LOG.exists() else {}
     results = []
     for a in ASSETS:
-        r = run_asset(a, daily, intra, now, log, args.mode, bars5, vk, kis.get(a["ticker"]), night, exp_daily.get(a["id"]))
+        r = run_asset(a, daily, intra, now, log, args.mode, bars5, vk, kis.get(a["ticker"]), night, exp_daily.get(a["id"]), perp)
         s, e, ms = r["stats"], r["evening_stats"], r["mid_stats"]
         print(f"\n[{r['name']}] {r['target_date']} ({'아침 확정' if r['kind'] == 'morning' else '저녁 예비'}) "
               f"예상 고가 {r['pred']['high']:,} / 저가 {r['pred']['low']:,}")
