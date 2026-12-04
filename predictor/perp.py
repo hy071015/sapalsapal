@@ -15,7 +15,7 @@ KST = dt.timezone(dt.timedelta(hours=9))
 SOURCES = {
     "kospi": ("EWYUSDT", "xyz:EWY"),
     "samsung": ("SAMSUNGUSDT", "xyz:SMSN"),
-    "hynix": ("SKHYNIXUSDT", "xyz:SKHY"),
+    "hynix": ("SKHYNIXUSDT", "xyz:SKHX"),  # xyz:SKHY는 다른 상품 (2026-12-05 확인)
     "semco": ("EWYUSDT", "xyz:EWY"),      # 삼성전기는 선물이 없어 한국 ETF(EWY)로 대신
     "hyundai": ("HYUNDAIUSDT", "xyz:HYUNDAI"),
 }
