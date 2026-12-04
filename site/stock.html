@@ -142,6 +142,8 @@ h1.logo .logo-text { color: var(--text); }
 .back:hover { color: var(--text); }
 @media (max-width: 640px) { #cards.bigcards { grid-template-columns: 1fr; } .bc-open b { font-size: 26px; }
   .bc-wide .bc-main { display: block; } .bc-wide .bc-hl { margin-top: 12px; } }
+.nx-upd { margin: 6px 0 2px; color: var(--muted); }
+.nx-info-btn { margin-left: 6px; }
 .nx-pp { display: block; font-size: 11px; font-weight: 500; color: var(--muted); }
 .share-btn { background: var(--soft); color: var(--text); border: 1px solid var(--line); border-radius: 999px;
   padding: 5px 14px; font-size: 13px; font-weight: 700; cursor: pointer; font-family: inherit; }
@@ -739,12 +741,18 @@ function renderNext() {
   el.innerHTML = `
     <div class="nx-head"><b>다음 거래일 예상 시작가</b> <span class="small">${dayName(a0.target_date)}</span>
       <span class="badge ${ready ? "ready" : "wait"}">${ready ? "미국장 반영" : "예비 · 미국장 전"}</span>
-      <button class="share-btn" id="shareNext" aria-label="다음 거래일 예상 공유하기"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15V3m0 0L7.5 7.5M12 3l4.5 4.5M5 12v7a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>공유</button></div>
+      <button class="share-btn" id="shareNext" aria-label="다음 거래일 예상 공유하기"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15V3m0 0L7.5 7.5M12 3l4.5 4.5M5 12v7a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>공유</button>
+      <button class="share-btn nx-info-btn" id="nxInfoBtn" aria-expanded="false" aria-controls="nxInfo">ⓘ 설명</button></div>
     ${a0.night == null && !ready ? `<div class="nx-wait">🌙 지금은 오늘 장 마감 기준 예비값이에요. <b>야간선물이 시작되면 18:10에 업데이트돼요.</b></div>` : ""}
-    <div class="nx-sub small">${A.some((a) => a.perp) ? `<b>해외 무기한 선물(${a0.perp ? a0.perp.src : "바이낸스"} · 주말에도 거래)</b> 반영 · ` : ""}${a0.night != null ? `<b>코스피200 야간선물 ${sign(a0.night)}</b> 반영 · ` : ""}${ready ? "밤사이 미국 시장(나스닥·S&P 선물, 반도체, EWY 등)을 반영했어요." : "미국장이 열리면 더 반영돼서 바뀌어요."}
+    <div class="nx-upd small">🔄 30분마다 업데이트 · ${DATA.generated_at.slice(5).replace("-", "/")} 계산</div>
+    <div class="nx-sub small" id="nxInfo" hidden>${A.some((a) => a.perp) ? `<b>해외 무기한 선물(${a0.perp ? a0.perp.src : "바이낸스"} · 주말에도 거래)</b> 반영 · ` : ""}${a0.night != null ? `<b>코스피200 야간선물 ${sign(a0.night)}</b> 반영 · ` : ""}${ready ? "밤사이 미국 시장(나스닥·S&P 선물, 반도체, EWY 등)을 반영했어요." : "미국장이 열리면 더 반영돼서 바뀌어요."}
       ${DATA.generated_at.slice(5).replace("-", "/")} 계산 · 지난 1년 시작가 방향 적중 ${accTxt}
-      <br><b>🔄 장 마감 뒤 ~ 다음 날 아침, 주말에도 30분마다 새로 계산해요</b> (해외 선물은 24시간 거래 · 코스피·삼성전기는 한국 ETF(EWY) 선물로 대신 반영)</div>
+      <br>장 마감 뒤 ~ 다음 날 아침, 주말에도 30분마다 새로 계산해요 (해외 선물은 24시간 거래 · 코스피·삼성전기는 한국 ETF(EWY) 선물로 대신 반영)</div>
     <div class="nx-list"><div class="nx-row nx-th small"><div>종목</div><div>예상 시작가</div><div>예상 범위(저가~고가)</div></div>${rows}</div>`;
+  $("#nxInfoBtn").onclick = (e) => {
+    const box = $("#nxInfo"), open = box.hidden;
+    box.hidden = !open; e.currentTarget.setAttribute("aria-expanded", String(open));
+  };
   $("#shareNext").onclick = () => {
     const day = a0.target_date.slice(5).replace("-", "/");
     const head = `[사팔사팔] ${day} 예상 시작가${a0.night != null ? ` (야간선물 ${sign(a0.night)} 반영)` : ""}`;
