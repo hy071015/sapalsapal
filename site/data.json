@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-04 19:10",
+ "generated_at": "2026-12-04 19:14",
  "assets": [
   {
    "id": "kospi",
@@ -13,17 +13,17 @@
    "ready": false,
    "kind": "evening",
    "prev_close": 5241.55,
-   "night": 0.66,
+   "night": null,
    "pred": {
-    "open": 5279.29,
-    "high": 5419.32,
-    "low": 5113.99
+    "open": 5264.91,
+    "high": 5400.25,
+    "low": 5102.79
    },
    "pred_pct": {
-    "open": 0.72,
-    "high": 3.391,
-    "low": -2.434,
-    "close": 0.94
+    "open": 0.446,
+    "high": 3.028,
+    "low": -2.647,
+    "close": 0.437
    },
    "drivers": [],
    "stats": {
@@ -917,21 +917,21 @@
    },
    "mid_stats": {
     "days": 250,
-    "up_rate": 34.0,
-    "dn_rate": 36.0,
-    "up_acc": 80.4,
-    "dn_acc": 75.6,
-    "up_gain": 39.6,
-    "dn_gain": 26.7,
-    "band_cover": 73.6,
-    "mae_close": 1.03,
-    "base_mae_close": 1.006,
+    "up_rate": 34.4,
+    "dn_rate": 36.4,
+    "up_acc": 80.0,
+    "dn_acc": 76.0,
+    "up_gain": 39.5,
+    "dn_gain": 27.3,
+    "band_cover": 74.4,
+    "mae_close": 1.055,
+    "base_mae_close": 1.027,
     "without_morning": {
-     "up_acc": 81.6,
-     "dn_acc": 76.8,
-     "up_gain": 41.4,
-     "dn_gain": 27.1,
-     "band_cover": 74.8
+     "up_acc": 81.2,
+     "dn_acc": 76.4,
+     "up_gain": 41.3,
+     "dn_gain": 27.7,
+     "band_cover": 76.0
     }
    },
    "open_stats": {
@@ -1051,17 +1051,17 @@
    "ready": false,
    "kind": "evening",
    "prev_close": 188800,
-   "night": 0.66,
+   "night": null,
    "pred": {
-    "open": 190300,
-    "high": 198300,
-    "low": 183800
+    "open": 189800,
+    "high": 197600,
+    "low": 183600
    },
    "pred_pct": {
-    "open": 0.778,
-    "high": 5.047,
-    "low": -2.633,
-    "close": 1.253
+    "open": 0.515,
+    "high": 4.681,
+    "low": -2.776,
+    "close": 0.796
    },
    "drivers": [],
    "stats": {
@@ -2187,17 +2187,17 @@
    "ready": false,
    "kind": "evening",
    "prev_close": 1253000,
-   "night": 0.66,
+   "night": null,
    "pred": {
-    "open": 1275000,
-    "high": 1337000,
+    "open": 1271000,
+    "high": 1332000,
     "low": 1216000
    },
    "pred_pct": {
-    "open": 1.72,
-    "high": 6.678,
-    "low": -2.925,
-    "close": 1.999
+    "open": 1.466,
+    "high": 6.302,
+    "low": -2.973,
+    "close": 1.586
    },
    "drivers": [],
    "stats": {
@@ -3323,17 +3323,17 @@
    "ready": false,
    "kind": "evening",
    "prev_close": 965000,
-   "night": 0.66,
+   "night": null,
    "pred": {
-    "open": 976000,
-    "high": 1030000,
-    "low": 932000
+    "open": 975000,
+    "high": 1026000,
+    "low": 931000
    },
    "pred_pct": {
-    "open": 1.171,
-    "high": 6.772,
-    "low": -3.458,
-    "close": 2.44
+    "open": 1.046,
+    "high": 6.294,
+    "low": -3.509,
+    "close": 1.98
    },
    "drivers": [],
    "stats": {
@@ -4455,17 +4455,17 @@
    "ready": false,
    "kind": "evening",
    "prev_close": 269500,
-   "night": 0.66,
+   "night": null,
    "pred": {
-    "open": 271500,
-    "high": 281000,
+    "open": 270500,
+    "high": 280000,
     "low": 261000
    },
    "pred_pct": {
-    "open": 0.815,
-    "high": 4.249,
-    "low": -3.24,
-    "close": 0.431
+    "open": 0.399,
+    "high": 3.818,
+    "low": -3.088,
+    "close": 0.241
    },
    "drivers": [],
    "stats": {
@@ -6563,11 +6563,11 @@
    {
     "name": "브렌트 유가",
     "unit": "달러",
-    "value": 91.13,
+    "value": 91.11,
     "date": "2026-12-04",
-    "chg": -1.81,
-    "chg_pct": -1.947,
-    "chg_20": -7.285,
+    "chg": -1.83,
+    "chg_pct": -1.969,
+    "chg_20": -7.305,
     "history": [
      [
       "06/16",
@@ -7047,7 +7047,7 @@
      ],
      [
       "12/04",
-      91.13
+      91.11
      ]
     ]
    }
@@ -7060,7 +7060,7 @@
    "date": "2026-12-03"
   },
   "fear_greed": {
-   "score": 34.0,
+   "score": 33.9,
    "label": "공포",
    "date": "2026-12-04",
    "prev": 34.7,
@@ -7084,7 +7084,7 @@
     },
     {
      "name": "원화 흐름",
-     "score": 79.5,
+     "score": 79.1,
      "desc": "최근 20일 원/달러 (원화 약세일수록 공포)"
     },
     {
@@ -7572,7 +7572,7 @@
     ],
     [
      "12/04",
-     34.0
+     33.9
     ]
    ],
    "kospi": [
