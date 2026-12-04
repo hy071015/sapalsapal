@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-04 17:57",
+ "generated_at": "2026-12-04 18:10",
  "assets": [
   {
    "id": "kospi",
@@ -13,17 +13,17 @@
    "ready": false,
    "kind": "evening",
    "prev_close": 5241.55,
-   "night": null,
+   "night": 0.5,
    "pred": {
-    "open": 5264.91,
-    "high": 5400.25,
-    "low": 5102.79
+    "open": 5274.21,
+    "high": 5412.98,
+    "low": 5107.67
    },
    "pred_pct": {
-    "open": 0.446,
-    "high": 3.028,
-    "low": -2.647,
-    "close": 0.437
+    "open": 0.623,
+    "high": 3.271,
+    "low": -2.554,
+    "close": 0.805
    },
    "drivers": [],
    "stats": {
@@ -917,21 +917,21 @@
    },
    "mid_stats": {
     "days": 250,
-    "up_rate": 34.0,
-    "dn_rate": 36.0,
-    "up_acc": 80.4,
-    "dn_acc": 75.6,
-    "up_gain": 39.6,
-    "dn_gain": 26.7,
-    "band_cover": 73.6,
-    "mae_close": 1.03,
-    "base_mae_close": 1.006,
+    "up_rate": 34.4,
+    "dn_rate": 36.4,
+    "up_acc": 80.0,
+    "dn_acc": 76.0,
+    "up_gain": 39.5,
+    "dn_gain": 27.3,
+    "band_cover": 74.4,
+    "mae_close": 1.055,
+    "base_mae_close": 1.027,
     "without_morning": {
-     "up_acc": 81.6,
-     "dn_acc": 76.8,
-     "up_gain": 41.4,
-     "dn_gain": 27.1,
-     "band_cover": 74.8
+     "up_acc": 81.2,
+     "dn_acc": 76.4,
+     "up_gain": 41.3,
+     "dn_gain": 27.7,
+     "band_cover": 76.0
     }
    },
    "open_stats": {
@@ -1051,17 +1051,17 @@
    "ready": false,
    "kind": "evening",
    "prev_close": 188800,
-   "night": null,
+   "night": 0.5,
    "pred": {
-    "open": 189800,
-    "high": 197600,
-    "low": 183600
+    "open": 189900,
+    "high": 198000,
+    "low": 183500
    },
    "pred_pct": {
-    "open": 0.515,
-    "high": 4.681,
-    "low": -2.776,
-    "close": 0.796
+    "open": 0.599,
+    "high": 4.883,
+    "low": -2.8,
+    "close": 1.079
    },
    "drivers": [],
    "stats": {
@@ -2187,17 +2187,17 @@
    "ready": false,
    "kind": "evening",
    "prev_close": 1253000,
-   "night": null,
+   "night": 0.5,
    "pred": {
-    "open": 1271000,
-    "high": 1332000,
-    "low": 1216000
+    "open": 1272000,
+    "high": 1334000,
+    "low": 1214000
    },
    "pred_pct": {
-    "open": 1.466,
-    "high": 6.302,
-    "low": -2.973,
-    "close": 1.586
+    "open": 1.506,
+    "high": 6.481,
+    "low": -3.123,
+    "close": 1.791
    },
    "drivers": [],
    "stats": {
@@ -3323,17 +3323,17 @@
    "ready": false,
    "kind": "evening",
    "prev_close": 965000,
-   "night": null,
+   "night": 0.5,
    "pred": {
     "open": 975000,
-    "high": 1026000,
-    "low": 931000
+    "high": 1029000,
+    "low": 930000
    },
    "pred_pct": {
-    "open": 1.046,
-    "high": 6.294,
-    "low": -3.509,
-    "close": 1.98
+    "open": 0.985,
+    "high": 6.604,
+    "low": -3.631,
+    "close": 2.26
    },
    "drivers": [],
    "stats": {
@@ -4455,17 +4455,17 @@
    "ready": false,
    "kind": "evening",
    "prev_close": 269500,
-   "night": null,
+   "night": 0.5,
    "pred": {
-    "open": 270500,
-    "high": 280000,
-    "low": 261000
+    "open": 271500,
+    "high": 280500,
+    "low": 260500
    },
    "pred_pct": {
-    "open": 0.399,
-    "high": 3.818,
-    "low": -3.088,
-    "close": 0.241
+    "open": 0.709,
+    "high": 4.145,
+    "low": -3.339,
+    "close": 0.333
    },
    "drivers": [],
    "stats": {
@@ -6072,11 +6072,11 @@
    {
     "name": "WTI 유가",
     "unit": "달러",
-    "value": 83.31,
+    "value": 83.17,
     "date": "2026-12-04",
-    "chg": -1.05,
-    "chg_pct": -1.245,
-    "chg_20": -7.965,
+    "chg": -1.19,
+    "chg_pct": -1.411,
+    "chg_20": -8.12,
     "history": [
      [
       "06/16",
@@ -6556,18 +6556,18 @@
      ],
      [
       "12/04",
-      83.31
+      83.17
      ]
     ]
    },
    {
     "name": "브렌트 유가",
     "unit": "달러",
-    "value": 91.69,
+    "value": 91.47,
     "date": "2026-12-04",
-    "chg": -1.25,
-    "chg_pct": -1.345,
-    "chg_20": -6.715,
+    "chg": -1.47,
+    "chg_pct": -1.582,
+    "chg_20": -6.939,
     "history": [
      [
       "06/16",
@@ -7047,7 +7047,7 @@
      ],
      [
       "12/04",
-      91.69
+      91.47
      ]
     ]
    }
@@ -7084,7 +7084,7 @@
     },
     {
      "name": "원화 흐름",
-     "score": 79.1,
+     "score": 79.5,
      "desc": "최근 20일 원/달러 (원화 약세일수록 공포)"
     },
     {
