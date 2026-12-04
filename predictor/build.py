@@ -1245,6 +1245,55 @@ def build_events(start="2026-11-01", end="2027-12-31"):
     return sorted(ev, key=lambda x: (x["date"], x["type"]))
 
 
+def heatmap(now):
+    """코스피 히트맵: 시가총액 상위 30종목 (목록·시총 = 한투 순위, 등락률 = 야후 KRX 정규장 종가).
+    한투 순위의 현재가는 장 마감 뒤 NXT 시간외 거래가 섞여서(2026-12-04 삼성 188,800 → 190,900) 등락률은 야후로 계산해요."""
+    cache = DATA_DIR / "heatmap_list.json"
+    rows = []
+    try:
+        import kis_api
+        d = kis_api.get("/uapi/domestic-stock/v1/ranking/market-cap", "FHPST01740000", {
+            "fid_input_price_2": "", "fid_cond_mrkt_div_code": "J", "fid_cond_scr_div_code": "20174", "fid_div_cls_code": "0",
+            "fid_input_iscd": "0001", "fid_trgt_cls_code": "0", "fid_trgt_exls_cls_code": "0", "fid_input_price_1": "", "fid_vol_cnt": ""})
+        rows = [dict(code=r["mksc_shrn_iscd"], name=r["hts_kor_isnm"], cap=int(r["stck_avls"]), live=float(r["prdy_ctrt"]))
+                for r in d.get("output") or []]
+        if len(rows) >= 20:
+            cache.parent.mkdir(parents=True, exist_ok=True)
+            cache.write_text(json.dumps(rows, ensure_ascii=False), encoding="utf-8")
+    except Exception as e:  # noqa: BLE001
+        print("히트맵 목록 실패:", str(e)[:80])
+    if len(rows) < 20:
+        if not cache.exists():
+            return None
+        rows = json.loads(cache.read_text(encoding="utf-8"))
+    in_session = is_trading_day(now.date()) and dt.time(9, 0) <= now.time() < dt.time(15, 30)
+    if in_session:  # 장중: 한투 실시간 등락률 (장중엔 KRX·NXT 가격이 거의 같음)
+        items = [dict(n=r["name"], c=r["live"], cap=r["cap"]) for r in rows if r.get("live") is not None]
+        return dict(at=f"{now:%H:%M} 장중", items=items) if items else None
+    # 장 밖: 마지막 거래일 KRX 종가 ÷ 그 전 거래일 KRX 종가 (하루 한 번 계산해서 보관)
+    today = pd.Timestamp(now.date())
+    day = today if (is_trading_day(now.date()) and now.time() >= dt.time(15, 31)) else prev_trading_day_or_same(today - pd.Timedelta(days=1))
+    prev = prev_trading_day_or_same(day - pd.Timedelta(days=1))
+    cf = DATA_DIR / "heatmap_close.json"
+    old = json.loads(cf.read_text(encoding="utf-8")) if cf.exists() else {}
+    if old.get("date") != day.strftime("%Y-%m-%d") or len(old.get("items", [])) < 20:
+        try:
+            import kis_api
+            items = []
+            for r in rows:
+                c1, c0 = kis_api.close_krx(r["code"], day.strftime("%Y%m%d")), kis_api.close_krx(r["code"], prev.strftime("%Y%m%d"))
+                if c1 and c0:
+                    items.append(dict(n=r["name"], c=round((c1 / c0 - 1) * 100, 2), cap=r["cap"]))
+            if len(items) >= 20:
+                old = dict(date=day.strftime("%Y-%m-%d"), items=items)
+                cf.write_text(json.dumps(old, ensure_ascii=False), encoding="utf-8")
+        except Exception as e:  # noqa: BLE001
+            print("히트맵 종가 실패:", str(e)[:80])
+    if not old.get("items"):
+        return None
+    return dict(at=f"{pd.Timestamp(old['date']):%m/%d} 마감", items=old["items"])
+
+
 def reference(daily):
     items = []
     for t, (name, unit, dec) in REF_TICKERS.items():
@@ -1328,6 +1377,10 @@ def main():
         ref["vkospi"] = dict(value=round(float(vk.iloc[-1]), 2), chg=round(float(vk.iloc[-1] - vk.iloc[-2]), 2),
                              chg_pct=pct(vk.iloc[-1] / vk.iloc[-2] - 1), chg_20=pct(vk.iloc[-1] / vk.iloc[-21] - 1),
                              date=vk.index[-1].strftime("%Y-%m-%d"))
+    try:
+        ref["heatmap"] = heatmap(now)
+    except Exception as e:  # noqa: BLE001
+        print("히트맵 실패:", str(e)[:100])
     fg = ref["fear_greed"]
     print(f"\n[참고지표] 코스피 공포탐욕지수 {fg['score']} ({fg['label']}) · "
           + " · ".join(f"{x['name']} {x['value']}{x['unit']}" for x in ref["items"]))

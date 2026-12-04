@@ -161,6 +161,18 @@ def minute_bars_day(code: str, day: str) -> list[list]:
     return [rows[k] for k in sorted(rows)]
 
 
+def close_krx(code: str, day: str) -> float | None:
+    """그날 KRX 정규장 종가 (15:30 종가 동시호가 1분봉). 한투 현재가·일봉은 NXT 시간외가 섞일 수 있어서 이걸 써요."""
+    d = get(f"{Q}/inquire-time-dailychartprice", "FHKST03010230", {
+        "FID_COND_MRKT_DIV_CODE": "J", "FID_INPUT_ISCD": code, "FID_INPUT_HOUR_1": "153000",
+        "FID_INPUT_DATE_1": day, "FID_PW_DATA_INCU_YN": "N", "FID_FAKE_TICK_INCU_YN": ""})
+    rows = [r for r in d.get("output2") or [] if r.get("stck_bsop_date") == day and float(r.get("stck_prpr") or 0) > 0]
+    if not rows:
+        return None
+    rows.sort(key=lambda r: r.get("stck_cntg_hour", ""))
+    return float(rows[-1]["stck_prpr"])
+
+
 def stock_daily_recent(code: str, days: int = 100) -> list[dict]:
     """종목 최근 일봉 (수정주가, 최대 100일). 반환: [{date, open, high, low, close, volume}] 시간순."""
     end = dt.date.today()
