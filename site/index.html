@@ -8,7 +8,7 @@
 <link rel="canonical" href="https://sapalsapal.com/">
 <meta name="naver-site-verification" content="fcabb44e97a76ec3ee15e144941d265eecd7e50d">
 <meta name="google-site-verification" content="9o0yD5Lu8W--l6r8Vustwm93KTmhKelF-IHIulXl46A">
-<meta name="theme-color" content="#161B22">
+<meta name="theme-color" content="#FFFFFF">
 <meta name="description" content="사팔사팔은 코스피 지수, 삼성전자, SK하이닉스, 삼성전기, 현대차의 내일 시작가(야간선물·미국장 반영, 밤 30분마다 업데이트)와 오늘 고가(상방)·저가(하방)를 AI로 예측하는 단타 참고 사이트입니다. 12시 30분 오후 예측, 위클리·월물 만기 예측, 코스피 공포탐욕지수도 제공합니다.">
 <meta name="keywords" content="사팔사팔, 코스피 예측, 코스피 내일 예상, 코스피200 만기, 삼성전자 주가 예측, SK하이닉스 주가 예측, 오늘 고가 저가 예측, 단타, 코스피 공포탐욕지수, 옵션 만기">
 <meta property="og:type" content="website">
@@ -28,13 +28,7 @@
   --bg: #f4f5f8; --card: #ffffff; --text: #14171c; --muted: #6b7280; --line: #e5e7eb;
   --up: #e5383b; --down: #2f6fe4; --accent: #111827; --soft: #f1f3f6; --warn: #b45309; --ok: #16a34a;
 }
-@media (prefers-color-scheme: dark) {
-  :root:not([data-theme="light"]) {
-    --bg: #0e1116; --card: #161b22; --text: #e6e9ee; --muted: #9aa3ae; --line: #262d36;
-    --up: #ff5a5f; --down: #5b9bff; --accent: #e6e9ee; --soft: #1d232c; --warn: #f2b45a; --ok: #4ade80;
-  }
-}
-:root[data-theme="dark"] {
+:root[data-theme="dark"] {  /* 기본은 하얀 화면, 버튼으로만 다크 (2026-12-04) */
   --bg: #0e1116; --card: #161b22; --text: #e6e9ee; --muted: #9aa3ae; --line: #262d36;
   --up: #ff5a5f; --down: #5b9bff; --accent: #e6e9ee; --soft: #1d232c; --warn: #f2b45a; --ok: #4ade80;
 }
@@ -509,12 +503,13 @@ const dayName = (s) => {
 };
 
 /* ── 테마 ── */
-const THEMES = [["system", "🖥️ 자동"], ["light", "☀️ 라이트"], ["dark", "🌙 다크"]];
-let theme = "system";
-try { theme = localStorage.getItem("theme") || "system"; } catch (e) {}
+const THEMES = [["light", "☀️ 라이트"], ["dark", "🌙 다크"]];
+let theme = "light";
+try { theme = localStorage.getItem("theme") === "dark" ? "dark" : "light"; } catch (e) {}
 function applyTheme() {
-  if (theme === "system") document.documentElement.removeAttribute("data-theme");
-  else document.documentElement.setAttribute("data-theme", theme);
+  document.documentElement.setAttribute("data-theme", theme);
+  const tc = document.querySelector('meta[name="theme-color"]');
+  if (tc) tc.content = theme === "dark" ? "#161B22" : "#FFFFFF";
   $("#themeBtn").textContent = THEMES.find((t) => t[0] === theme)[1];
   if (DATA) renderDetail();
 }
@@ -1330,8 +1325,6 @@ fetch("data.json?t=" + Date.now())
   .then((r) => r.json())
   .then((d) => { DATA = d; renderStatus(); if (STOCK) { renderStock(); } else { renderNext(); renderHome(); } })
   .catch(() => { $("#detail").innerHTML = '<div class="err">데이터를 불러오지 못했어요. 잠시 후 다시 시도해 주세요.</div>'; });
-
-matchMedia("(prefers-color-scheme: dark)").addEventListener("change", () => DATA && renderDetail());
 </script>
 <!-- Cloudflare Web Analytics (쿠키 없이 방문 수만 집계) --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "55f1c274ae1f44a8b2efd8fc8debf4d4"}'></script><!-- End Cloudflare Web Analytics -->
 </body>
