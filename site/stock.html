@@ -142,6 +142,13 @@ h1.logo .logo-text { color: var(--text); }
 .back:hover { color: var(--text); }
 @media (max-width: 640px) { #cards.bigcards { grid-template-columns: 1fr; } .bc-open b { font-size: 26px; }
   .bc-wide .bc-main { display: block; } .bc-wide .bc-hl { margin-top: 12px; } }
+.lv-badge { display: inline-flex; align-items: center; gap: 4px; font-size: 11px; font-weight: 800; color: var(--up); letter-spacing: .5px; }
+.lv-badge[hidden] { display: none; }
+.bc-open .lv-badge { font-size: 11px; margin-left: auto; align-self: center; }
+.lv-badge i { width: 7px; height: 7px; border-radius: 50%; background: var(--up); animation: lv-pulse 1.4s infinite; }
+@keyframes lv-pulse { 0%, 100% { opacity: 1; } 50% { opacity: .25; } }
+.lv-up, .lv-dn { transition: background .1s; border-radius: 4px; }
+.lv-up { background: rgba(229,56,59,.18); } .lv-dn { background: rgba(47,111,228,.18); }
 .nx-upd { margin: 6px 0 2px; color: var(--muted); }
 .nx-info-btn { margin-left: 6px; }
 .nx-pp { display: block; font-size: 11px; font-weight: 500; color: var(--muted); }
@@ -667,7 +674,7 @@ function bigCard(a) {
     const showPred = a.pred && (a.night != null || a.kind === "morning" || a.perp);
     main = showPred
       ? `<div class="bc-tag"><span class="st-dot st-wait"></span>${dayName(a.target_date)} 예상 시작가</div>
-         <div class="bc-open"><b class="${cls(a.pred_pct.open)}">${fmt(a.pred.open, d)}</b><span class="${cls(a.pred_pct.open)}">${sign(a.pred_pct.open)}</span></div>
+         <div class="bc-open"><b class="${cls(a.pred_pct.open)}" data-lv-open="${a.id}">${fmt(a.pred.open, d)}</b><span class="${cls(a.pred_pct.open)}" data-lv-pct="${a.id}">${sign(a.pred_pct.open)}</span>${a.perp && a.perp.coef ? `<span class="lv-badge" hidden></span>` : ""}</div>
          <div class="bc-foot">전일 종가 ${fmt(a.prev_close, d)} · 상방·하방은 9:30에 공개돼요</div>`
       : `<div class="bc-tag"><span class="st-dot"></span>9:30 상방·하방 공개 예정</div>
          <div class="bc-open"><span class="bc-lb">전일 종가</span><b>${fmt(a.prev_close, d)}</b></div>
@@ -680,6 +687,7 @@ function renderHome() {
   $("#cards").classList.add("bigcards");
   $("#cards").style.display = "";
   $("#cards").innerHTML = DATA.assets.map(bigCard).join("");
+  if (DATA.assets.some((a) => a.perp && a.perp.coef)) startLive();
   ["#detail", "#past", "#exp"].forEach((q) => { $(q).style.display = "none"; });
   if (chart) { chart.destroy(); chart = null; }
 }
@@ -733,22 +741,23 @@ function renderNext() {
   const accTxt = accs.length ? `${Math.min(...accs).toFixed(0)}~${Math.max(...accs).toFixed(0)}%` : "";
   const rows = A.map((a) => {
     const d = a.decimals, p = a.pred, q = a.pred_pct;
-    return `<div class="nx-row"><div class="nx-nm">${a.name}${a.perp ? `<small class="nx-pp" title="${a.perp.name} 무기한 선물 (${a.perp.src}) · 직전 장 마감 대비">해외 ${sign(a.perp.ret)}</small>` : ""}</div>
-      <div class="nx-v"><b class="${cls(q.open)}">${fmt(p.open, d)}</b><span class="${cls(q.open)}">${sign(q.open)}</span></div>
-      <div class="nx-r small">${fmt(p.low, d)} ~ ${fmt(p.high, d)}</div></div>`;
+    return `<div class="nx-row"><div class="nx-nm">${a.name}${a.perp ? `<small class="nx-pp" data-lv-perp="${a.id}" title="${a.perp.name} 무기한 선물 · 직전 장 마감 대비">해외 ${sign(a.perp.ret)}</small>` : ""}</div>
+      <div class="nx-v"><b class="${cls(q.open)}" data-lv-open="${a.id}">${fmt(p.open, d)}</b><span class="${cls(q.open)}" data-lv-pct="${a.id}">${sign(q.open)}</span></div>
+      <div class="nx-r small" data-lv-rng="${a.id}">${fmt(p.low, d)} ~ ${fmt(p.high, d)}</div></div>`;
   }).join("");
   el.style.display = "";
   el.innerHTML = `
-    <div class="nx-head"><b>다음 거래일 예상 시작가</b> <span class="small">${dayName(a0.target_date)}</span>
+    <div class="nx-head"><b>다음 거래일 예상 시작가</b> <span class="small">${dayName(a0.target_date)}</span> <span class="lv-badge" hidden></span>
       <span class="badge ${ready ? "ready" : "wait"}">${ready ? "미국장 반영" : "예비 · 미국장 전"}</span>
       <button class="share-btn" id="shareNext" aria-label="다음 거래일 예상 공유하기"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15V3m0 0L7.5 7.5M12 3l4.5 4.5M5 12v7a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>공유</button>
       <button class="share-btn nx-info-btn" id="nxInfoBtn" aria-expanded="false" aria-controls="nxInfo">ⓘ 설명</button></div>
     ${a0.night == null && !ready ? `<div class="nx-wait">🌙 지금은 오늘 장 마감 기준 예비값이에요. <b>야간선물이 시작되면 18:10에 업데이트돼요.</b></div>` : ""}
-    <div class="nx-upd small">🔄 30분마다 업데이트 · ${DATA.generated_at.slice(5).replace("-", "/")} 계산</div>
+    <div class="nx-upd small">${A.some((a) => a.perp && a.perp.coef) ? "⚡ 해외 선물 가격을 실시간으로 반영해요 · 전체 모델은 30분마다 다시 계산" : "🔄 30분마다 업데이트"} · ${DATA.generated_at.slice(5).replace("-", "/")} 계산</div>
     <div class="nx-sub small" id="nxInfo" hidden>${A.some((a) => a.perp) ? `<b>해외 무기한 선물(${a0.perp ? a0.perp.src : "바이낸스"} · 주말에도 거래)</b> 반영 · ` : ""}${a0.night != null ? `<b>코스피200 야간선물 ${sign(a0.night)}</b> 반영 · ` : ""}${ready ? "밤사이 미국 시장(나스닥·S&P 선물, 반도체, EWY 등)을 반영했어요." : "미국장이 열리면 더 반영돼서 바뀌어요."}
       ${DATA.generated_at.slice(5).replace("-", "/")} 계산 · 지난 1년 시작가 방향 적중 ${accTxt}
       <br>장 마감 뒤 ~ 다음 날 아침, 주말에도 30분마다 새로 계산해요 (해외 선물은 24시간 거래 · 코스피·삼성전기는 한국 ETF(EWY) 선물로 대신 반영)</div>
     <div class="nx-list"><div class="nx-row nx-th small"><div>종목</div><div>예상 시작가</div><div>예상 범위(저가~고가)</div></div>${rows}</div>`;
+  startLive();
   $("#nxInfoBtn").onclick = (e) => {
     const box = $("#nxInfo"), open = box.hidden;
     box.hidden = !open; e.currentTarget.setAttribute("aria-expanded", String(open));
@@ -759,6 +768,60 @@ function renderNext() {
     const body = A.map((a) => `${a.name} ${fmt(a.pred.open, a.decimals)} (${sign(a.pred_pct.open)})`).join("\n");
     shareText(`${head}\n${body}`);
   };
+}
+
+
+/* ── 실시간: 해외 선물 가격을 브라우저가 직접 받아 예상 시작가를 2초마다 다시 계산 ──
+   예상 시작가 = 전일 종가 × (1 + a×기본모델 + b×해외선물 변동률), a·b·기본모델은 서버가 30분마다 계산 (data.json perp) */
+let liveTimer = null, liveSrc = null;
+function tickRound(p) {
+  for (const [l, k] of [[2000, 1], [5000, 5], [20000, 10], [50000, 50], [200000, 100], [500000, 500]]) if (p < l) return Math.round(p / k) * k;
+  return Math.round(p / 1000) * 1000;
+}
+const lvRound = (a, v) => (a.unit === "원" ? tickRound(v) : Math.round(v * 100) / 100);
+async function livePrices(L) {
+  if (liveSrc !== "hl" && L.every((p) => p.bn_ref)) {
+    try {
+      const syms = [...new Set(L.map((p) => p.bn))];
+      const r = await Promise.all(syms.map((s) => fetch(`https://fapi.binance.com/fapi/v1/ticker/price?symbol=${s}`)
+        .then((x) => { if (!x.ok) throw new Error(x.status); return x.json(); })));
+      const m = {}; r.forEach((x) => { m[x.symbol] = +x.price; });
+      liveSrc = "bn";
+      return { src: "바이낸스", get: (p) => m[p.bn] / p.bn_ref - 1 };
+    } catch (e) { liveSrc = "hl"; }
+  }
+  const j = await fetch("https://api.hyperliquid.xyz/info", { method: "POST", headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ type: "allMids", dex: "xyz" }) }).then((x) => x.json());
+  return { src: "하이퍼리퀴드", get: (p) => (p.hl_ref ? +j[p.hl] / p.hl_ref - 1 : NaN) };
+}
+async function liveTick() {
+  const A = DATA.assets.filter((a) => a.perp && a.perp.coef);
+  if (!A.length) return;
+  let P;
+  try { P = await livePrices(A.map((a) => a.perp)); } catch (e) { return; }
+  A.forEach((a) => {
+    const p = a.perp, s = P.get(p);
+    if (!isFinite(s)) return;
+    const g = p.coef[0] * p.base + p.coef[1] * s, q = g * 100;
+    const open = lvRound(a, p.pc * (1 + g)), hi = lvRound(a, p.pc * (1 + g + p.hi_off)), lo = lvRound(a, p.pc * (1 + g + p.lo_off));
+    document.querySelectorAll(`[data-lv-open="${a.id}"]`).forEach((el) => {
+      const nw = fmt(open, a.decimals);
+      if (el.textContent !== nw) {
+        const upTick = open > parseFloat(el.textContent.replace(/,/g, ""));
+        el.textContent = nw; el.className = cls(q);
+        el.classList.add(upTick ? "lv-up" : "lv-dn"); setTimeout(() => el.classList.remove("lv-up", "lv-dn"), 700);
+      }
+    });
+    document.querySelectorAll(`[data-lv-pct="${a.id}"]`).forEach((el) => { el.textContent = sign(q); el.className = cls(q); });
+    document.querySelectorAll(`[data-lv-rng="${a.id}"]`).forEach((el) => { el.textContent = `${fmt(lo, a.decimals)} ~ ${fmt(hi, a.decimals)}`; });
+    document.querySelectorAll(`[data-lv-perp="${a.id}"]`).forEach((el) => { el.textContent = `해외 ${sign(s * 100)}`; });
+  });
+  document.querySelectorAll(".lv-badge").forEach((el) => { el.hidden = false; el.innerHTML = `<i></i>LIVE`; el.title = `${P.src} 무기한 선물 실시간`; });
+}
+function startLive() {
+  if (liveTimer) return;
+  liveTick();
+  liveTimer = setInterval(() => { if (!document.hidden) liveTick(); }, 2000);
 }
 
 /* ── 공유하기: 휴대폰은 공유 창(카톡·문자 등), PC는 복사 ── */

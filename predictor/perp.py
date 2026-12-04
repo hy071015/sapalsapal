@@ -76,6 +76,19 @@ def signal(aid, prev_day, upto=None):
     return None, None
 
 
+def refs(aid, prev_day):
+    """사이트 실시간 계산용: 직전 거래일 15:30 선물 가격 (출처별)."""
+    t0 = pd.Timestamp(prev_day).tz_localize(KST) + pd.Timedelta(hours=15, minutes=30)
+    bn, hl = SOURCES[aid]
+    out = dict(bn=bn, hl=hl)
+    for key, f, s in (("bn_ref", _binance, bn), ("hl_ref", _hyper, hl)):
+        try:
+            out[key] = f(s, t0)
+        except Exception:  # noqa: BLE001
+            out[key] = None
+    return out
+
+
 def update_history(path, days):
     """지난 거래일들의 '시작 직전(08:50) 신호'를 기록 (모델 기울기 학습용). days = [(직전 거래일, 그날)]."""
     hist = json.loads(path.read_text(encoding="utf-8")) if path.exists() else {}

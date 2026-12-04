@@ -923,7 +923,7 @@ def load_perp(now):
         for aid in P.SOURCES:
             s, src = P.signal(aid, prev)
             if s is not None:
-                live[aid] = (target, s, src)
+                live[aid] = (target, s, src, P.refs(aid, prev))
         if live:
             print("해외 선물:", ", ".join(f"{k} {v[1] * 100:+.2f}%({v[2]})" for k, v in live.items()))
     return hist, live
@@ -979,7 +979,12 @@ def run_asset(a, daily, intra, now, log, mode, bars5, vk=None, kis=None, night=N
             pred = pred.copy()
             for c in ("p_gap", "p_hi", "p_lo", "p_cl"):
                 pred[c] = float(pred[c]) + d
-            perp_used = dict(ret=round(sig * 100, 2), src=src, name=perp_name(a["id"]))
+            # 사이트에서 해외 선물 가격을 실시간으로 받아 다시 계산할 수 있게 계수·기준가를 같이 내보내요
+            base_g = float((base_m if kind == "morning" else base_e).p_gap)
+            perp_used = dict(ret=round(sig * 100, 2), src=src, name=perp_name(a["id"]),
+                             coef=[round(float(c), 6) for c in coef], base=round(base_g, 6),
+                             hi_off=round(float(pred.p_hi - pred.p_gap), 6), lo_off=round(float(pred.p_lo - pred.p_gap), 6),
+                             pc=float(prev_close), **perp[1][a["id"]][3])
             print(f"  [{a['id']}] 해외 선물({src}) {sig * 100:+.2f}% → 예상 시작가 {g * 100:+.2f}% (기울기 {coef.round(2)})")
 
     scale, note = 1.0, None
