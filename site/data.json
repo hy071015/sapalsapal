@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-04 23:11",
+ "generated_at": "2026-12-04 23:25",
  "assets": [
   {
    "id": "kospi",
@@ -13,17 +13,17 @@
    "ready": false,
    "kind": "evening",
    "prev_close": 5241.55,
-   "night": 1.22,
+   "night": 1.09,
    "pred": {
-    "open": 5297.3,
-    "high": 5441.74,
-    "low": 5136.39
+    "open": 5293.0,
+    "high": 5436.37,
+    "low": 5131.04
    },
    "pred_pct": {
-    "open": 1.064,
-    "high": 3.819,
-    "low": -2.006,
-    "close": 1.419
+    "open": 0.981,
+    "high": 3.717,
+    "low": -2.108,
+    "close": 1.304
    },
    "drivers": [],
    "stats": {
@@ -1051,17 +1051,17 @@
    "ready": false,
    "kind": "evening",
    "prev_close": 188800,
-   "night": 1.22,
+   "night": 1.09,
    "pred": {
-    "open": 191500,
-    "high": 199400,
-    "low": 184900
+    "open": 191200,
+    "high": 199200,
+    "low": 184700
    },
    "pred_pct": {
-    "open": 1.411,
-    "high": 5.629,
-    "low": -2.041,
-    "close": 1.87
+    "open": 1.259,
+    "high": 5.49,
+    "low": -2.182,
+    "close": 1.722
    },
    "drivers": [],
    "stats": {
@@ -2187,17 +2187,17 @@
    "ready": false,
    "kind": "evening",
    "prev_close": 1253000,
-   "night": 1.22,
+   "night": 1.09,
    "pred": {
-    "open": 1284000,
-    "high": 1345000,
-    "low": 1225000
+    "open": 1282000,
+    "high": 1343000,
+    "low": 1223000
    },
    "pred_pct": {
-    "open": 2.48,
-    "high": 7.374,
-    "low": -2.223,
-    "close": 2.735
+    "open": 2.299,
+    "high": 7.207,
+    "low": -2.391,
+    "close": 2.559
    },
    "drivers": [],
    "stats": {
@@ -3323,17 +3323,17 @@
    "ready": false,
    "kind": "evening",
    "prev_close": 965000,
-   "night": 1.22,
+   "night": 1.09,
    "pred": {
-    "open": 983000,
-    "high": 1036000,
-    "low": 938000
+    "open": 981000,
+    "high": 1035000,
+    "low": 936000
    },
    "pred_pct": {
-    "open": 1.83,
-    "high": 7.366,
-    "low": -2.847,
-    "close": 3.075
+    "open": 1.672,
+    "high": 7.224,
+    "low": -2.993,
+    "close": 2.923
    },
    "drivers": [],
    "stats": {
@@ -4455,17 +4455,17 @@
    "ready": false,
    "kind": "evening",
    "prev_close": 269500,
-   "night": 1.22,
+   "night": 1.09,
    "pred": {
     "open": 272500,
-    "high": 282000,
+    "high": 281500,
     "low": 261500
    },
    "pred_pct": {
-    "open": 1.187,
-    "high": 4.616,
-    "low": -2.89,
-    "close": 0.779
+    "open": 1.098,
+    "high": 4.528,
+    "low": -2.974,
+    "close": 0.696
    },
    "drivers": [],
    "stats": {
@@ -5583,9 +5583,9 @@
     "unit": "%",
     "value": 5.04,
     "date": "2026-12-04",
-    "chg": -0.03,
-    "chg_pct": -0.63,
-    "chg_20": 4.28,
+    "chg": -0.04,
+    "chg_pct": -0.788,
+    "chg_20": 4.114,
     "history": [
      [
       "06/16",
@@ -6072,11 +6072,11 @@
    {
     "name": "WTI 유가",
     "unit": "달러",
-    "value": 82.23,
+    "value": 82.37,
     "date": "2026-12-04",
-    "chg": -2.13,
-    "chg_pct": -2.525,
-    "chg_20": -9.158,
+    "chg": -1.99,
+    "chg_pct": -2.359,
+    "chg_20": -9.004,
     "history": [
      [
       "06/16",
@@ -6556,18 +6556,18 @@
      ],
      [
       "12/04",
-      82.23
+      82.37
      ]
     ]
    },
    {
     "name": "브렌트 유가",
     "unit": "달러",
-    "value": 88.0,
+    "value": 88.03,
     "date": "2026-12-04",
-    "chg": -4.94,
-    "chg_pct": -5.315,
-    "chg_20": -10.469,
+    "chg": -4.91,
+    "chg_pct": -5.283,
+    "chg_20": -10.439,
     "history": [
      [
       "06/16",
@@ -7047,7 +7047,7 @@
      ],
      [
       "12/04",
-      88.0
+      88.03
      ]
     ]
    }
@@ -7060,7 +7060,7 @@
    "date": "2026-12-03"
   },
   "fear_greed": {
-   "score": 36.5,
+   "score": 35.6,
    "label": "공포",
    "date": "2026-12-04",
    "prev": 34.7,
@@ -7084,12 +7084,12 @@
     },
     {
      "name": "원화 흐름",
-     "score": 80.7,
+     "score": 80.3,
      "desc": "최근 20일 원/달러 (원화 약세일수록 공포)"
     },
     {
      "name": "글로벌 위험선호",
-     "score": 28.5,
+     "score": 24.5,
      "desc": "미국 VIX 수준 (높을수록 공포)"
     }
    ],
@@ -7572,7 +7572,7 @@
     ],
     [
      "12/04",
-     36.5
+     35.6
     ]
    ],
    "kospi": [
