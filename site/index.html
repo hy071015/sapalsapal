@@ -257,6 +257,10 @@ details.more summary::after { content: " ▾"; } details.more[open] summary::aft
   align-items: center; justify-content: center; color: #fff; text-align: center; overflow: hidden; line-height: 1.2; padding: 2px; }
 .hm-t span { font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 100%; }
 .hm-t b { font-weight: 600; opacity: .95; }
+.hm-sec { position: absolute; box-sizing: border-box; display: flex; align-items: center; gap: 4px; padding: 0 4px; overflow: hidden;
+  white-space: nowrap; color: var(--text); font-weight: 700; background: var(--soft); border: 1px solid var(--soft); cursor: pointer; }
+.hm-sec span { overflow: hidden; text-overflow: ellipsis; }
+.hm-sec b { font-weight: 600; color: var(--muted); }
 .hm-foot { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
 .hm-scale { display: inline-flex; align-items: center; gap: 4px; }
 .hm-scale i { width: 14px; height: 10px; border-radius: 2px; display: inline-block; margin-left: 4px; }
@@ -1127,18 +1131,34 @@ function squarify(items, x, y, w, h) {
   }
   return out;
 }
+function hmTile(t) {
+  const big = t.w > 70 && t.h > 40, mid = t.w > 44 && t.h > 26;
+  const fs = Math.max(10, Math.min(20, Math.sqrt(t.w * t.h) / 7));
+  return `<div class="hm-t" data-hm="${t.n} ${sign(t.c)}" style="left:${t.x}px;top:${t.y}px;width:${t.w}px;height:${t.h}px;background:${hmColor(t.c)}" title="${t.n} ${sign(t.c)}">
+    ${mid ? `<span style="font-size:${fs}px">${t.n}</span>${big || t.h > 34 ? `<b style="font-size:${fs * 0.9}px">${sign(t.c)}</b>` : ""}` : ""}</div>`;
+}
 function drawHeatmap(el = $("#hm")) {
   if (!el) return;
-  const W = el.clientWidth, H = el.clientHeight, its = DATA.ref.heatmap.items.slice().sort((a, b) => b.cap - a.cap);
-  const tot = its.reduce((a, z) => a + z.cap, 0);
-  const tiles = squarify(its.map((z) => ({ ...z, v: (z.cap / tot) * W * H })), 0, 0, W, H);
-  el.innerHTML = tiles.map((t) => {
-    const big = t.w > 70 && t.h > 40, mid = t.w > 44 && t.h > 26;
-    const fs = Math.max(10, Math.min(20, Math.sqrt(t.w * t.h) / 7));
-    return `<div class="hm-t" data-hm="${t.n} ${sign(t.c)}" style="left:${t.x}px;top:${t.y}px;width:${t.w}px;height:${t.h}px;background:${hmColor(t.c)}" title="${t.n} ${sign(t.c)}">
-      ${mid ? `<span style="font-size:${fs}px">${t.n}</span>${big || t.h > 34 ? `<b style="font-size:${fs * 0.9}px">${sign(t.c)}</b>` : ""}` : ""}</div>`;
-  }).join("");
-  if (el.id === "hmBig") el.onclick = (e) => { const t = e.target.closest(".hm-t"); if (t) toast(t.dataset.hm); };  // 작은 칸은 눌러서 이름 확인
+  const W = el.clientWidth, H = el.clientHeight, its = DATA.ref.heatmap.items;
+  const tot = its.reduce((a, z) => a + z.cap, 0), area = (cap) => (cap / tot) * W * H;
+  // 섹터별로 묶기 (섹터 크기 = 섹터 시총 합, 섹터 등락률 = 시총 가중 평균)
+  const g = {};
+  its.forEach((z) => { (g[z.s || "기타"] ||= []).push(z); });
+  const secs = Object.entries(g).map(([name, a]) => {
+    const cap = a.reduce((x, z) => x + z.cap, 0);
+    return { name, a: a.sort((p, q) => q.cap - p.cap), v: area(cap), c: a.reduce((x, z) => x + z.c * z.cap, 0) / cap };
+  }).sort((p, q) => q.v - p.v);
+  const big = el.id === "hmBig", HD = big ? 20 : 15;
+  let html = "";
+  squarify(secs, 0, 0, W, H).forEach((S) => {
+    const head = S.w > 46 && S.h > HD + 24;  // 너무 작은 섹터는 이름 줄 생략
+    const top = head ? HD : 0, inner = (S.w * (S.h - top)) / S.v;
+    const fz = big ? 12.5 : 10.5, showPct = S.w > S.name.length * fz * 1.05 + fz * 4.2;  // 좁으면 이름만
+    if (head) html += `<div class="hm-sec" style="left:${S.x}px;top:${S.y}px;width:${S.w}px;height:${HD}px;font-size:${fz}px" title="${S.name} ${sign(S.c)}"><span>${S.name}</span>${showPct ? `<b>${sign(S.c)}</b>` : ""}</div>`;
+    html += squarify(S.a.map((z) => ({ ...z, v: area(z.cap) * inner })), S.x, S.y + top, S.w, S.h - top).map(hmTile).join("");
+  });
+  el.innerHTML = html;
+  if (big) el.onclick = (e) => { const t = e.target.closest(".hm-t, .hm-sec"); if (t) toast(t.dataset.hm || t.title); };  // 작은 칸은 눌러서 이름 확인
 }
 function openHeatmap() {
   const H = DATA.ref.heatmap;
@@ -1180,7 +1200,7 @@ function renderRef() {
       ${R.events ? calMini() : ""}
       ${R.heatmap ? `<div class="hm-card" id="hmMini" role="button" aria-label="코스피 히트맵 크게 보기"><div class="cal-head"><b>코스피 히트맵 <span class="small" style="font-weight:500">${R.heatmap.at}</span></b><span class="small">눌러서 크게 보기 ⤢</span></div>
         <div class="hm" id="hm"></div>
-        <div class="hm-foot small"><span>시총 상위 30 · 크기 = 시가총액 · 색 = 등락률</span><span class="hm-scale"><i style="background:${hmColor(-5)}"></i>-5%<i style="background:${hmColor(0)}"></i>0<i style="background:${hmColor(5)}"></i>+5%</span></div></div>` : ""}
+        <div class="hm-foot small"><span>시총 상위 30 · 섹터별 · 크기 = 시가총액 · 색 = 등락률</span><span class="hm-scale"><i style="background:${hmColor(-5)}"></i>-5%<i style="background:${hmColor(0)}"></i>0<i style="background:${hmColor(5)}"></i>+5%</span></div></div>` : ""}
     </div>
 
     <div class="section-t">참고지표</div>

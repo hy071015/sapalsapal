@@ -1245,6 +1245,26 @@ def build_events(start="2026-11-01", end="2027-12-31"):
     return sorted(ev, key=lambda x: (x["date"], x["type"]))
 
 
+# 히트맵 섹터 (종목코드 → 섹터). 목록에 없는 새 종목은 '기타'로 묶여요.
+HM_SECTOR = {
+    "반도체": "005930 005935 000660 042700",
+    "전자·부품": "009150 066570 018260 011070",
+    "2차전지": "373220 006400 003670 051910 096770",
+    "자동차": "005380 005385 000270 012330 086280",
+    "금융": "105560 055550 086790 316140 024110 323410 032830 000810 138040 071050 006800",
+    "바이오": "207940 068270 000100 326030 128940",
+    "조선·방산": "012450 329180 042660 009540 010140 064350 047810 079550",
+    "전력·원전": "034020 010120 298040 267260 052690 015760",
+    "지주": "402340 028260 034730 003550 000880 078930",
+    "인터넷·게임": "035420 035720 259960 036570",
+    "통신": "017670 030200 032640",
+    "철강·소재": "005490 010130 004020",
+    "운송": "011200 003490",
+    "소비재": "033780 090430 097950 352820",
+}
+HM_SECTOR = {c: k for k, v in HM_SECTOR.items() for c in v.split()}
+
+
 def heatmap(now):
     """코스피 히트맵: 시가총액 상위 30종목 (목록·시총 = 한투 순위, 등락률 = 야후 KRX 정규장 종가).
     한투 순위의 현재가는 장 마감 뒤 NXT 시간외 거래가 섞여서(2026-12-04 삼성 188,800 → 190,900) 등락률은 야후로 계산해요."""
@@ -1269,7 +1289,7 @@ def heatmap(now):
     in_session = is_trading_day(now.date()) and dt.time(9, 0) <= now.time() < dt.time(15, 30)
     if in_session:  # 장중: 한투 실시간 등락률 (장중엔 KRX·NXT 가격이 거의 같음)
         items = [dict(n=r["name"], c=r["live"], cap=r["cap"]) for r in rows if r.get("live") is not None]
-        return dict(at=f"{now:%H:%M} 장중", items=items) if items else None
+        return dict(at=f"{now:%H:%M} 장중", items=_hm_sector(items, rows)) if items else None
     # 장 밖: 마지막 거래일 KRX 종가 ÷ 그 전 거래일 KRX 종가 (하루 한 번 계산해서 보관)
     today = pd.Timestamp(now.date())
     day = today if (is_trading_day(now.date()) and now.time() >= dt.time(15, 31)) else prev_trading_day_or_same(today - pd.Timedelta(days=1))
@@ -1291,7 +1311,12 @@ def heatmap(now):
             print("히트맵 종가 실패:", str(e)[:80])
     if not old.get("items"):
         return None
-    return dict(at=f"{pd.Timestamp(old['date']):%m/%d} 마감", items=old["items"])
+    return dict(at=f"{pd.Timestamp(old['date']):%m/%d} 마감", items=_hm_sector(old["items"], rows))
+
+
+def _hm_sector(items, rows):
+    code = {r["name"]: r["code"] for r in rows}
+    return [dict(it, s=HM_SECTOR.get(code.get(it["n"]), "기타")) for it in items]
 
 
 def reference(daily):
