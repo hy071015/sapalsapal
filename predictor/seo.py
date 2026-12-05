@@ -59,8 +59,13 @@ VKOSPI 출처: 한국거래소 통계정보.<br>제휴 제안 &amp; 광고 문�
 """
 
 
+LEGACY = dict(id="kospi200", name="코스피200", decimals=2)  # 2026-12-02까지 맨 위 지수 (12-03부터 코스피)
+
+
 def day_rows(rec, assets):
     rows = []
+    if "kospi" not in rec and "kospi200" in rec:  # 옛날 날짜는 코스피200으로
+        assets = [LEGACY] + [a for a in assets if a["id"] != "kospi"]
     for a in assets:
         x = rec.get(a["id"], {})
         if x.get("open"):
@@ -126,7 +131,8 @@ def make(log, assets):
     """build.py에서 호출. 9:30 예측이 있는 모든 날짜로 페이지·RSS·사이트맵을 다시 만들어요."""
     out = SITE / "daily"
     out.mkdir(parents=True, exist_ok=True)
-    days = sorted((d for d, rec in log.items() if len(day_rows(rec, assets)) == len(assets)), reverse=True)
+    # 종목 구성이 바뀐 날(2026-12-03 코스피200 → 코스피)에도 지난 페이지가 빠지지 않게 '대부분 있으면' 포함
+    days = sorted((d for d, rec in log.items() if len(day_rows(rec, assets)) >= len(assets) - 1), reverse=True)
     items = []
     for day in days:
         rows = day_rows(log[day], assets)
