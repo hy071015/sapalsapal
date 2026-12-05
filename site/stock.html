@@ -1144,14 +1144,16 @@ function drawHeatmap(el = $("#hm")) {
   // 섹터별로 묶기 (섹터 크기 = 섹터 시총 합, 섹터 등락률 = 시총 가중 평균)
   const g = {};
   its.forEach((z) => { (g[z.s || "기타"] ||= []).push(z); });
+  Object.keys(g).forEach((k) => { if (k !== "기타" && g[k].length < 2) { (g["기타"] ||= []).push(...g[k]); delete g[k]; } });  // 한 종목뿐인 섹터는 기타로
   const secs = Object.entries(g).map(([name, a]) => {
     const cap = a.reduce((x, z) => x + z.cap, 0);
     return { name, a: a.sort((p, q) => q.cap - p.cap), v: area(cap), c: a.reduce((x, z) => x + z.c * z.cap, 0) / cap };
-  }).sort((p, q) => q.v - p.v);
+  }).sort((p, q) => (p.name === "기타") - (q.name === "기타") || q.v - p.v);
   const big = el.id === "hmBig", HD = big ? 20 : 15;
   let html = "";
-  squarify(secs, 0, 0, W, H).forEach((S) => {
-    const head = S.w > 46 && S.h > HD + 24;  // 너무 작은 섹터는 이름 줄 생략
+  squarify(secs, 0, 0, W, H).forEach((S0) => {
+    const S = { ...S0, x: S0.x + 1.5, y: S0.y + 1.5, w: S0.w - 3, h: S0.h - 3 };  // 섹터 사이 틈
+    const head = S.w > 28 && S.h > HD + 24;  // 너무 작은 섹터는 이름 줄 생략
     const top = head ? HD : 0, inner = (S.w * (S.h - top)) / S.v;
     const fz = big ? 12.5 : 10.5, showPct = S.w > S.name.length * fz * 1.05 + fz * 4.2;  // 좁으면 이름만
     if (head) html += `<div class="hm-sec" style="left:${S.x}px;top:${S.y}px;width:${S.w}px;height:${HD}px;font-size:${fz}px" title="${S.name} ${sign(S.c)}"><span>${S.name}</span>${showPct ? `<b>${sign(S.c)}</b>` : ""}</div>`;
