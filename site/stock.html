@@ -399,6 +399,12 @@ footer { margin-top: 24px; font-size: 12px; color: var(--muted); border-top: 1px
   .exp-list { grid-template-columns: 1fr; }
   .tabs button { max-width: none; }
 }
+.notice { display: flex; align-items: center; gap: 8px; margin: 0 0 12px; padding: 9px 10px 9px 12px; background: var(--card);
+  border: 1px solid var(--line); border-radius: 12px; font-size: 13.5px; line-height: 1.4; }
+.notice[hidden] { display: none; }
+.notice .nt-tx { flex: 1; }
+.notice .nt-tx b { color: var(--up); }
+.notice .nt-x { flex: 0 0 auto; background: none; border: 0; color: var(--muted); font-size: 14px; padding: 4px 6px; cursor: pointer; }
 </style>
 </head>
 <body>
@@ -421,6 +427,7 @@ footer { margin-top: 24px; font-size: 12px; color: var(--muted); border-top: 1px
     </div>
     <button class="theme-btn" id="themeBtn" aria-label="화면 테마 바꾸기"></button>
   </header>
+  <div class="notice" id="notice" hidden><span class="nt-ic">📢</span><span class="nt-tx">이제 네이버에 <b>사팔사팔</b>을 검색해서 예상 주가를 확인하세요!</span><button class="nt-x" id="noticeX" aria-label="공지 닫기">✕</button></div>
 
   <div class="status" id="status"></div>
   <div class="next" id="next"></div>
@@ -542,6 +549,14 @@ const dayName = (s) => {
 const THEMES = [["light", "☀️ 라이트"], ["dark", "🌙 다크"]];
 let theme = "light";
 try { theme = localStorage.getItem("theme") === "dark" ? "dark" : "light"; } catch (e) {}
+/* 맨 위 공지: ✕ 누르면 다시 안 보임 (공지 내용이 바뀌면 키를 바꿔서 다시 보이게) */
+(() => {
+  const K = "notice-naver-1", el = document.getElementById("notice");
+  let closed = false;
+  try { closed = localStorage.getItem(K) === "1"; } catch (e) {}
+  if (!closed) el.hidden = false;
+  document.getElementById("noticeX").addEventListener("click", () => { el.hidden = true; try { localStorage.setItem(K, "1"); } catch (e) {} });
+})();
 function applyTheme() {
   document.documentElement.setAttribute("data-theme", theme);
   const tc = document.querySelector('meta[name="theme-color"]');
