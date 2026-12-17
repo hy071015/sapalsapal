@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-17 23:10",
+ "generated_at": "2026-12-17 23:41",
  "assets": [
   {
    "id": "kospi",
@@ -9,22 +9,22 @@
    "note": null,
    "target_date": "2026-12-18",
    "prev_date": "2026-12-17",
-   "us_date": "2026-12-16",
-   "ready": false,
-   "kind": "evening",
+   "us_date": "2026-12-17",
+   "ready": true,
+   "kind": "morning",
    "prev_close": 5153.66,
-   "night": 0.54,
+   "night": 1.02,
    "perp": {
-    "ret": 0.37,
+    "ret": 0.94,
     "src": "하이퍼리퀴드",
     "name": "한국 ETF(EWY)",
     "coef": [
      -0.100754,
      0.706925
     ],
-    "base": 0.001447,
-    "hi_off": 0.012793,
-    "lo_off": -0.014385,
+    "base": 0.003359,
+    "hi_off": 0.007802,
+    "lo_off": -0.019782,
     "pc": 5153.66,
     "bn": "EWYUSDT",
     "hl": "xyz:EWY",
@@ -32,17 +32,38 @@
     "hl_ref": 123.14
    },
    "pred": {
-    "open": 5166.52,
-    "high": 5232.45,
-    "low": 5092.38
+    "open": 5186.24,
+    "high": 5226.45,
+    "low": 5084.29
    },
    "pred_pct": {
-    "open": 0.249,
-    "high": 1.529,
-    "low": -1.189,
-    "close": 0.16
+    "open": 0.632,
+    "high": 1.412,
+    "low": -1.346,
+    "close": -0.489
    },
-   "drivers": [],
+   "drivers": [
+    {
+     "name": "나스닥 선물",
+     "ret": 3.104
+    },
+    {
+     "name": "S&P500 선물",
+     "ret": 2.277
+    },
+    {
+     "name": "한국 ETF(EWY)",
+     "ret": 0.648
+    },
+    {
+     "name": "공포지수(VIX)",
+     "ret": -7.362
+    },
+    {
+     "name": "원/달러 환율",
+     "ret": 0.326
+    }
+   ],
    "stats": {
     "days": 250,
     "start": "2025-12-10",
@@ -1172,22 +1193,22 @@
    "note": null,
    "target_date": "2026-12-18",
    "prev_date": "2026-12-17",
-   "us_date": "2026-12-16",
-   "ready": false,
-   "kind": "evening",
+   "us_date": "2026-12-17",
+   "ready": true,
+   "kind": "morning",
    "prev_close": 179000,
-   "night": 0.54,
+   "night": 1.02,
    "perp": {
-    "ret": 0.3,
+    "ret": 0.95,
     "src": "하이퍼리퀴드",
     "name": "삼성전자",
     "coef": [
      -0.022209,
      1.038711
     ],
-    "base": 0.004573,
-    "hi_off": 0.014171,
-    "lo_off": -0.020582,
+    "base": 0.005017,
+    "hi_off": 0.004196,
+    "lo_off": -0.023151,
     "pc": 179000.0,
     "bn": "SAMSUNGUSDT",
     "hl": "xyz:SMSN",
@@ -1195,17 +1216,46 @@
     "hl_ref": 133.21
    },
    "pred": {
-    "open": 179500,
-    "high": 182100,
-    "low": 175900
+    "open": 180700,
+    "high": 181500,
+    "low": 176600
    },
    "pred_pct": {
-    "open": 0.302,
-    "high": 1.719,
-    "low": -1.756,
-    "close": -0.058
+    "open": 0.971,
+    "high": 1.391,
+    "low": -1.344,
+    "close": -0.592
    },
-   "drivers": [],
+   "drivers": [
+    {
+     "name": "한국 ETF(EWY)",
+     "ret": 0.648
+    },
+    {
+     "name": "반도체지수",
+     "ret": 4.646
+    },
+    {
+     "name": "나스닥 선물",
+     "ret": 3.104
+    },
+    {
+     "name": "마이크론",
+     "ret": 1.645
+    },
+    {
+     "name": "엔비디아",
+     "ret": 7.714
+    },
+    {
+     "name": "공포지수(VIX)",
+     "ret": -7.362
+    },
+    {
+     "name": "원/달러 환율",
+     "ret": 0.326
+    }
+   ],
    "stats": {
     "days": 250,
     "start": "2025-12-10",
@@ -2433,22 +2483,22 @@
    "note": null,
    "target_date": "2026-12-18",
    "prev_date": "2026-12-17",
-   "us_date": "2026-12-16",
-   "ready": false,
-   "kind": "evening",
+   "us_date": "2026-12-17",
+   "ready": true,
+   "kind": "morning",
    "prev_close": 1224000,
-   "night": 0.54,
+   "night": 1.02,
    "perp": {
-    "ret": 0.95,
+    "ret": 1.72,
     "src": "하이퍼리퀴드",
     "name": "SK하이닉스",
     "coef": [
      0.003251,
      1.094308
     ],
-    "base": 0.002825,
-    "hi_off": 0.019538,
-    "lo_off": -0.025075,
+    "base": 0.011273,
+    "hi_off": 0.0122,
+    "lo_off": -0.03377,
     "pc": 1224000.0,
     "bn": "SKHYNIXUSDT",
     "hl": "xyz:SKHX",
@@ -2456,17 +2506,46 @@
     "hl_ref": 909.59
    },
    "pred": {
-    "open": 1237000,
-    "high": 1261000,
+    "open": 1247000,
+    "high": 1262000,
     "low": 1206000
    },
    "pred_pct": {
-    "open": 1.037,
-    "high": 2.991,
-    "low": -1.471,
-    "close": 0.644
+    "open": 1.886,
+    "high": 3.107,
+    "low": -1.491,
+    "close": -0.215
    },
-   "drivers": [],
+   "drivers": [
+    {
+     "name": "반도체지수",
+     "ret": 4.646
+    },
+    {
+     "name": "마이크론",
+     "ret": 1.645
+    },
+    {
+     "name": "엔비디아",
+     "ret": 7.714
+    },
+    {
+     "name": "나스닥 선물",
+     "ret": 3.104
+    },
+    {
+     "name": "한국 ETF(EWY)",
+     "ret": 0.648
+    },
+    {
+     "name": "공포지수(VIX)",
+     "ret": -7.362
+    },
+    {
+     "name": "원/달러 환율",
+     "ret": 0.326
+    }
+   ],
    "stats": {
     "days": 250,
     "start": "2025-12-10",
@@ -3694,22 +3773,22 @@
    "note": null,
    "target_date": "2026-12-18",
    "prev_date": "2026-12-17",
-   "us_date": "2026-12-16",
-   "ready": false,
-   "kind": "evening",
+   "us_date": "2026-12-17",
+   "ready": true,
+   "kind": "morning",
    "prev_close": 976000,
-   "night": 0.54,
+   "night": 1.02,
    "perp": {
-    "ret": 0.37,
+    "ret": 0.94,
     "src": "하이퍼리퀴드",
     "name": "한국 ETF(EWY)",
     "coef": [
      0.261164,
      1.394375
     ],
-    "base": 0.004442,
-    "hi_off": 0.025629,
-    "lo_off": -0.028019,
+    "base": 0.017232,
+    "hi_off": 0.024423,
+    "lo_off": -0.030287,
     "pc": 976000.0,
     "bn": "EWYUSDT",
     "hl": "xyz:EWY",
@@ -3717,17 +3796,42 @@
     "hl_ref": 123.14
    },
    "pred": {
-    "open": 982000,
-    "high": 1007000,
-    "low": 955000
+    "open": 993000,
+    "high": 1017000,
+    "low": 964000
    },
    "pred_pct": {
-    "open": 0.637,
-    "high": 3.2,
-    "low": -2.165,
-    "close": 0.527
+    "open": 1.764,
+    "high": 4.206,
+    "low": -1.265,
+    "close": 0.877
    },
-   "drivers": [],
+   "drivers": [
+    {
+     "name": "반도체지수",
+     "ret": 4.646
+    },
+    {
+     "name": "한국 ETF(EWY)",
+     "ret": 0.648
+    },
+    {
+     "name": "애플",
+     "ret": 0.098
+    },
+    {
+     "name": "나스닥 선물",
+     "ret": 3.104
+    },
+    {
+     "name": "공포지수(VIX)",
+     "ret": -7.362
+    },
+    {
+     "name": "원/달러 환율",
+     "ret": 0.326
+    }
+   ],
    "stats": {
     "days": 250,
     "start": "2025-12-10",
@@ -4951,22 +5055,22 @@
    "note": null,
    "target_date": "2026-12-18",
    "prev_date": "2026-12-17",
-   "us_date": "2026-12-16",
-   "ready": false,
-   "kind": "evening",
+   "us_date": "2026-12-17",
+   "ready": true,
+   "kind": "morning",
    "prev_close": 265000,
-   "night": 0.54,
+   "night": 1.02,
    "perp": {
-    "ret": 0.25,
+    "ret": 0.65,
     "src": "하이퍼리퀴드",
     "name": "현대차",
     "coef": [
      -0.119316,
      0.946303
     ],
-    "base": 0.001896,
-    "hi_off": 0.020394,
-    "lo_off": -0.022002,
+    "base": 0.013026,
+    "hi_off": 0.014711,
+    "lo_off": -0.024542,
     "pc": 265000.0,
     "bn": "HYUNDAIUSDT",
     "hl": "xyz:HYUNDAI",
@@ -4974,17 +5078,42 @@
     "hl_ref": 196.79
    },
    "pred": {
-    "open": 265500,
-    "high": 271000,
+    "open": 266000,
+    "high": 270000,
     "low": 259500
    },
    "pred_pct": {
-    "open": 0.218,
-    "high": 2.257,
-    "low": -1.982,
-    "close": -0.04
+    "open": 0.455,
+    "high": 1.926,
+    "low": -1.999,
+    "close": -0.405
    },
-   "drivers": [],
+   "drivers": [
+    {
+     "name": "한국 ETF(EWY)",
+     "ret": 0.648
+    },
+    {
+     "name": "S&P500 선물",
+     "ret": 2.277
+    },
+    {
+     "name": "나스닥 선물",
+     "ret": 3.104
+    },
+    {
+     "name": "도요타",
+     "ret": -0.429
+    },
+    {
+     "name": "공포지수(VIX)",
+     "ret": -7.362
+    },
+    {
+     "name": "원/달러 환율",
+     "ret": 0.326
+    }
+   ],
    "stats": {
     "days": 250,
     "start": "2025-12-10",
@@ -6208,9 +6337,9 @@
     "unit": "%",
     "value": 4.95,
     "date": "2026-12-17",
-    "chg": 0.05,
-    "chg_pct": 1.062,
-    "chg_20": -2.349,
+    "chg": 0.06,
+    "chg_pct": 1.144,
+    "chg_20": -2.27,
     "history": [
      [
       "06/30",
@@ -6697,11 +6826,11 @@
    {
     "name": "WTI 유가",
     "unit": "달러",
-    "value": 80.49,
+    "value": 80.41,
     "date": "2026-12-17",
-    "chg": 2.15,
-    "chg_pct": 2.744,
-    "chg_20": -3.327,
+    "chg": 2.07,
+    "chg_pct": 2.642,
+    "chg_20": -3.423,
     "history": [
      [
       "06/30",
@@ -7181,18 +7310,18 @@
      ],
      [
       "12/17",
-      80.49
+      80.41
      ]
     ]
    },
    {
     "name": "브렌트 유가",
     "unit": "달러",
-    "value": 87.02,
+    "value": 86.85,
     "date": "2026-12-17",
-    "chg": 0.84,
-    "chg_pct": 0.975,
-    "chg_20": -5.362,
+    "chg": 0.67,
+    "chg_pct": 0.777,
+    "chg_20": -5.546,
     "history": [
      [
       "06/30",
@@ -7672,7 +7801,7 @@
      ],
      [
       "12/17",
-      87.02
+      86.85
      ]
     ]
    }
