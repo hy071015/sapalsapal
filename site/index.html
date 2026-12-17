@@ -46,6 +46,52 @@ h1.logo { display: flex; align-items: center; gap: 10px; }
 h1.logo .logo-mark { height: 34px; width: auto; flex: none; }
 h1.logo .logo-text { color: var(--text); }
 .sub { color: var(--muted); font-size: 14px; margin: 2px 0 0; }
+
+/* ── 크리스마스 테마 (12/21~12/26) ── */
+.xm-only { display: none; }
+.xmas .xm-only { display: revert; }
+.xmas .xm-lights { display: flex; }
+.xmas .hdr-btns .xm-only { display: inline-block; }
+.xm-lights { position: fixed; top: 0; left: 0; right: 0; height: 18px; z-index: 50; pointer-events: none;
+  display: flex; justify-content: space-around; overflow: hidden; }
+.xm-lights::before { content: ""; position: absolute; left: 0; right: 0; top: -10px; height: 18px;
+  border-bottom: 2px solid #2f3b2f; border-radius: 0 0 50% 50% / 0 0 100% 100%; opacity: .55; }
+.xm-lights i { width: 9px; height: 13px; border-radius: 50% 50% 50% 50% / 40% 40% 60% 60%; margin-top: 6px;
+  animation: xm-blink 1.6s infinite ease-in-out; box-shadow: 0 2px 8px currentColor; background: currentColor; }
+.xm-lights i:nth-child(4n+1) { color: #e5383b; } .xm-lights i:nth-child(4n+2) { color: #f2b705; animation-delay: .4s; }
+.xm-lights i:nth-child(4n+3) { color: #22a55b; animation-delay: .8s; } .xm-lights i:nth-child(4n) { color: #3b82f6; animation-delay: 1.2s; }
+@keyframes xm-blink { 0%, 100% { opacity: 1; } 50% { opacity: .35; } }
+.xm-snow { position: fixed; inset: 0; pointer-events: none; z-index: 40; overflow: hidden; }
+.xm-snow b { position: absolute; top: -12px; border-radius: 50%; background: #b9c8dc; opacity: .8;
+  animation: xm-fall linear infinite; }
+:root[data-theme="dark"] .xm-snow b { background: #fff; opacity: .7; }
+@keyframes xm-fall { to { transform: translate3d(var(--dx), 105vh, 0); } }
+.xm-hat { display: none; }
+.xmas .xm-hat { display: inline; }
+.xmas h1.logo .logo-mark { overflow: visible; }
+.xmas h1.logo { padding-top: 10px; }
+.xm-hello { margin: -4px 0 14px; padding: 10px 14px; border-radius: 12px; font-size: 14px;
+  background: linear-gradient(90deg, rgba(229,56,59,.10), rgba(34,165,91,.10)); border: 1px solid var(--line); }
+.xm-hello b { color: var(--up); }
+.xmas .bc-wide { position: relative; overflow: hidden; }
+.xmas .bc-wide::before { content: ""; position: absolute; left: 0; right: 0; top: 0; height: 6px;
+  background: repeating-linear-gradient(-45deg, #e5383b 0 10px, #fff 10px 20px); }
+.xmas .bc-wide::after { content: "🎄"; position: absolute; right: 14px; bottom: 6px; font-size: 40px; opacity: .18; pointer-events: none; }
+.snow-btn { background: var(--card); border: 1px solid var(--line); border-radius: 10px; padding: 6px 10px; cursor: pointer; font-size: 13px; }
+.hdr-btns { display: flex; gap: 6px; }
+.xm-bg { display: none; }
+.xmas body { background: transparent; }
+html { background: var(--bg); }
+.xmas .xm-bg { display: block; position: fixed; inset: -12px; z-index: -1; pointer-events: none;
+  background: url(xmas-bg-phone.jpg) center / cover no-repeat; filter: blur(3px); }  /* 세로 화면(폰): 세로 사진을 꽉 차게 */
+@media (min-aspect-ratio: 1/1) { .xmas .xm-bg { background-image: url(xmas-bg-pc.jpg); } }  /* 가로 화면(PC): 가로 사진을 꽉 차게 */
+.xmas .xm-bg::after { content: ""; position: absolute; inset: 0; background: rgba(0,0,0,.05); }
+:root[data-theme="dark"].xmas .xm-bg::after { background: rgba(0,0,0,.25); }
+.xmas .bc, .xmas .detail, .xmas .tabs, .xmas #next { box-shadow: 0 6px 24px rgba(0,0,0,.18); }
+.xmas header, .xmas footer { background: color-mix(in srgb, var(--card) 88%, transparent); border-radius: 14px; padding: 10px 14px; }
+.xmas header { margin-top: 10px; }
+.xmas .status, .xmas .xm-hello { background: color-mix(in srgb, var(--card) 85%, transparent); border-radius: 12px; padding: 8px 12px; }
+@media (prefers-reduced-motion: reduce) { .xm-snow { display: none; } .xm-lights i { animation: none; } }
 .theme-btn { background: var(--card); border: 1px solid var(--line); border-radius: 10px; padding: 6px 10px;
   cursor: pointer; font-size: 13px; white-space: nowrap; }
 
@@ -408,6 +454,9 @@ footer { margin-top: 24px; font-size: 12px; color: var(--muted); border-top: 1px
 </style>
 </head>
 <body>
+<div class="xm-bg" aria-hidden="true"></div>
+<div class="xm-lights xm-only" aria-hidden="true"></div>
+<div class="xm-snow xm-only" id="xmSnow" aria-hidden="true"></div>
 <div class="wrap">
   <header>
     <div>
@@ -421,12 +470,21 @@ footer { margin-top: 24px; font-size: 12px; color: var(--muted); border-top: 1px
           <line x1="44.5" y1="13" x2="44.5" y2="51" style="stroke:var(--muted)" stroke-width="4" stroke-linecap="round"/>
           <line x1="57.5" y1="13" x2="57.5" y2="51" style="stroke:var(--muted)" stroke-width="4" stroke-linecap="round"/>
           <circle cx="51" cy="32" r="4.5" style="fill:var(--bg);stroke:var(--text)" stroke-width="2.5"/>
+          <g class="xm-hat" transform="translate(17 12) scale(1.45) translate(-17 -12) rotate(-14 17 8)">
+            <path d="M6 9 Q14 -12 30 -4 Q22 -2 26 9 Z" fill="#e5383b"/>
+            <rect x="4" y="6.5" width="24" height="6" rx="3" fill="#fff" stroke="#e3e6ea" stroke-width=".8"/>
+            <circle cx="31" cy="-4" r="3.6" fill="#fff" stroke="#e3e6ea" stroke-width=".8"/>
+          </g>
         </svg>
         <span class="logo-text">사팔<span>사팔</span></span>
       </h1>
     </div>
-    <button class="theme-btn" id="themeBtn" aria-label="화면 테마 바꾸기"></button>
+    <div class="hdr-btns">
+      <button class="snow-btn xm-only" id="snowBtn" aria-label="눈 내리기 켜고 끄기"></button>
+      <button class="theme-btn" id="themeBtn" aria-label="화면 테마 바꾸기"></button>
+    </div>
   </header>
+  <div class="xm-hello xm-only">🎄 <b>메리 크리스마스!</b> 12월 25일(금)은 휴장이고, 올해 마지막 거래일은 <b>12월 30일(수)</b>이에요.</div>
   <div class="notice" id="notice" hidden><span class="nt-ic">📢</span><span class="nt-tx">이제 네이버에 <b>사팔사팔</b>을 검색해서 예상 주가를 확인하세요!</span><button class="nt-x" id="noticeX" aria-label="공지 닫기">✕</button></div>
 
   <div class="status" id="status"></div>
@@ -570,6 +628,34 @@ $("#themeBtn").addEventListener("click", () => {
   applyTheme();
 });
 applyTheme();
+
+
+/* ── 크리스마스 테마: 12/1~12/26 자동 ── */
+(function () {
+  const k = new Date(Date.now() + 9 * 3600e3);            // 한국 날짜
+  const on = (k.getUTCMonth() === 11 && k.getUTCDate() >= 21 && k.getUTCDate() <= 26) || location.search.includes("xmas");
+  if (!on) return;
+  document.documentElement.classList.add("xmas");
+  const L = document.querySelector(".xm-lights");
+  L.innerHTML = "<i></i>".repeat(Math.max(12, Math.round(innerWidth / 46)));
+  const S = $("#xmSnow");
+  let snow = true;
+  try { snow = localStorage.getItem("snow") !== "off"; } catch (e) {}
+  function draw() {
+    S.innerHTML = snow ? Array.from({ length: innerWidth < 640 ? 22 : 40 }, () => {
+      const z = 3 + Math.random() * 5;
+      return `<b style="left:${Math.random() * 100}%;width:${z}px;height:${z}px;--dx:${(Math.random() * 80 - 40).toFixed(0)}px;` +
+        `animation-duration:${(8 + Math.random() * 10).toFixed(1)}s;animation-delay:-${(Math.random() * 18).toFixed(1)}s"></b>`;
+    }).join("") : "";
+    $("#snowBtn").textContent = snow ? "❄️ 눈 끄기" : "❄️ 눈 켜기";
+  }
+  $("#snowBtn").addEventListener("click", () => {
+    snow = !snow;
+    try { localStorage.setItem("snow", snow ? "on" : "off"); } catch (e) {}
+    draw();
+  });
+  draw();
+})();
 
 /* ── 오늘 진행 상황 ── */
 function renderSteps() {
