@@ -82,10 +82,10 @@ h1.logo .logo-text { color: var(--text); }
 .xm-bg { display: none; }
 .xmas body { background: transparent; }
 html { background: var(--bg); }
-.xmas .xm-bg { display: block; position: fixed; inset: -12px; z-index: -1; pointer-events: none;
-  background: url(xmas-bg-phone.jpg) center / cover no-repeat; filter: blur(3px); }  /* 세로 화면(폰): 세로 사진을 꽉 차게 */
+.xmas .xm-bg { display: block; position: fixed; inset: 0; z-index: -1; pointer-events: none;
+  background: url(xmas-bg-phone.jpg) center / cover no-repeat; }  /* 흐림 없이 원본 그대로 (2026-12-17) */  /* 세로 화면(폰): 세로 사진을 꽉 차게 */
 @media (min-aspect-ratio: 1/1) { .xmas .xm-bg { background-image: url(xmas-bg-pc.jpg); } }  /* 가로 화면(PC): 가로 사진을 꽉 차게 */
-.xmas .xm-bg::after { content: ""; position: absolute; inset: 0; background: rgba(0,0,0,.05); }
+.xmas .xm-bg::after { content: ""; position: absolute; inset: 0; }
 :root[data-theme="dark"].xmas .xm-bg::after { background: rgba(0,0,0,.25); }
 .xmas .bc, .xmas .detail, .xmas .tabs, .xmas #next { box-shadow: 0 6px 24px rgba(0,0,0,.18); }
 .xmas header, .xmas footer { background: color-mix(in srgb, var(--card) 88%, transparent); border-radius: 14px; padding: 10px 14px; }
