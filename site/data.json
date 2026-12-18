@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-18 22:41",
+ "generated_at": "2026-12-18 22:55",
  "assets": [
   {
    "id": "kospi",
@@ -13,9 +13,9 @@
    "ready": false,
    "kind": "evening",
    "prev_close": 5150.48,
-   "night": 0.5,
+   "night": 0.34,
    "perp": {
-    "ret": -0.28,
+    "ret": -0.43,
     "src": "하이퍼리퀴드",
     "name": "한국 ETF(EWY)",
     "coef": [
@@ -23,8 +23,8 @@
      0.740586
     ],
     "base": 0.002614,
-    "hi_off": 0.012343,
-    "lo_off": -0.016178,
+    "hi_off": 0.012111,
+    "lo_off": -0.016414,
     "pc": 5150.48,
     "bn": "EWYUSDT",
     "hl": "xyz:EWY",
@@ -32,15 +32,15 @@
     "hl_ref": 124.02
    },
    "pred": {
-    "open": 5137.67,
-    "high": 5201.24,
-    "low": 5054.35
+    "open": 5132.13,
+    "high": 5194.51,
+    "low": 5047.59
    },
    "pred_pct": {
-    "open": -0.249,
-    "high": 0.986,
-    "low": -1.867,
-    "close": -0.297
+    "open": -0.356,
+    "high": 0.855,
+    "low": -1.998,
+    "close": -0.441
    },
    "drivers": [],
    "stats": {
@@ -935,20 +935,20 @@
    "mid_stats": {
     "days": 250,
     "up_rate": 34.0,
-    "dn_rate": 35.6,
-    "up_acc": 80.0,
-    "dn_acc": 76.8,
-    "up_gain": 39.5,
-    "dn_gain": 29.0,
-    "band_cover": 75.6,
-    "mae_close": 1.037,
-    "base_mae_close": 1.01,
+    "dn_rate": 36.4,
+    "up_acc": 79.6,
+    "dn_acc": 76.4,
+    "up_gain": 40.6,
+    "dn_gain": 29.2,
+    "band_cover": 74.8,
+    "mae_close": 1.072,
+    "base_mae_close": 1.044,
     "without_morning": {
      "up_acc": 81.6,
      "dn_acc": 77.6,
-     "up_gain": 41.6,
-     "dn_gain": 29.1,
-     "band_cover": 77.2
+     "up_gain": 42.6,
+     "dn_gain": 29.6,
+     "band_cover": 74.8
     }
    },
    "open_stats": {
@@ -1188,9 +1188,9 @@
    "ready": false,
    "kind": "evening",
    "prev_close": 178100,
-   "night": 0.5,
+   "night": 0.34,
    "perp": {
-    "ret": -0.49,
+    "ret": -0.7,
     "src": "하이퍼리퀴드",
     "name": "삼성전자",
     "coef": [
@@ -1198,8 +1198,8 @@
      1.051308
     ],
     "base": 0.002039,
-    "hi_off": 0.017094,
-    "lo_off": -0.017026,
+    "hi_off": 0.017246,
+    "lo_off": -0.016906,
     "pc": 178100.0,
     "bn": "SAMSUNGUSDT",
     "hl": "xyz:SMSN",
@@ -1207,15 +1207,15 @@
     "hl_ref": 133.25
    },
    "pred": {
-    "open": 177200,
-    "high": 180200,
-    "low": 174100
+    "open": 176800,
+    "high": 179800,
+    "low": 173800
    },
    "pred_pct": {
-    "open": -0.521,
-    "high": 1.188,
-    "low": -2.224,
-    "close": -0.471
+    "open": -0.742,
+    "high": 0.983,
+    "low": -2.433,
+    "close": -0.686
    },
    "drivers": [],
    "stats": {
@@ -2461,9 +2461,9 @@
    "ready": false,
    "kind": "evening",
    "prev_close": 1225000,
-   "night": 0.5,
+   "night": 0.34,
    "perp": {
-    "ret": -0.21,
+    "ret": -0.45,
     "src": "하이퍼리퀴드",
     "name": "SK하이닉스",
     "coef": [
@@ -2471,8 +2471,8 @@
      1.118364
     ],
     "base": 0.005706,
-    "hi_off": 0.02806,
-    "lo_off": -0.026144,
+    "hi_off": 0.028243,
+    "lo_off": -0.02598,
     "pc": 1225000.0,
     "bn": "SKHYNIXUSDT",
     "hl": "xyz:SKHX",
@@ -2480,15 +2480,15 @@
     "hl_ref": 914.06
    },
    "pred": {
-    "open": 1222000,
-    "high": 1256000,
-    "low": 1190000
+    "open": 1219000,
+    "high": 1253000,
+    "low": 1187000
    },
    "pred_pct": {
-    "open": -0.252,
-    "high": 2.554,
-    "low": -2.866,
-    "close": -0.1
+    "open": -0.517,
+    "high": 2.307,
+    "low": -3.115,
+    "close": -0.358
    },
    "drivers": [],
    "stats": {
@@ -3734,9 +3734,9 @@
    "ready": false,
    "kind": "evening",
    "prev_close": 977000,
-   "night": 0.5,
+   "night": 0.34,
    "perp": {
-    "ret": -0.28,
+    "ret": -0.43,
     "src": "하이퍼리퀴드",
     "name": "한국 ETF(EWY)",
     "coef": [
@@ -3744,8 +3744,8 @@
      1.464339
     ],
     "base": 0.004689,
-    "hi_off": 0.029429,
-    "lo_off": -0.02602,
+    "hi_off": 0.02961,
+    "lo_off": -0.025894,
     "pc": 977000.0,
     "bn": "EWYUSDT",
     "hl": "xyz:EWY",
@@ -3753,15 +3753,15 @@
     "hl_ref": 124.02
    },
    "pred": {
-    "open": 974000,
-    "high": 1003000,
-    "low": 948000
+    "open": 972000,
+    "high": 1001000,
+    "low": 946000
    },
    "pred_pct": {
-    "open": -0.323,
-    "high": 2.62,
-    "low": -2.925,
-    "close": 0.162
+    "open": -0.535,
+    "high": 2.426,
+    "low": -3.125,
+    "close": -0.044
    },
    "drivers": [],
    "stats": {
@@ -5003,7 +5003,7 @@
    "ready": false,
    "kind": "evening",
    "prev_close": 272500,
-   "night": 0.5,
+   "night": 0.34,
    "perp": {
     "ret": 0.27,
     "src": "하이퍼리퀴드",
@@ -5013,8 +5013,8 @@
      0.94361
     ],
     "base": 0.00363,
-    "hi_off": 0.021883,
-    "lo_off": -0.024515,
+    "hi_off": 0.0219,
+    "lo_off": -0.024453,
     "pc": 272500.0,
     "bn": "HYUNDAIUSDT",
     "hl": "xyz:HYUNDAI",
@@ -5028,9 +5028,9 @@
    },
    "pred_pct": {
     "open": 0.209,
-    "high": 2.397,
-    "low": -2.242,
-    "close": -0.022
+    "high": 2.399,
+    "low": -2.236,
+    "close": -0.015
    },
    "drivers": [],
    "stats": {
@@ -6266,11 +6266,11 @@
    {
     "name": "미국채 10년물 금리",
     "unit": "%",
-    "value": 4.97,
+    "value": 4.99,
     "date": "2026-12-18",
-    "chg": 0.0,
-    "chg_pct": 0.08,
-    "chg_20": -1.524,
+    "chg": 0.02,
+    "chg_pct": 0.322,
+    "chg_20": -1.287,
     "history": [
      [
       "07/01",
@@ -6750,18 +6750,18 @@
      ],
      [
       "12/18",
-      4.97
+      4.99
      ]
     ]
    },
    {
     "name": "WTI 유가",
     "unit": "달러",
-    "value": 80.49,
+    "value": 80.63,
     "date": "2026-12-18",
-    "chg": -1.02,
-    "chg_pct": -1.251,
-    "chg_20": -3.269,
+    "chg": -0.88,
+    "chg_pct": -1.08,
+    "chg_20": -3.101,
     "history": [
      [
       "07/01",
@@ -7241,18 +7241,18 @@
      ],
      [
       "12/18",
-      80.49
+      80.63
      ]
     ]
    },
    {
     "name": "브렌트 유가",
     "unit": "달러",
-    "value": 87.51,
+    "value": 87.78,
     "date": "2026-12-18",
-    "chg": -2.15,
-    "chg_pct": -2.398,
-    "chg_20": -4.86,
+    "chg": -1.88,
+    "chg_pct": -2.097,
+    "chg_20": -4.566,
     "history": [
      [
       "07/01",
@@ -7732,7 +7732,7 @@
      ],
      [
       "12/18",
-      87.51
+      87.78
      ]
     ]
    }
