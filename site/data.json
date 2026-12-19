@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-20 01:39",
+ "generated_at": "2026-12-20 02:10",
  "assets": [
   {
    "id": "kospi",
@@ -880,20 +880,20 @@
    "mid_stats": {
     "days": 250,
     "up_rate": 34.0,
-    "dn_rate": 36.8,
+    "dn_rate": 35.6,
     "up_acc": 80.0,
-    "dn_acc": 77.2,
-    "up_gain": 40.5,
-    "dn_gain": 29.6,
-    "band_cover": 74.4,
-    "mae_close": 1.072,
-    "base_mae_close": 1.042,
+    "dn_acc": 76.4,
+    "up_gain": 39.8,
+    "dn_gain": 27.9,
+    "band_cover": 74.8,
+    "mae_close": 1.038,
+    "base_mae_close": 1.01,
     "without_morning": {
      "up_acc": 82.0,
-     "dn_acc": 78.4,
-     "up_gain": 42.7,
-     "dn_gain": 29.6,
-     "band_cover": 75.6
+     "dn_acc": 77.6,
+     "up_gain": 41.8,
+     "dn_gain": 28.2,
+     "band_cover": 76.8
     }
    },
    "open_stats": {
@@ -1135,7 +1135,7 @@
    "prev_close": 178100,
    "night": 1.16,
    "perp": {
-    "ret": 0.88,
+    "ret": 0.86,
     "src": "하이퍼리퀴드",
     "name": "삼성전자",
     "coef": [
@@ -1153,14 +1153,14 @@
    },
    "pred": {
     "open": 179800,
-    "high": 182800,
-    "low": 177800
+    "high": 182700,
+    "low": 177700
    },
    "pred_pct": {
-    "open": 0.967,
-    "high": 2.626,
-    "low": -0.176,
-    "close": 1.164
+    "open": 0.943,
+    "high": 2.602,
+    "low": -0.199,
+    "close": 1.14
    },
    "drivers": [
     {
@@ -2353,7 +2353,7 @@
    "prev_close": 1225000,
    "night": 1.16,
    "perp": {
-    "ret": 1.58,
+    "ret": 1.55,
     "src": "하이퍼리퀴드",
     "name": "SK하이닉스",
     "coef": [
@@ -2375,10 +2375,10 @@
     "low": 1219000
    },
    "pred_pct": {
-    "open": 1.793,
-    "high": 4.093,
-    "low": -0.45,
-    "close": 1.911
+    "open": 1.767,
+    "high": 4.068,
+    "low": -0.476,
+    "close": 1.885
    },
    "drivers": [
     {
@@ -4784,33 +4784,17 @@
    "kind": "morning",
    "prev_close": 272500,
    "night": 1.16,
-   "perp": {
-    "ret": 1.53,
-    "src": "하이퍼리퀴드",
-    "name": "현대차",
-    "coef": [
-     -0.112757,
-     0.94361
-    ],
-    "base": 0.003911,
-    "hi_off": 0.021062,
-    "lo_off": -0.023564,
-    "pc": 272500.0,
-    "bn": "HYUNDAIUSDT",
-    "hl": "xyz:HYUNDAI",
-    "bn_ref": null,
-    "hl_ref": 203.71
-   },
+   "perp": null,
    "pred": {
     "open": 276500,
-    "high": 282000,
+    "high": 282500,
     "low": 270000
    },
    "pred_pct": {
-    "open": 1.396,
-    "high": 3.503,
-    "low": -0.96,
-    "close": 1.158
+    "open": 1.511,
+    "high": 3.617,
+    "low": -0.845,
+    "close": 1.273
    },
    "drivers": [
     {
