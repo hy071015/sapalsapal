@@ -47,7 +47,7 @@ h1.logo .logo-mark { height: 34px; width: auto; flex: none; }
 h1.logo .logo-text { color: var(--text); }
 .sub { color: var(--muted); font-size: 14px; margin: 2px 0 0; }
 
-/* ── 크리스마스 테마 (12/21~12/26) ── */
+/* ── 크리스마스 테마 (12/20~12/26) ── */
 .xm-only { display: none; }
 .xmas .xm-only { display: revert; }
 .xmas .xm-lights { display: flex; }
@@ -633,7 +633,7 @@ applyTheme();
 /* ── 크리스마스 테마: 12/1~12/26 자동 ── */
 (function () {
   const k = new Date(Date.now() + 9 * 3600e3);            // 한국 날짜
-  const on = (k.getUTCMonth() === 11 && k.getUTCDate() >= 21 && k.getUTCDate() <= 26) || location.search.includes("xmas");
+  const on = (k.getUTCMonth() === 11 && k.getUTCDate() >= 20 && k.getUTCDate() <= 26) || location.search.includes("xmas");
   if (!on) return;
   document.documentElement.classList.add("xmas");
   const L = document.querySelector(".xm-lights");
