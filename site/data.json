@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-20 18:13",
+ "generated_at": "2026-12-20 19:08",
  "assets": [
   {
    "id": "kospi",
@@ -15,7 +15,7 @@
    "prev_close": 5150.48,
    "night": 1.16,
    "perp": {
-    "ret": 0.81,
+    "ret": 0.66,
     "src": "하이퍼리퀴드",
     "name": "한국 ETF(EWY)",
     "coef": [
@@ -32,15 +32,15 @@
     "hl_ref": 124.02
    },
    "pred": {
-    "open": 5179.53,
-    "high": 5225.8,
-    "low": 5088.78
+    "open": 5173.69,
+    "high": 5219.96,
+    "low": 5082.93
    },
    "pred_pct": {
-    "open": 0.564,
-    "high": 1.462,
-    "low": -1.198,
-    "close": -0.156
+    "open": 0.451,
+    "high": 1.349,
+    "low": -1.311,
+    "close": -0.27
    },
    "drivers": [
     {
@@ -880,20 +880,20 @@
    "mid_stats": {
     "days": 250,
     "up_rate": 34.0,
-    "dn_rate": 36.8,
+    "dn_rate": 35.6,
     "up_acc": 80.0,
-    "dn_acc": 77.2,
-    "up_gain": 40.5,
-    "dn_gain": 29.6,
-    "band_cover": 74.4,
-    "mae_close": 1.072,
-    "base_mae_close": 1.042,
+    "dn_acc": 76.4,
+    "up_gain": 39.8,
+    "dn_gain": 27.9,
+    "band_cover": 74.8,
+    "mae_close": 1.038,
+    "base_mae_close": 1.01,
     "without_morning": {
      "up_acc": 82.0,
-     "dn_acc": 78.4,
-     "up_gain": 42.7,
-     "dn_gain": 29.6,
-     "band_cover": 75.6
+     "dn_acc": 77.6,
+     "up_gain": 41.8,
+     "dn_gain": 28.2,
+     "band_cover": 76.8
     }
    },
    "open_stats": {
@@ -1135,7 +1135,7 @@
    "prev_close": 178100,
    "night": 1.16,
    "perp": {
-    "ret": 0.26,
+    "ret": -0.15,
     "src": "하이퍼리퀴드",
     "name": "삼성전자",
     "coef": [
@@ -1152,15 +1152,15 @@
     "hl_ref": 133.25
    },
    "pred": {
-    "open": 178700,
-    "high": 179900,
-    "low": 175500
+    "open": 177900,
+    "high": 179200,
+    "low": 174800
    },
    "pred_pct": {
-    "open": 0.334,
-    "high": 1.035,
-    "low": -1.442,
-    "close": -1.049
+    "open": -0.1,
+    "high": 0.601,
+    "low": -1.876,
+    "close": -1.483
    },
    "drivers": [
     {
@@ -2353,7 +2353,7 @@
    "prev_close": 1225000,
    "night": 1.16,
    "perp": {
-    "ret": 0.71,
+    "ret": 0.38,
     "src": "하이퍼리퀴드",
     "name": "SK하이닉스",
     "coef": [
@@ -2370,15 +2370,15 @@
     "hl_ref": 914.06
    },
    "pred": {
-    "open": 1235000,
-    "high": 1256000,
-    "low": 1196000
+    "open": 1231000,
+    "high": 1252000,
+    "low": 1192000
    },
    "pred_pct": {
-    "open": 0.834,
-    "high": 2.549,
-    "low": -2.341,
-    "close": -0.501
+    "open": 0.467,
+    "high": 2.182,
+    "low": -2.708,
+    "close": -0.868
    },
    "drivers": [
     {
@@ -3571,7 +3571,7 @@
    "prev_close": 977000,
    "night": 1.16,
    "perp": {
-    "ret": 0.81,
+    "ret": 0.66,
     "src": "하이퍼리퀴드",
     "name": "한국 ETF(EWY)",
     "coef": [
@@ -3588,15 +3588,15 @@
     "hl_ref": 124.02
    },
    "pred": {
-    "open": 990000,
-    "high": 1012000,
-    "low": 953000
+    "open": 988000,
+    "high": 1010000,
+    "low": 951000
    },
    "pred_pct": {
-    "open": 1.343,
-    "high": 3.559,
-    "low": -2.455,
-    "close": -0.046
+    "open": 1.118,
+    "high": 3.334,
+    "low": -2.679,
+    "close": -0.27
    },
    "drivers": [
     {
@@ -4785,7 +4785,7 @@
    "prev_close": 272500,
    "night": 1.16,
    "perp": {
-    "ret": 0.99,
+    "ret": 1.08,
     "src": "하이퍼리퀴드",
     "name": "현대차",
     "coef": [
@@ -4802,15 +4802,15 @@
     "hl_ref": 203.71
    },
    "pred": {
-    "open": 274500,
-    "high": 280000,
-    "low": 267500
+    "open": 275000,
+    "high": 280500,
+    "low": 268000
    },
    "pred_pct": {
-    "open": 0.81,
-    "high": 2.769,
-    "low": -1.803,
-    "close": 0.131
+    "open": 0.894,
+    "high": 2.852,
+    "low": -1.719,
+    "close": 0.215
    },
    "drivers": [
     {
