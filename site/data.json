@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-23 14:12",
+ "generated_at": "2026-12-23 17:19",
  "assets": [
   {
    "id": "kospi",
@@ -7,70 +7,73 @@
    "unit": "pt",
    "decimals": 2,
    "note": null,
-   "target_date": "2026-12-23",
-   "prev_date": "2026-12-22",
+   "target_date": "2026-12-24",
+   "prev_date": "2026-12-23",
    "us_date": "2026-12-21",
    "ready": false,
    "kind": "evening",
-   "prev_close": 5173.41,
-   "night": -0.65,
-   "perp": null,
+   "prev_close": 5223.44,
+   "night": null,
+   "perp": {
+    "ret": 0.3,
+    "src": "하이퍼리퀴드",
+    "name": "한국 ETF(EWY)",
+    "coef": [
+     -0.136819,
+     0.736501
+    ],
+    "base": 0.001505,
+    "hi_off": 0.01047,
+    "lo_off": -0.013547,
+    "pc": 5223.44,
+    "bn": "EWYUSDT",
+    "hl": "xyz:EWY",
+    "bn_ref": null,
+    "hl_ref": 125.37
+   },
    "pred": {
-    "open": 5163.46,
-    "high": 5221.19,
-    "low": 5064.85
+    "open": 5234.03,
+    "high": 5288.71,
+    "low": 5163.26
    },
    "pred_pct": {
-    "open": -0.192,
-    "high": 0.924,
-    "low": -2.099,
-    "close": -0.424
+    "open": 0.203,
+    "high": 1.25,
+    "low": -1.152,
+    "close": 0.081
    },
    "drivers": [],
    "stats": {
     "days": 250,
-    "start": "2025-12-15",
-    "end": "2026-12-22",
-    "mae_high": 1.666,
-    "mae_low": 1.977,
-    "mae_open": 1.345,
-    "base_mae_high": 2.059,
-    "base_mae_low": 2.408,
-    "improve": 18.4,
+    "start": "2025-12-16",
+    "end": "2026-12-23",
+    "mae_high": 1.67,
+    "mae_low": 1.981,
+    "mae_open": 1.339,
+    "base_mae_high": 2.054,
+    "base_mae_low": 2.406,
+    "improve": 18.1,
     "dir_acc": 66.4,
-    "in_range": 41.6,
-    "base_mae_open": 1.749,
-    "open_dir_acc": 71.6
+    "in_range": 42.4,
+    "base_mae_open": 1.74,
+    "open_dir_acc": 70.8
    },
    "evening_stats": {
     "days": 250,
-    "start": "2025-12-15",
-    "end": "2026-12-22",
-    "mae_high": 2.055,
-    "mae_low": 2.337,
-    "mae_open": 1.733,
-    "base_mae_high": 2.059,
-    "base_mae_low": 2.408,
-    "improve": 1.7,
-    "dir_acc": 55.6,
-    "in_range": 42.0,
-    "base_mae_open": 1.749,
-    "open_dir_acc": 55.2
+    "start": "2025-12-16",
+    "end": "2026-12-23",
+    "mae_high": 2.057,
+    "mae_low": 2.348,
+    "mae_open": 1.723,
+    "base_mae_high": 2.054,
+    "base_mae_low": 2.406,
+    "improve": 1.2,
+    "dir_acc": 56.0,
+    "in_range": 42.8,
+    "base_mae_open": 1.74,
+    "open_dir_acc": 56.4
    },
    "history": [
-    {
-     "date": "09/22",
-     "day": "2026-09-22",
-     "o": 7161.61,
-     "h": 7171.44,
-     "l": 6986.27,
-     "c": 7017.91,
-     "pc": 7007.72,
-     "ph": 7206.35,
-     "pl": 7108.63,
-     "bh": 7585.42,
-     "bl": 6948.33
-    },
     {
      "date": "09/23",
      "day": "2026-09-23",
@@ -837,6 +840,19 @@
      "pl": 5150.09,
      "bh": 5315.75,
      "bl": 4962.21
+    },
+    {
+     "date": "12/23",
+     "day": "2026-12-23",
+     "o": 5200.64,
+     "h": 5312.77,
+     "l": 5177.49,
+     "c": 5223.44,
+     "pc": 5173.41,
+     "ph": 5345.84,
+     "pl": 5187.98,
+     "bh": 5523.86,
+     "bl": 4973.48
     }
    ],
    "today": {
@@ -908,39 +924,45 @@
      "prob_up": 2,
      "prob_dn": 78,
      "s_open": 0.042
+    },
+    "actual": {
+     "open": 5200.64,
+     "high": 5312.77,
+     "low": 5177.49,
+     "close": 5223.44
     }
    },
    "mid_stats": {
     "days": 250,
-    "up_rate": 33.6,
-    "dn_rate": 37.2,
-    "up_acc": 80.4,
-    "dn_acc": 76.4,
-    "up_gain": 41.1,
-    "dn_gain": 29.0,
-    "band_cover": 75.6,
-    "mae_close": 1.07,
-    "base_mae_close": 1.039,
+    "up_rate": 34.0,
+    "dn_rate": 36.0,
+    "up_acc": 80.0,
+    "dn_acc": 76.0,
+    "up_gain": 40.4,
+    "dn_gain": 28.2,
+    "band_cover": 75.2,
+    "mae_close": 1.044,
+    "base_mae_close": 1.014,
     "without_morning": {
-     "up_acc": 82.4,
-     "dn_acc": 77.6,
-     "up_gain": 43.2,
-     "dn_gain": 29.2,
-     "band_cover": 76.4
+     "up_acc": 81.6,
+     "dn_acc": 77.2,
+     "up_gain": 42.4,
+     "dn_gain": 28.8,
+     "band_cover": 75.2
     }
    },
    "open_stats": {
-    "days": 121,
+    "days": 122,
     "start": "2026-06-25",
-    "end": "2026-12-22",
-    "mae_high": 1.021,
-    "mae_low": 1.289,
-    "morning_mae_high": 1.9,
-    "morning_mae_low": 2.141,
-    "base_mae_high": 1.256,
-    "base_mae_low": 1.501,
+    "end": "2026-12-23",
+    "mae_high": 1.018,
+    "mae_low": 1.28,
+    "morning_mae_high": 1.895,
+    "morning_mae_low": 2.139,
+    "base_mae_high": 1.252,
+    "base_mae_low": 1.494,
     "band_cover": 75.0,
-    "big_gap": 3.077,
+    "big_gap": 3.067,
     "big_days": 25,
     "big_cover": 68.0,
     "big_mae_high": 0.852,
@@ -949,6 +971,18 @@
     "early": true
    },
    "live": [
+    {
+     "date": "2026-12-23",
+     "o_open": 5200.64,
+     "o_high": 5341.65,
+     "o_low": 5186.49,
+     "o_band_high": 5519.59,
+     "o_band_low": 4927.73,
+     "a_open": 5200.64,
+     "a_high": 5312.77,
+     "a_low": 5177.49,
+     "a_close": 5223.44
+    },
     {
      "date": "2026-12-22",
      "o_open": 5261.63,
@@ -1123,58 +1157,58 @@
      "key": "weekly_mon",
      "label": "월요일 위클리 만기",
      "date": "2026-12-28",
-     "days": 3,
+     "days": 2,
      "method": "VKOSPI(한국거래소 통계정보) 기반",
-     "low": 751.6,
-     "high": 834.61,
-     "low_pct": -5.103,
-     "high_pct": 5.378,
-     "cover": 78.4,
-     "low50": 770.17,
-     "high50": 814.49,
-     "low50_pct": -2.759,
-     "high50_pct": 2.838,
+     "low": 764.64,
+     "high": 833.99,
+     "low_pct": -4.248,
+     "high_pct": 4.436,
+     "cover": 74.8,
+     "low50": 780.02,
+     "high50": 817.54,
+     "low50_pct": -2.322,
+     "high50_pct": 2.377,
      "cover50": 42.8,
      "index": "코스피200",
-     "index_close": 792.02
+     "index_close": 798.56
     },
     {
      "key": "weekly_thu",
      "label": "목요일 위클리 만기",
      "date": "2026-12-24",
-     "days": 2,
+     "days": 1,
      "method": "VKOSPI(한국거래소 통계정보) 기반",
-     "low": 758.37,
-     "high": 827.17,
-     "low_pct": -4.249,
-     "high_pct": 4.438,
-     "cover": 74.8,
-     "low50": 773.63,
-     "high50": 810.85,
-     "low50_pct": -2.322,
-     "high50_pct": 2.378,
-     "cover50": 42.8,
+     "low": 774.12,
+     "high": 823.77,
+     "low_pct": -3.06,
+     "high_pct": 3.157,
+     "cover": 74.4,
+     "low50": 786.05,
+     "high50": 811.27,
+     "low50_pct": -1.566,
+     "high50_pct": 1.591,
+     "cover50": 47.6,
      "index": "코스피200",
-     "index_close": 792.02
+     "index_close": 798.56
     },
     {
      "key": "monthly",
      "label": "이번 달 월물 만기",
      "date": "2027-01-14",
-     "days": 14,
+     "days": 13,
      "method": "VKOSPI(한국거래소 통계정보) 기반",
-     "low": 698.89,
-     "high": 897.56,
-     "low_pct": -11.759,
-     "high_pct": 13.326,
-     "cover": 73.2,
-     "low50": 746.27,
-     "high50": 840.58,
-     "low50_pct": -5.777,
-     "high50_pct": 6.131,
-     "cover50": 48.8,
+     "low": 709.49,
+     "high": 898.81,
+     "low_pct": -11.154,
+     "high_pct": 12.554,
+     "cover": 74.4,
+     "low50": 752.64,
+     "high50": 847.28,
+     "low50_pct": -5.75,
+     "high50_pct": 6.101,
+     "cover50": 48.0,
      "index": "코스피200",
-     "index_close": 792.02
+     "index_close": 798.56
     }
    ]
   },
@@ -1184,70 +1218,73 @@
    "unit": "원",
    "decimals": 0,
    "note": null,
-   "target_date": "2026-12-23",
-   "prev_date": "2026-12-22",
+   "target_date": "2026-12-24",
+   "prev_date": "2026-12-23",
    "us_date": "2026-12-21",
    "ready": false,
    "kind": "evening",
-   "prev_close": 178900,
-   "night": -0.65,
-   "perp": null,
+   "prev_close": 180800,
+   "night": null,
+   "perp": {
+    "ret": 0.36,
+    "src": "하이퍼리퀴드",
+    "name": "삼성전자",
+    "coef": [
+     -0.018655,
+     1.045848
+    ],
+    "base": 0.002179,
+    "hi_off": 0.016327,
+    "lo_off": -0.018604,
+    "pc": 180800.0,
+    "bn": "SAMSUNGUSDT",
+    "hl": "xyz:SMSN",
+    "bn_ref": null,
+    "hl_ref": 134.6
+   },
    "pred": {
-    "open": 177300,
-    "high": 181700,
-    "low": 174100
+    "open": 181500,
+    "high": 184400,
+    "low": 178100
    },
    "pred_pct": {
-    "open": -0.913,
-    "high": 1.56,
-    "low": -2.669,
-    "close": -0.46
+    "open": 0.377,
+    "high": 2.009,
+    "low": -1.484,
+    "close": 0.174
    },
    "drivers": [],
    "stats": {
     "days": 250,
-    "start": "2025-12-15",
-    "end": "2026-12-22",
-    "mae_high": 2.386,
-    "mae_low": 2.573,
-    "mae_open": 2.131,
-    "base_mae_high": 3.017,
-    "base_mae_low": 3.202,
-    "improve": 20.3,
-    "dir_acc": 62.0,
+    "start": "2025-12-16",
+    "end": "2026-12-23",
+    "mae_high": 2.385,
+    "mae_low": 2.579,
+    "mae_open": 2.126,
+    "base_mae_high": 3.004,
+    "base_mae_low": 3.198,
+    "improve": 20.0,
+    "dir_acc": 62.4,
     "in_range": 43.6,
-    "base_mae_open": 2.802,
-    "open_dir_acc": 72.8
+    "base_mae_open": 2.792,
+    "open_dir_acc": 73.6
    },
    "evening_stats": {
     "days": 250,
-    "start": "2025-12-15",
-    "end": "2026-12-22",
-    "mae_high": 2.924,
-    "mae_low": 3.087,
-    "mae_open": 2.827,
-    "base_mae_high": 3.017,
-    "base_mae_low": 3.202,
-    "improve": 3.3,
-    "dir_acc": 53.2,
-    "in_range": 38.4,
-    "base_mae_open": 2.802,
-    "open_dir_acc": 50.8
+    "start": "2025-12-16",
+    "end": "2026-12-23",
+    "mae_high": 2.915,
+    "mae_low": 3.09,
+    "mae_open": 2.818,
+    "base_mae_high": 3.004,
+    "base_mae_low": 3.198,
+    "improve": 3.2,
+    "dir_acc": 52.0,
+    "in_range": 38.8,
+    "base_mae_open": 2.792,
+    "open_dir_acc": 51.2
    },
    "history": [
-    {
-     "date": "09/22",
-     "day": "2026-09-22",
-     "o": 283000,
-     "h": 283500,
-     "l": 274500,
-     "c": 276500,
-     "pc": 274000,
-     "ph": 284500,
-     "pl": 277500,
-     "bh": 292500,
-     "bl": 269500
-    },
     {
      "date": "09/23",
      "day": "2026-09-23",
@@ -2014,6 +2051,19 @@
      "pl": 178800,
      "bh": 189400,
      "bl": 163200
+    },
+    {
+     "date": "12/23",
+     "day": "2026-12-23",
+     "o": 180600,
+     "h": 185700,
+     "l": 179100,
+     "c": 180800,
+     "pc": 178900,
+     "ph": 188600,
+     "pl": 179900,
+     "bh": 197900,
+     "bl": 178500
     }
    ],
    "today": {
@@ -2093,18 +2143,24 @@
      "prob_up": 3,
      "prob_dn": 62,
      "s_open": 0.15
+    },
+    "actual": {
+     "open": 180600,
+     "high": 185700,
+     "low": 179100,
+     "close": 180800
     }
    },
    "mid_stats": {
     "days": 250,
     "up_rate": 27.2,
     "dn_rate": 35.6,
-    "up_acc": 80.8,
-    "dn_acc": 76.8,
+    "up_acc": 80.4,
+    "dn_acc": 76.4,
     "up_gain": 28.3,
-    "dn_gain": 28.5,
+    "dn_gain": 28.4,
     "band_cover": 75.6,
-    "mae_close": 1.431,
+    "mae_close": 1.433,
     "base_mae_close": 1.41,
     "without_morning": {
      "up_acc": 80.0,
@@ -2115,16 +2171,16 @@
     }
    },
    "open_stats": {
-    "days": 121,
+    "days": 122,
     "start": "2026-06-25",
-    "end": "2026-12-22",
-    "mae_high": 1.024,
-    "mae_low": 1.438,
-    "morning_mae_high": 2.421,
-    "morning_mae_low": 2.65,
-    "base_mae_high": 1.684,
-    "base_mae_low": 1.929,
-    "band_cover": 81.0,
+    "end": "2026-12-23",
+    "mae_high": 1.029,
+    "mae_low": 1.43,
+    "morning_mae_high": 2.407,
+    "morning_mae_low": 2.643,
+    "base_mae_high": 1.683,
+    "base_mae_low": 1.923,
+    "band_cover": 81.1,
     "big_gap": 3.964,
     "big_days": 25,
     "big_cover": 80.0,
@@ -2134,6 +2190,18 @@
     "early": true
    },
    "live": [
+    {
+     "date": "2026-12-23",
+     "o_open": 180600,
+     "o_high": 188300,
+     "o_low": 179900,
+     "o_band_high": 198300,
+     "o_band_low": 175900,
+     "a_open": 180600,
+     "a_high": 185700,
+     "a_low": 179100,
+     "a_close": 180800
+    },
     {
      "date": "2026-12-22",
      "o_open": 183900,
@@ -2361,18 +2429,6 @@
      "a_high": 176700,
      "a_low": 170700,
      "a_close": 171300
-    },
-    {
-     "date": "2026-11-25",
-     "o_open": 178500,
-     "o_high": 179900,
-     "o_low": 171900,
-     "o_band_high": 186500,
-     "o_band_low": 166100,
-     "a_open": 178500,
-     "a_high": 179900,
-     "a_low": 170000,
-     "a_close": 170700
     }
    ],
    "expiry": [
@@ -2380,51 +2436,51 @@
      "key": "weekly_mon",
      "label": "월요일 위클리 만기",
      "date": "2026-12-28",
-     "days": 3,
+     "days": 2,
      "method": "최근 변동성 기반",
-     "low": 164200,
-     "high": 194900,
-     "low_pct": -8.214,
-     "high_pct": 8.949,
-     "cover": 84.4,
-     "low50": 171500,
-     "high50": 186600,
-     "low50_pct": -4.138,
-     "high50_pct": 4.316,
+     "low": 169000,
+     "high": 193400,
+     "low_pct": -6.502,
+     "high_pct": 6.954,
+     "cover": 80.4,
+     "low50": 174900,
+     "high50": 186900,
+     "low50_pct": -3.256,
+     "high50_pct": 3.366,
      "cover50": 48.0
     },
     {
      "key": "weekly_thu",
      "label": "목요일 위클리 만기",
      "date": "2026-12-24",
-     "days": 2,
+     "days": 1,
      "method": "최근 변동성 기반",
-     "low": 166900,
-     "high": 191700,
-     "low_pct": -6.686,
-     "high_pct": 7.165,
-     "cover": 80.4,
-     "low50": 172900,
-     "high50": 185100,
-     "low50_pct": -3.351,
-     "high50_pct": 3.468,
-     "cover50": 47.6
+     "low": 172500,
+     "high": 189500,
+     "low_pct": -4.582,
+     "high_pct": 4.802,
+     "cover": 77.2,
+     "low50": 176900,
+     "high50": 184800,
+     "low50_pct": -2.172,
+     "high50_pct": 2.22,
+     "cover50": 50.4
     },
     {
      "key": "monthly",
      "label": "이번 달 월물 만기",
      "date": "2027-01-14",
-     "days": 14,
+     "days": 13,
      "method": "최근 변동성 기반",
-     "low": 148800,
-     "high": 215000,
-     "low_pct": -16.818,
-     "high_pct": 20.218,
+     "low": 151200,
+     "high": 216000,
+     "low_pct": -16.376,
+     "high_pct": 19.583,
      "cover": 76.4,
-     "low50": 163500,
-     "high50": 195700,
-     "low50_pct": -8.605,
-     "high50_pct": 9.415,
+     "low50": 166400,
+     "high50": 196500,
+     "low50_pct": -7.98,
+     "high50_pct": 8.672,
      "cover50": 51.2
     }
    ]
@@ -2435,70 +2491,73 @@
    "unit": "원",
    "decimals": 0,
    "note": null,
-   "target_date": "2026-12-23",
-   "prev_date": "2026-12-22",
+   "target_date": "2026-12-24",
+   "prev_date": "2026-12-23",
    "us_date": "2026-12-21",
    "ready": false,
    "kind": "evening",
-   "prev_close": 1182000,
-   "night": -0.65,
-   "perp": null,
+   "prev_close": 1177000,
+   "night": null,
+   "perp": {
+    "ret": 0.22,
+    "src": "하이퍼리퀴드",
+    "name": "SK하이닉스",
+    "coef": [
+     -0.01462,
+     1.118378
+    ],
+    "base": 0.001827,
+    "hi_off": 0.021484,
+    "lo_off": -0.021634,
+    "pc": 1177000.0,
+    "bn": "SKHYNIXUSDT",
+    "hl": "xyz:SKHX",
+    "bn_ref": null,
+    "hl_ref": 882.04
+   },
    "pred": {
-    "open": 1173000,
-    "high": 1214000,
-    "low": 1144000
+    "open": 1180000,
+    "high": 1205000,
+    "low": 1154000
    },
    "pred_pct": {
-    "open": -0.752,
-    "high": 2.732,
-    "low": -3.209,
-    "close": 0.116
+    "open": 0.243,
+    "high": 2.392,
+    "low": -1.92,
+    "close": 0.29
    },
    "drivers": [],
    "stats": {
     "days": 250,
-    "start": "2025-12-15",
-    "end": "2026-12-22",
-    "mae_high": 2.934,
-    "mae_low": 2.885,
-    "mae_open": 2.274,
-    "base_mae_high": 3.722,
-    "base_mae_low": 3.761,
-    "improve": 22.2,
-    "dir_acc": 66.8,
+    "start": "2025-12-16",
+    "end": "2026-12-23",
+    "mae_high": 2.938,
+    "mae_low": 2.882,
+    "mae_open": 2.264,
+    "base_mae_high": 3.711,
+    "base_mae_low": 3.75,
+    "improve": 22.0,
+    "dir_acc": 66.4,
     "in_range": 41.6,
-    "base_mae_open": 3.284,
+    "base_mae_open": 3.261,
     "open_dir_acc": 73.2
    },
    "evening_stats": {
     "days": 250,
-    "start": "2025-12-15",
-    "end": "2026-12-22",
-    "mae_high": 3.598,
-    "mae_low": 3.661,
-    "mae_open": 3.311,
-    "base_mae_high": 3.722,
-    "base_mae_low": 3.761,
+    "start": "2025-12-16",
+    "end": "2026-12-23",
+    "mae_high": 3.586,
+    "mae_low": 3.653,
+    "mae_open": 3.284,
+    "base_mae_high": 3.711,
+    "base_mae_low": 3.75,
     "improve": 3.0,
-    "dir_acc": 53.6,
-    "in_range": 39.6,
-    "base_mae_open": 3.284,
-    "open_dir_acc": 52.0
+    "dir_acc": 54.0,
+    "in_range": 40.0,
+    "base_mae_open": 3.261,
+    "open_dir_acc": 52.4
    },
    "history": [
-    {
-     "date": "09/22",
-     "day": "2026-09-22",
-     "o": 1909000,
-     "h": 1935000,
-     "l": 1832000,
-     "c": 1840000,
-     "pc": 1868000,
-     "ph": 1943000,
-     "pl": 1878000,
-     "bh": 2042000,
-     "bl": 1834000
-    },
     {
      "date": "09/23",
      "day": "2026-09-23",
@@ -3265,6 +3324,19 @@
      "pl": 1184000,
      "bh": 1280000,
      "bl": 1126000
+    },
+    {
+     "date": "12/23",
+     "day": "2026-12-23",
+     "o": 1188000,
+     "h": 1215000,
+     "l": 1172000,
+     "c": 1177000,
+     "pc": 1182000,
+     "ph": 1231000,
+     "pl": 1186000,
+     "bh": 1300000,
+     "bl": 1142000
     }
    ],
    "today": {
@@ -3344,6 +3416,12 @@
      "prob_up": 6,
      "prob_dn": 67,
      "s_open": -0.175
+    },
+    "actual": {
+     "open": 1188000,
+     "high": 1215000,
+     "low": 1172000,
+     "close": 1177000
     }
    },
    "mid_stats": {
@@ -3353,9 +3431,9 @@
     "up_acc": 78.8,
     "dn_acc": 74.0,
     "up_gain": 28.7,
-    "dn_gain": 28.0,
-    "band_cover": 75.2,
-    "mae_close": 1.871,
+    "dn_gain": 27.9,
+    "band_cover": 74.8,
+    "mae_close": 1.87,
     "base_mae_close": 1.854,
     "without_morning": {
      "up_acc": 77.6,
@@ -3366,17 +3444,17 @@
     }
    },
    "open_stats": {
-    "days": 121,
+    "days": 122,
     "start": "2026-06-25",
-    "end": "2026-12-22",
+    "end": "2026-12-23",
     "mae_high": 1.377,
-    "mae_low": 1.746,
-    "morning_mae_high": 3.1,
-    "morning_mae_low": 3.211,
-    "base_mae_high": 1.945,
-    "base_mae_low": 2.168,
-    "band_cover": 76.9,
-    "big_gap": 5.442,
+    "mae_low": 1.741,
+    "morning_mae_high": 3.082,
+    "morning_mae_low": 3.188,
+    "base_mae_high": 1.931,
+    "base_mae_low": 2.159,
+    "band_cover": 77.0,
+    "big_gap": 5.428,
     "big_days": 25,
     "big_cover": 84.0,
     "big_mae_high": 1.102,
@@ -3385,6 +3463,18 @@
     "early": true
    },
    "live": [
+    {
+     "date": "2026-12-23",
+     "o_open": 1188000,
+     "o_high": 1235000,
+     "o_low": 1182000,
+     "o_band_high": 1325000,
+     "o_band_low": 1155000,
+     "a_open": 1188000,
+     "a_high": 1215000,
+     "a_low": 1172000,
+     "a_close": 1177000
+    },
     {
      "date": "2026-12-22",
      "o_open": 1228000,
@@ -3612,18 +3702,6 @@
      "a_high": 1098000,
      "a_low": 1041000,
      "a_close": 1053000
-    },
-    {
-     "date": "2026-11-25",
-     "o_open": 1094000,
-     "o_high": 1104000,
-     "o_low": 1056000,
-     "o_band_high": 1216000,
-     "o_band_low": 1012000,
-     "a_open": 1094000,
-     "a_high": 1097000,
-     "a_low": 1027000,
-     "a_close": 1030000
     }
    ],
    "expiry": [
@@ -3631,52 +3709,52 @@
      "key": "weekly_mon",
      "label": "월요일 위클리 만기",
      "date": "2026-12-28",
-     "days": 3,
+     "days": 2,
      "method": "최근 변동성 기반",
-     "low": 1062000,
-     "high": 1315000,
-     "low_pct": -10.145,
-     "high_pct": 11.29,
-     "cover": 78.4,
-     "low50": 1121000,
-     "high50": 1246000,
-     "low50_pct": -5.126,
-     "high50_pct": 5.403,
-     "cover50": 50.8
+     "low": 1081000,
+     "high": 1281000,
+     "low_pct": -8.124,
+     "high_pct": 8.842,
+     "cover": 79.2,
+     "low50": 1130000,
+     "high50": 1226000,
+     "low50_pct": -3.997,
+     "high50_pct": 4.163,
+     "cover50": 43.6
     },
     {
      "key": "weekly_thu",
      "label": "목요일 위클리 만기",
      "date": "2026-12-24",
-     "days": 2,
+     "days": 1,
      "method": "최근 변동성 기반",
-     "low": 1083000,
-     "high": 1290000,
-     "low_pct": -8.37,
-     "high_pct": 9.134,
-     "cover": 79.2,
-     "low50": 1133000,
-     "high50": 1233000,
-     "low50_pct": -4.118,
-     "high50_pct": 4.295,
-     "cover50": 44.0
+     "low": 1110000,
+     "high": 1248000,
+     "low_pct": -5.703,
+     "high_pct": 6.048,
+     "cover": 77.6,
+     "low50": 1142000,
+     "high50": 1213000,
+     "low50_pct": -2.943,
+     "high50_pct": 3.032,
+     "cover50": 53.6
     },
     {
      "key": "monthly",
      "label": "이번 달 월물 만기",
      "date": "2027-01-14",
-     "days": 14,
+     "days": 13,
      "method": "최근 변동성 기반",
-     "low": 925000,
-     "high": 1510000,
-     "low_pct": -21.716,
-     "high_pct": 27.741,
-     "cover": 74.0,
-     "low50": 1053000,
-     "high50": 1327000,
-     "low50_pct": -10.938,
-     "high50_pct": 12.281,
-     "cover50": 45.2
+     "low": 935000,
+     "high": 1481000,
+     "low_pct": -20.538,
+     "high_pct": 25.847,
+     "cover": 76.4,
+     "low50": 1060000,
+     "high50": 1306000,
+     "low50_pct": -9.905,
+     "high50_pct": 10.994,
+     "cover50": 48.0
     }
    ]
   },
@@ -3686,70 +3764,73 @@
    "unit": "원",
    "decimals": 0,
    "note": null,
-   "target_date": "2026-12-23",
-   "prev_date": "2026-12-22",
+   "target_date": "2026-12-24",
+   "prev_date": "2026-12-23",
    "us_date": "2026-12-21",
    "ready": false,
    "kind": "evening",
-   "prev_close": 943000,
-   "night": -0.65,
-   "perp": null,
+   "prev_close": 929000,
+   "night": null,
+   "perp": {
+    "ret": 0.3,
+    "src": "하이퍼리퀴드",
+    "name": "한국 ETF(EWY)",
+    "coef": [
+     0.183783,
+     1.470541
+    ],
+    "base": 0.003956,
+    "hi_off": 0.024037,
+    "lo_off": -0.024619,
+    "pc": 929000.0,
+    "bn": "EWYUSDT",
+    "hl": "xyz:EWY",
+    "bn_ref": null,
+    "hl_ref": 125.37
+   },
    "pred": {
-    "open": 936000,
-    "high": 966000,
+    "open": 934000,
+    "high": 956000,
     "low": 911000
    },
    "pred_pct": {
-    "open": -0.702,
-    "high": 2.438,
-    "low": -3.38,
-    "close": -0.134
+    "open": 0.518,
+    "high": 2.922,
+    "low": -1.943,
+    "close": 0.5
    },
    "drivers": [],
    "stats": {
     "days": 250,
-    "start": "2025-12-15",
-    "end": "2026-12-22",
-    "mae_high": 3.592,
-    "mae_low": 3.331,
-    "mae_open": 2.645,
-    "base_mae_high": 4.106,
-    "base_mae_low": 3.846,
+    "start": "2025-12-16",
+    "end": "2026-12-23",
+    "mae_high": 3.568,
+    "mae_low": 3.332,
+    "mae_open": 2.628,
+    "base_mae_high": 4.091,
+    "base_mae_low": 3.833,
     "improve": 12.9,
-    "dir_acc": 63.6,
+    "dir_acc": 63.2,
     "in_range": 46.8,
-    "base_mae_open": 3.248,
-    "open_dir_acc": 70.0
+    "base_mae_open": 3.232,
+    "open_dir_acc": 70.4
    },
    "evening_stats": {
     "days": 250,
-    "start": "2025-12-15",
-    "end": "2026-12-22",
-    "mae_high": 3.995,
-    "mae_low": 3.788,
-    "mae_open": 3.285,
-    "base_mae_high": 4.106,
-    "base_mae_low": 3.846,
-    "improve": 2.1,
-    "dir_acc": 52.4,
-    "in_range": 46.4,
-    "base_mae_open": 3.248,
+    "start": "2025-12-16",
+    "end": "2026-12-23",
+    "mae_high": 3.961,
+    "mae_low": 3.774,
+    "mae_open": 3.255,
+    "base_mae_high": 4.091,
+    "base_mae_low": 3.833,
+    "improve": 2.4,
+    "dir_acc": 51.6,
+    "in_range": 47.2,
+    "base_mae_open": 3.232,
     "open_dir_acc": 54.4
    },
    "history": [
-    {
-     "date": "09/22",
-     "day": "2026-09-22",
-     "o": 1491000,
-     "h": 1548000,
-     "l": 1464000,
-     "c": 1486000,
-     "pc": 1429000,
-     "ph": 1550000,
-     "pl": 1479000,
-     "bh": 1577000,
-     "bl": 1413000
-    },
     {
      "date": "09/23",
      "day": "2026-09-23",
@@ -4516,6 +4597,19 @@
      "pl": 963000,
      "bh": 1019000,
      "bl": 841000
+    },
+    {
+     "date": "12/23",
+     "day": "2026-12-23",
+     "o": 943000,
+     "h": 959000,
+     "l": 916000,
+     "c": 929000,
+     "pc": 943000,
+     "ph": 962000,
+     "pl": 933000,
+     "bh": 1006000,
+     "bl": 933000
     }
    ],
    "today": {
@@ -4591,18 +4685,24 @@
      "prob_up": 2,
      "prob_dn": 65,
      "s_open": -0.834
+    },
+    "actual": {
+     "open": 943000,
+     "high": 959000,
+     "low": 916000,
+     "close": 929000
     }
    },
    "mid_stats": {
     "days": 250,
     "up_rate": 24.4,
     "dn_rate": 26.8,
-    "up_acc": 82.4,
+    "up_acc": 82.8,
     "dn_acc": 82.0,
-    "up_gain": 31.6,
-    "dn_gain": 34.6,
+    "up_gain": 31.7,
+    "dn_gain": 34.5,
     "band_cover": 76.4,
-    "mae_close": 1.743,
+    "mae_close": 1.74,
     "base_mae_close": 1.711,
     "without_morning": {
      "up_acc": 82.8,
@@ -4613,17 +4713,17 @@
     }
    },
    "open_stats": {
-    "days": 121,
+    "days": 122,
     "start": "2026-06-25",
-    "end": "2026-12-22",
-    "mae_high": 1.055,
-    "mae_low": 2.02,
-    "morning_mae_high": 3.281,
-    "morning_mae_low": 3.832,
-    "base_mae_high": 2.154,
-    "base_mae_low": 2.808,
-    "band_cover": 82.6,
-    "big_gap": 5.491,
+    "end": "2026-12-23",
+    "mae_high": 1.048,
+    "mae_low": 2.018,
+    "morning_mae_high": 3.283,
+    "morning_mae_low": 3.822,
+    "base_mae_high": 2.146,
+    "base_mae_low": 2.789,
+    "band_cover": 82.0,
+    "big_gap": 5.45,
     "big_days": 25,
     "big_cover": 80.0,
     "big_mae_high": 0.739,
@@ -4632,6 +4732,18 @@
     "early": true
    },
    "live": [
+    {
+     "date": "2026-12-23",
+     "o_open": 943000,
+     "o_high": 962000,
+     "o_low": 929000,
+     "o_band_high": 984000,
+     "o_band_low": 880000,
+     "a_open": 943000,
+     "a_high": 959000,
+     "a_low": 916000,
+     "a_close": 929000
+    },
     {
      "date": "2026-12-22",
      "o_open": 988000,
@@ -4859,18 +4971,6 @@
      "a_high": 818000,
      "a_low": 768000,
      "a_close": 784000
-    },
-    {
-     "date": "2026-11-25",
-     "o_open": 815000,
-     "o_high": 816000,
-     "o_low": 773000,
-     "o_band_high": 832000,
-     "o_band_low": 709000,
-     "a_open": 815000,
-     "a_high": 816000,
-     "a_low": 743000,
-     "a_close": 755000
     }
    ],
    "expiry": [
@@ -4878,52 +4978,52 @@
      "key": "weekly_mon",
      "label": "월요일 위클리 만기",
      "date": "2026-12-28",
-     "days": 3,
+     "days": 2,
      "method": "최근 변동성 기반",
-     "low": 834000,
-     "high": 1067000,
-     "low_pct": -11.597,
-     "high_pct": 13.118,
+     "low": 843000,
+     "high": 1024000,
+     "low_pct": -9.272,
+     "high_pct": 10.219,
      "cover": 74.8,
-     "low50": 890000,
-     "high50": 999000,
-     "low50_pct": -5.606,
-     "high50_pct": 5.939,
-     "cover50": 46.0
+     "low50": 887000,
+     "high50": 973000,
+     "low50_pct": -4.473,
+     "high50_pct": 4.683,
+     "cover50": 45.2
     },
     {
      "key": "weekly_thu",
      "label": "목요일 위클리 만기",
      "date": "2026-12-24",
-     "days": 2,
+     "days": 1,
      "method": "최근 변동성 기반",
-     "low": 853000,
-     "high": 1042000,
-     "low_pct": -9.53,
-     "high_pct": 10.534,
-     "cover": 74.8,
+     "low": 868000,
+     "high": 995000,
+     "low_pct": -6.598,
+     "high_pct": 7.064,
+     "cover": 76.0,
      "low50": 900000,
-     "high50": 988000,
-     "low50_pct": -4.596,
-     "high50_pct": 4.817,
-     "cover50": 45.6
+     "high50": 959000,
+     "low50_pct": -3.113,
+     "high50_pct": 3.213,
+     "cover50": 47.6
     },
     {
      "key": "monthly",
      "label": "이번 달 월물 만기",
      "date": "2027-01-14",
-     "days": 14,
+     "days": 13,
      "method": "최근 변동성 기반",
-     "low": 720000,
-     "high": 1235000,
-     "low_pct": -23.618,
-     "high_pct": 30.921,
-     "cover": 61.6,
-     "low50": 824000,
-     "high50": 1079000,
-     "low50_pct": -12.58,
-     "high50_pct": 14.391,
-     "cover50": 44.4
+     "low": 719000,
+     "high": 1200000,
+     "low_pct": -22.6,
+     "high_pct": 29.199,
+     "cover": 62.4,
+     "low50": 821000,
+     "high50": 1051000,
+     "low50_pct": -11.575,
+     "high50_pct": 13.09,
+     "cover50": 46.4
     }
    ]
   },
@@ -4933,70 +5033,73 @@
    "unit": "원",
    "decimals": 0,
    "note": null,
-   "target_date": "2026-12-23",
-   "prev_date": "2026-12-22",
+   "target_date": "2026-12-24",
+   "prev_date": "2026-12-23",
    "us_date": "2026-12-21",
    "ready": false,
    "kind": "evening",
-   "prev_close": 316000,
-   "night": -0.65,
-   "perp": null,
+   "prev_close": 316500,
+   "night": null,
+   "perp": {
+    "ret": 0.48,
+    "src": "하이퍼리퀴드",
+    "name": "현대차",
+    "coef": [
+     -0.110014,
+     0.942544
+    ],
+    "base": 0.003183,
+    "hi_off": 0.026893,
+    "lo_off": -0.028073,
+    "pc": 316500.0,
+    "bn": "HYUNDAIUSDT",
+    "hl": "xyz:HYUNDAI",
+    "bn_ref": null,
+    "hl_ref": 235.46
+   },
    "pred": {
-    "open": 316000,
-    "high": 324500,
-    "low": 307000
+    "open": 318000,
+    "high": 326500,
+    "low": 309000
    },
    "pred_pct": {
-    "open": 0.073,
-    "high": 2.672,
-    "low": -2.809,
-    "close": -0.123
+    "open": 0.417,
+    "high": 3.107,
+    "low": -2.39,
+    "close": 0.293
    },
    "drivers": [],
    "stats": {
     "days": 250,
-    "start": "2025-12-15",
-    "end": "2026-12-22",
-    "mae_high": 2.62,
-    "mae_low": 2.132,
+    "start": "2025-12-16",
+    "end": "2026-12-23",
+    "mae_high": 2.618,
+    "mae_low": 2.14,
     "mae_open": 1.62,
-    "base_mae_high": 2.959,
-    "base_mae_low": 2.418,
-    "improve": 11.6,
-    "dir_acc": 58.8,
-    "in_range": 52.0,
-    "base_mae_open": 2.039,
+    "base_mae_high": 2.947,
+    "base_mae_low": 2.415,
+    "improve": 11.3,
+    "dir_acc": 58.4,
+    "in_range": 52.4,
+    "base_mae_open": 2.036,
     "open_dir_acc": 71.2
    },
    "evening_stats": {
     "days": 250,
-    "start": "2025-12-15",
-    "end": "2026-12-22",
-    "mae_high": 2.92,
-    "mae_low": 2.4,
-    "mae_open": 2.04,
-    "base_mae_high": 2.959,
-    "base_mae_low": 2.418,
-    "improve": 1.0,
-    "dir_acc": 45.6,
-    "in_range": 46.8,
-    "base_mae_open": 2.039,
-    "open_dir_acc": 54.0
+    "start": "2025-12-16",
+    "end": "2026-12-23",
+    "mae_high": 2.914,
+    "mae_low": 2.406,
+    "mae_open": 2.038,
+    "base_mae_high": 2.947,
+    "base_mae_low": 2.415,
+    "improve": 0.8,
+    "dir_acc": 44.8,
+    "in_range": 46.4,
+    "base_mae_open": 2.036,
+    "open_dir_acc": 54.4
    },
    "history": [
-    {
-     "date": "09/22",
-     "day": "2026-09-22",
-     "o": 364000,
-     "h": 370000,
-     "l": 360000,
-     "c": 360500,
-     "pc": 359000,
-     "ph": 369500,
-     "pl": 362000,
-     "bh": 374500,
-     "bl": 359000
-    },
     {
      "date": "09/23",
      "day": "2026-09-23",
@@ -5763,6 +5866,19 @@
      "pl": 311500,
      "bh": 353500,
      "bl": 299500
+    },
+    {
+     "date": "12/23",
+     "day": "2026-12-23",
+     "o": 318500,
+     "h": 327000,
+     "l": 307000,
+     "c": 316500,
+     "pc": 316000,
+     "ph": 328500,
+     "pl": 313500,
+     "bh": 345500,
+     "bl": 299500
     }
    ],
    "today": {
@@ -5838,6 +5954,12 @@
      "prob_up": 1,
      "prob_dn": 62,
      "s_open": -0.298
+    },
+    "actual": {
+     "open": 318500,
+     "high": 327000,
+     "low": 307000,
+     "close": 316500
     }
    },
    "mid_stats": {
@@ -5845,10 +5967,10 @@
     "up_rate": 20.0,
     "dn_rate": 35.2,
     "up_acc": 81.6,
-    "dn_acc": 80.0,
-    "up_gain": 20.2,
+    "dn_acc": 80.4,
+    "up_gain": 20.1,
     "dn_gain": 39.0,
-    "band_cover": 82.4,
+    "band_cover": 82.0,
     "mae_close": 1.227,
     "base_mae_close": 1.195,
     "without_morning": {
@@ -5860,17 +5982,17 @@
     }
    },
    "open_stats": {
-    "days": 121,
+    "days": 122,
     "start": "2026-06-25",
-    "end": "2026-12-22",
-    "mae_high": 0.811,
-    "mae_low": 0.892,
-    "morning_mae_high": 1.941,
-    "morning_mae_low": 1.78,
-    "base_mae_high": 1.614,
-    "base_mae_low": 1.347,
-    "band_cover": 88.4,
-    "big_gap": 2.442,
+    "end": "2026-12-23",
+    "mae_high": 0.808,
+    "mae_low": 0.902,
+    "morning_mae_high": 1.929,
+    "morning_mae_low": 1.774,
+    "base_mae_high": 1.603,
+    "base_mae_low": 1.351,
+    "band_cover": 88.5,
+    "big_gap": 2.434,
     "big_days": 25,
     "big_cover": 88.0,
     "big_mae_high": 0.793,
@@ -5879,6 +6001,18 @@
     "early": true
    },
    "live": [
+    {
+     "date": "2026-12-23",
+     "o_open": 318500,
+     "o_high": 329000,
+     "o_low": 313000,
+     "o_band_high": 346000,
+     "o_band_low": 299500,
+     "a_open": 318500,
+     "a_high": 327000,
+     "a_low": 307000,
+     "a_close": 316500
+    },
     {
      "date": "2026-12-22",
      "o_open": 317000,
@@ -6106,18 +6240,6 @@
      "a_high": 275500,
      "a_low": 258000,
      "a_close": 259000
-    },
-    {
-     "date": "2026-11-25",
-     "o_open": 266000,
-     "o_high": 274000,
-     "o_low": 262500,
-     "o_band_high": 304000,
-     "o_band_low": 252000,
-     "a_open": 266000,
-     "a_high": 274500,
-     "a_low": 265500,
-     "a_close": 269500
     }
    ],
    "expiry": [
@@ -6125,52 +6247,52 @@
      "key": "weekly_mon",
      "label": "월요일 위클리 만기",
      "date": "2026-12-28",
-     "days": 3,
+     "days": 2,
      "method": "최근 변동성 기반",
-     "low": 288500,
-     "high": 346000,
-     "low_pct": -8.704,
-     "high_pct": 9.533,
-     "cover": 82.0,
-     "low50": 302500,
-     "high50": 330000,
-     "low50_pct": -4.249,
-     "high50_pct": 4.438,
-     "cover50": 49.6
+     "low": 295000,
+     "high": 340000,
+     "low_pct": -6.847,
+     "high_pct": 7.351,
+     "cover": 76.8,
+     "low50": 306000,
+     "high50": 327500,
+     "low50_pct": -3.288,
+     "high50_pct": 3.4,
+     "cover50": 48.4
     },
     {
      "key": "weekly_thu",
      "label": "목요일 위클리 만기",
      "date": "2026-12-24",
-     "days": 2,
+     "days": 1,
      "method": "최근 변동성 기반",
-     "low": 293500,
-     "high": 340000,
-     "low_pct": -7.056,
-     "high_pct": 7.592,
-     "cover": 76.8,
-     "low50": 305500,
-     "high50": 327000,
-     "low50_pct": -3.392,
-     "high50_pct": 3.511,
-     "cover50": 48.4
+     "low": 301500,
+     "high": 332500,
+     "low_pct": -4.747,
+     "high_pct": 4.984,
+     "cover": 80.4,
+     "low50": 309000,
+     "high50": 324000,
+     "low50_pct": -2.315,
+     "high50_pct": 2.37,
+     "cover50": 50.0
     },
     {
      "key": "monthly",
      "label": "이번 달 월물 만기",
      "date": "2027-01-14",
-     "days": 14,
+     "days": 13,
      "method": "최근 변동성 기반",
-     "low": 258000,
-     "high": 387000,
-     "low_pct": -18.362,
-     "high_pct": 22.492,
-     "cover": 75.6,
-     "low50": 286500,
-     "high50": 348500,
-     "low50_pct": -9.344,
-     "high50_pct": 10.307,
-     "cover50": 39.2
+     "low": 263000,
+     "high": 381000,
+     "low_pct": -16.946,
+     "high_pct": 20.404,
+     "cover": 73.6,
+     "low50": 289500,
+     "high50": 346000,
+     "low50_pct": -8.504,
+     "high50_pct": 9.295,
+     "cover50": 40.4
     }
    ]
   }
@@ -6181,11 +6303,15 @@
     "name": "미국채 10년물 금리",
     "unit": "%",
     "value": 5.01,
-    "date": "2026-12-22",
-    "chg": 0.0,
-    "chg_pct": 0.02,
-    "chg_20": 1.891,
+    "date": "2026-12-21",
+    "chg": 0.03,
+    "chg_pct": 0.623,
+    "chg_20": 1.995,
     "history": [
+     [
+      "07/02",
+      4.49
+     ],
      [
       "07/06",
       4.48
@@ -6661,21 +6787,17 @@
      [
       "12/21",
       5.01
-     ],
-     [
-      "12/22",
-      5.01
      ]
     ]
    },
    {
     "name": "WTI 유가",
     "unit": "달러",
-    "value": 83.8,
+    "value": 82.85,
     "date": "2026-12-23",
-    "chg": -0.54,
-    "chg_pct": -0.64,
-    "chg_20": 2.133,
+    "chg": -1.49,
+    "chg_pct": -1.767,
+    "chg_20": 0.975,
     "history": [
      [
       "07/07",
@@ -7155,18 +7277,18 @@
      ],
      [
       "12/23",
-      83.8
+      82.85
      ]
     ]
    },
    {
     "name": "브렌트 유가",
     "unit": "달러",
-    "value": 90.61,
+    "value": 89.55,
     "date": "2026-12-23",
-    "chg": -3.29,
-    "chg_pct": -3.504,
-    "chg_20": -0.864,
+    "chg": -4.35,
+    "chg_pct": -4.633,
+    "chg_20": -2.024,
     "history": [
      [
       "07/07",
@@ -7646,7 +7768,7 @@
      ],
      [
       "12/23",
-      90.61
+      89.55
      ]
     ]
    }
@@ -7659,10 +7781,10 @@
    "date": "2026-12-22"
   },
   "fear_greed": {
-   "score": 41.2,
+   "score": 41.7,
    "label": "공포",
    "date": "2026-12-23",
-   "prev": 40.3,
+   "prev": 41.4,
    "week": 23.0,
    "month": 17.5,
    "components": [
@@ -7678,17 +7800,17 @@
     },
     {
      "name": "주가 위치",
-     "score": 24.2,
+     "score": 24.0,
      "desc": "1년 최저가~최고가 사이 위치"
     },
     {
      "name": "원화 흐름",
-     "score": 46.6,
+     "score": 43.8,
      "desc": "최근 20일 원/달러 (원화 약세일수록 공포)"
     },
     {
      "name": "글로벌 위험선호",
-     "score": 53.0,
+     "score": 58.2,
      "desc": "미국 VIX 수준 (높을수록 공포)"
     }
    ],
@@ -8167,11 +8289,11 @@
     ],
     [
      "12/22",
-     40.3
+     41.4
     ],
     [
      "12/23",
-     41.2
+     41.7
     ]
    ],
    "kospi": [
@@ -8653,7 +8775,7 @@
     ],
     [
      "12/23",
-     5235.19
+     5223.44
     ]
    ]
   },
@@ -9668,187 +9790,187 @@
    }
   ],
   "heatmap": {
-   "at": "14:12 장중",
+   "at": "12/23 마감",
    "items": [
     {
      "n": "삼성전자",
-     "c": 1.12,
-     "cap": 10575918,
+     "c": 1.06,
+     "cap": 10593457,
      "s": "반도체"
     },
     {
      "n": "SK하이닉스",
-     "c": -0.08,
-     "cap": 8347297,
+     "c": -0.42,
+     "cap": 8361433,
      "s": "반도체"
     },
     {
      "n": "삼성전자우",
-     "c": -0.52,
-     "cap": 1237256,
+     "c": -0.13,
+     "cap": 1246082,
      "s": "반도체"
     },
     {
      "n": "SK스퀘어",
-     "c": 0.58,
+     "c": 0.43,
      "cap": 916872,
      "s": "지주"
     },
     {
      "n": "LG에너지솔루션",
-     "c": 0.57,
-     "cap": 824850,
+     "c": -0.29,
+     "cap": 816660,
      "s": "2차전지"
     },
     {
-     "n": "삼성바이오로직스",
-     "c": 2.78,
-     "cap": 701220,
-     "s": "바이오"
-    },
-    {
      "n": "삼성전기",
-     "c": -1.17,
-     "cap": 696145,
+     "c": -1.48,
+     "cap": 696892,
      "s": "전자·부품"
     },
     {
+     "n": "삼성바이오로직스",
+     "c": 2.49,
+     "cap": 696364,
+     "s": "바이오"
+    },
+    {
      "n": "현대차",
-     "c": 0.47,
-     "cap": 646006,
+     "c": 0.16,
+     "cap": 643971,
      "s": "자동차"
     },
     {
      "n": "삼성생명",
      "c": 1.26,
-     "cap": 561000,
+     "cap": 558000,
      "s": "금융"
     },
     {
      "n": "삼성물산",
-     "c": 2.07,
-     "cap": 518936,
+     "c": 1.59,
+     "cap": 518125,
      "s": "지주"
     },
     {
      "n": "KB금융",
-     "c": 2.28,
-     "cap": 508268,
+     "c": 1.86,
+     "cap": 505785,
      "s": "금융"
     },
     {
      "n": "셀트리온",
      "c": 1.17,
-     "cap": 501399,
+     "cap": 499078,
      "s": "바이오"
     },
     {
      "n": "기아",
-     "c": 2.9,
-     "cap": 429845,
+     "c": 2.71,
+     "cap": 427893,
      "s": "자동차"
     },
     {
      "n": "현대모비스",
-     "c": -0.89,
-     "cap": 401049,
+     "c": -1.33,
+     "cap": 399702,
      "s": "자동차"
     },
     {
      "n": "신한지주",
-     "c": 2.62,
-     "cap": 398567,
+     "c": 2.15,
+     "cap": 396252,
      "s": "금융"
     },
     {
      "n": "SK",
-     "c": 1.9,
+     "c": 1.71,
      "cap": 388614,
      "s": "지주"
     },
     {
      "n": "한화에어로스페이스",
-     "c": 3.17,
-     "cap": 386210,
+     "c": 2.2,
+     "cap": 382600,
      "s": "조선·방산"
     },
     {
      "n": "두산에너빌리티",
-     "c": 8.48,
-     "cap": 360636,
+     "c": 7.71,
+     "cap": 363198,
      "s": "전력·원전"
     },
     {
      "n": "삼성SDI",
-     "c": -1.25,
-     "cap": 336442,
+     "c": -2.15,
+     "cap": 335283,
      "s": "2차전지"
     },
     {
      "n": "하나금융지주",
-     "c": 2.07,
-     "cap": 304872,
+     "c": 1.62,
+     "cap": 303258,
      "s": "금융"
     },
     {
      "n": "HD현대중공업",
-     "c": 1.07,
-     "cap": 297040,
+     "c": 0.89,
+     "cap": 295991,
      "s": "조선·방산"
     },
     {
      "n": "LG전자",
-     "c": 0.6,
-     "cap": 273631,
+     "c": 0.54,
+     "cap": 274767,
      "s": "전자·부품"
     },
     {
      "n": "삼성화재",
-     "c": 2.92,
-     "cap": 267885,
+     "c": 2.74,
+     "cap": 265652,
      "s": "금융"
     },
     {
      "n": "NAVER",
-     "c": 0.83,
-     "cap": 249298,
+     "c": 0.64,
+     "cap": 248981,
      "s": "기타"
     },
     {
      "n": "LS ELECTRIC",
-     "c": 1.75,
-     "cap": 235050,
+     "c": 1.1,
+     "cap": 233700,
      "s": "전력·원전"
     },
     {
      "n": "HMM",
-     "c": 1.9,
-     "cap": 227320,
+     "c": 1.69,
+     "cap": 226377,
      "s": "기타"
     },
     {
      "n": "메리츠금융지주",
      "c": 4.48,
-     "cap": 226421,
+     "cap": 224580,
      "s": "금융"
     },
     {
-     "n": "고려아연",
-     "c": 9.8,
-     "cap": 224593,
-     "s": "기타"
-    },
-    {
      "n": "삼성에스디에스",
-     "c": -1.19,
-     "cap": 224009,
+     "c": -1.02,
+     "cap": 224396,
      "s": "전자·부품"
     },
     {
-     "n": "POSCO홀딩스",
-     "c": 2.19,
-     "cap": 221480,
+     "n": "고려아연",
+     "c": 9.18,
+     "cap": 224384,
      "s": "기타"
+    },
+    {
+     "n": "우리금융지주",
+     "c": 2.04,
+     "cap": 221019,
+     "s": "금융"
     }
    ]
   }
