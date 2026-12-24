@@ -9181,6 +9181,19 @@
     "band_high": 5458.72,
     "band_low": 5118.21,
     "drivers": []
+   },
+   "midday": {
+    "at": "2026-12-24 12:27",
+    "m_open": 5293.32,
+    "m_high": 5297.6,
+    "m_low": 5236.93,
+    "m_last": 5252.92,
+    "band_high": 5322.99,
+    "band_low": 5186.93,
+    "close": 5247.34,
+    "prob_up": 5,
+    "prob_dn": 61,
+    "s_open": 0.04
    }
   },
   "samsung": {
@@ -9217,6 +9230,19 @@
     "band_high": 192100,
     "band_low": 178300,
     "drivers": []
+   },
+   "midday": {
+    "at": "2026-12-24 12:27",
+    "m_open": 184100,
+    "m_high": 184400,
+    "m_low": 181600,
+    "m_last": 183400,
+    "band_high": 186300,
+    "band_low": 180400,
+    "close": 182900,
+    "prob_up": 38,
+    "prob_dn": 19,
+    "s_open": -0.173
    }
   },
   "hynix": {
@@ -9253,6 +9279,19 @@
     "band_high": 1302000,
     "band_low": 1162000,
     "drivers": []
+   },
+   "midday": {
+    "at": "2026-12-24 12:27",
+    "m_open": 1201000,
+    "m_high": 1208000,
+    "m_low": 1171000,
+    "m_last": 1178000,
+    "band_high": 1216000,
+    "band_low": 1149000,
+    "close": 1172000,
+    "prob_up": 4,
+    "prob_dn": 66,
+    "s_open": -0.247
    }
   },
   "semco": {
@@ -9289,6 +9328,19 @@
     "band_high": 988000,
     "band_low": 891000,
     "drivers": []
+   },
+   "midday": {
+    "at": "2026-12-24 12:27",
+    "m_open": 948000,
+    "m_high": 952000,
+    "m_low": 927000,
+    "m_last": 934000,
+    "band_high": 955000,
+    "band_low": 915000,
+    "close": 932000,
+    "prob_up": 5,
+    "prob_dn": 37,
+    "s_open": -0.695
    }
   },
   "hyundai": {
@@ -9325,6 +9377,19 @@
     "band_high": 369000,
     "band_low": 302500,
     "drivers": []
+   },
+   "midday": {
+    "at": "2026-12-24 12:27",
+    "m_open": 316500,
+    "m_high": 338000,
+    "m_low": 315500,
+    "m_last": 330500,
+    "band_high": 343500,
+    "band_low": 312500,
+    "close": 330500,
+    "prob_up": 24,
+    "prob_dn": 3,
+    "s_open": -1.057
    }
   }
  }
