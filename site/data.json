@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-28 16:27",
+ "generated_at": "2026-12-28 16:50",
  "assets": [
   {
    "id": "kospi",
@@ -921,21 +921,21 @@
    },
    "mid_stats": {
     "days": 250,
-    "up_rate": 34.0,
-    "dn_rate": 36.8,
-    "up_acc": 80.4,
-    "dn_acc": 76.8,
-    "up_gain": 40.9,
-    "dn_gain": 29.4,
+    "up_rate": 33.6,
+    "dn_rate": 37.6,
+    "up_acc": 80.8,
+    "dn_acc": 77.6,
+    "up_gain": 40.8,
+    "dn_gain": 32.1,
     "band_cover": 75.2,
-    "mae_close": 1.038,
-    "base_mae_close": 1.013,
+    "mae_close": 1.066,
+    "base_mae_close": 1.039,
     "without_morning": {
      "up_acc": 82.0,
-     "dn_acc": 78.0,
-     "up_gain": 43.1,
-     "dn_gain": 29.2,
-     "band_cover": 75.6
+     "dn_acc": 78.8,
+     "up_gain": 42.9,
+     "dn_gain": 31.9,
+     "band_cover": 76.4
     }
    },
    "open_stats": {
@@ -1237,7 +1237,7 @@
    "prev_close": 178700,
    "night": null,
    "perp": {
-    "ret": -0.43,
+    "ret": -0.46,
     "src": "하이퍼리퀴드",
     "name": "삼성전자",
     "coef": [
@@ -1254,15 +1254,15 @@
     "hl_ref": 131.05
    },
    "pred": {
-    "open": 177900,
-    "high": 180800,
-    "low": 175200
+    "open": 177800,
+    "high": 180700,
+    "low": 175100
    },
    "pred_pct": {
-    "open": -0.463,
-    "high": 1.166,
-    "low": -1.979,
-    "close": -0.424
+    "open": -0.488,
+    "high": 1.142,
+    "low": -2.003,
+    "close": -0.448
    },
    "drivers": [],
    "stats": {
@@ -2497,7 +2497,7 @@
    "prev_close": 1134000,
    "night": null,
    "perp": {
-    "ret": -0.89,
+    "ret": -0.71,
     "src": "하이퍼리퀴드",
     "name": "SK하이닉스",
     "coef": [
@@ -2514,15 +2514,15 @@
     "hl_ref": 849.29
    },
    "pred": {
-    "open": 1123000,
-    "high": 1149000,
-    "low": 1099000
+    "open": 1125000,
+    "high": 1151000,
+    "low": 1101000
    },
    "pred_pct": {
-    "open": -1.01,
-    "high": 1.323,
-    "low": -3.107,
-    "close": -0.754
+    "open": -0.797,
+    "high": 1.536,
+    "low": -2.894,
+    "close": -0.541
    },
    "drivers": [],
    "stats": {
@@ -3757,7 +3757,7 @@
    "prev_close": 917000,
    "night": null,
    "perp": {
-    "ret": -0.69,
+    "ret": -0.7,
     "src": "하이퍼리퀴드",
     "name": "한국 ETF(EWY)",
     "coef": [
@@ -3779,10 +3779,10 @@
     "low": 885000
    },
    "pred_pct": {
-    "open": -0.962,
-    "high": 1.289,
-    "low": -3.461,
-    "close": -1.155
+    "open": -0.974,
+    "high": 1.277,
+    "low": -3.473,
+    "close": -1.167
    },
    "drivers": [],
    "stats": {
@@ -5013,7 +5013,7 @@
    "prev_close": 311000,
    "night": null,
    "perp": {
-    "ret": -0.88,
+    "ret": -0.87,
     "src": "하이퍼리퀴드",
     "name": "현대차",
     "coef": [
@@ -5035,10 +5035,10 @@
     "low": 299000
    },
    "pred_pct": {
-    "open": -0.84,
-    "high": 1.971,
-    "low": -3.896,
-    "close": -1.093
+    "open": -0.828,
+    "high": 1.983,
+    "low": -3.883,
+    "close": -1.08
    },
    "drivers": [],
    "stats": {
@@ -6752,11 +6752,11 @@
    {
     "name": "WTI 유가",
     "unit": "달러",
-    "value": 81.14,
+    "value": 81.29,
     "date": "2026-12-28",
-    "chg": 0.21,
-    "chg_pct": 0.259,
-    "chg_20": -2.335,
+    "chg": 0.36,
+    "chg_pct": 0.445,
+    "chg_20": -2.155,
     "history": [
      [
       "07/09",
@@ -7236,18 +7236,18 @@
      ],
      [
       "12/28",
-      81.14
+      81.29
      ]
     ]
    },
    {
     "name": "브렌트 유가",
     "unit": "달러",
-    "value": 88.47,
+    "value": 88.53,
     "date": "2026-12-28",
-    "chg": -2.33,
-    "chg_pct": -2.566,
-    "chg_20": -7.303,
+    "chg": -2.27,
+    "chg_pct": -2.5,
+    "chg_20": -7.24,
     "history": [
      [
       "07/09",
@@ -7727,7 +7727,7 @@
      ],
      [
       "12/28",
-      88.47
+      88.53
      ]
     ]
    }
@@ -7740,7 +7740,7 @@
    "date": "2026-12-24"
   },
   "fear_greed": {
-   "score": 49.2,
+   "score": 48.9,
    "label": "중립",
    "date": "2026-12-28",
    "prev": 49.8,
@@ -7764,7 +7764,7 @@
     },
     {
      "name": "원화 흐름",
-     "score": 45.8,
+     "score": 44.2,
      "desc": "최근 20일 원/달러 (원화 약세일수록 공포)"
     },
     {
@@ -8252,7 +8252,7 @@
     ],
     [
      "12/28",
-     49.2
+     48.9
     ]
    ],
    "kospi": [
